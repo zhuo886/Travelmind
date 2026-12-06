@@ -112,11 +112,12 @@ class TravelRoute(BaseModel):
     """
 
     reasoning: str = Field(
+        default="",
         description=(
-            "按【景点相邻】【用户偏好】【无重复】【天气适配】四个维度逐一推理，"
-            "每个维度写出本轮决策或改动结论。每维度不超过 1 句，全文控制在 150 字以内，"
+            "按【景点相邻】【用户偏好】【无重复】【天气适配】四个维度逐一简述，"
+            "每个维度不超过 1 句，全文控制在 100 字以内，"
             "只写结论不展开推演（本字段仅用于日志，不参与展示）。"
-        )
+        ),
     )
     days: list[DayRoute] = Field(
         description="逐天路线，严格落实 reasoning 中的结论——说换就必须换，说保留就保留"
@@ -144,12 +145,13 @@ class RouteReview(_NullTolerantModel):
     """
 
     reasoning: str = Field(
+        default="",
         description=(
-            "逐维度评审的完整推理过程：对地点相近/大众常去/真实性/贴合习惯/"
-            "夜间合理性/天气合理性/折返路线逐一分析，写出各维度结论（合格/不合格+原因）。"
-            "issues 和 route_modify_opinion 仅从此推理的结论中提炼，不得凭空添加。"
-            "每维度不超过 1 句，全文控制在 200 字以内。"
-        )
+            "逐维度评审的简明结论：对地点相近/大众常去/真实性/贴合习惯/"
+            "夜间合理性/天气合理性/折返路线逐一写结论（合格/不合格+原因）。"
+            "issues 和 route_modify_opinion 仅从此结论中提炼，不得凭空添加。"
+            "每维度不超过 1 句，全文控制在 120 字以内。"
+        ),
     )
     approved: bool = Field(description="路线是否达标")
     # Compatibility field only; final selection uses the backend score.
@@ -420,10 +422,11 @@ class SpotTipsResult(BaseModel):
     """
 
     reasoning: str = Field(
+        default="",
         description=(
-            "逐景点的简要分析：当天天气如何、景点是室内还是户外/是否爬山/有无特殊游玩常识，"
-            "据此决定要提醒什么。每个景点 1-2 句即可。"
-        )
+            "逐景点的极简要点分析：结合当天天气与室内/户外/爬山/特殊常识，"
+            "每个景点一句话要点即可。"
+        ),
     )
     tips: list[SpotTipItem] = Field(
         default_factory=list,

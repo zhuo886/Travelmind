@@ -8,7 +8,11 @@ from typing import Any, TypeVar
 from pydantic import BaseModel
 
 from app.core.env import load_local_env
-from app.core.http import choose_http_proxy
+from app.core.http import (
+    choose_http_proxy,
+    get_shared_httpx_async_client,
+    get_shared_httpx_client,
+)
 
 
 DEEPSEEK_BASE_URL = "https://api.deepseek.com"
@@ -37,7 +41,7 @@ def build_chat_deepseek(*, model: str | None = None, temperature: float = 0) -> 
     if not api_key:
         raise RuntimeError("缺少 DEEPSEEK_API_KEY。请在 .env.local 中配置后重试。")
     try:
-        import httpx
+        import httpx  # noqa: F401
         from langchain_openai import ChatOpenAI
     except ModuleNotFoundError as exc:
         raise RuntimeError("缺少 httpx 或 langchain-openai。请先安装依赖。") from exc
@@ -48,8 +52,8 @@ def build_chat_deepseek(*, model: str | None = None, temperature: float = 0) -> 
         api_key=api_key,
         base_url=DEEPSEEK_BASE_URL,
         temperature=temperature,
-        http_client=httpx.Client(proxy=proxy, trust_env=False),
-        http_async_client=httpx.AsyncClient(proxy=proxy, trust_env=False),
+        http_client=get_shared_httpx_client(proxy),
+        http_async_client=get_shared_httpx_async_client(proxy),
         http_socket_options=(),
         extra_body={"thinking": {"type": "disabled"}},
     )

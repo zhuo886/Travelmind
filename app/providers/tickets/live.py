@@ -3,7 +3,10 @@
 from __future__ import annotations
 
 import html
+import math
+import os
 import re
+import time
 import urllib.parse
 import xml.etree.ElementTree as ET
 from datetime import date, datetime, timezone
@@ -11,8 +14,42 @@ from html.parser import HTMLParser
 from typing import Any
 from urllib.parse import urlparse
 
+from app.core.cache import (
+    TICKET_TTL,
+    get_cached_or_local,
+    set_cached_and_local,
+    ticket_cache_key,
+)
 from app.core.http import http_get_text
 from app.providers.tickets.sources import OFFICIAL_TICKET_SOURCES
+
+
+_TICKET_MISS_SENTINEL: dict[str, bool] = {"__ticket_miss__": True}
+_TICKET_NEGATIVE_TTL_MAX = 1800
+
+
+def _ticket_cache_ttl_seconds() -> int:
+    raw = os.getenv("LIVE_TICKET_CACHE_TTL_SECONDS", "").strip()
+    if not raw:
+        return TICKET_TTL
+    try:
+        value = int(raw)
+    except ValueError:
+        return TICKET_TTL
+    return max(0, value)
+
+
+def _ticket_total_timeout_seconds() -> float:
+    raw = os.getenv("LIVE_TICKET_TIMEOUT_SECONDS", "").strip()
+    if not raw:
+        return 4.0
+    try:
+        value = float(raw)
+    except ValueError:
+        return 4.0
+    if not math.isfinite(value):
+        return 4.0
+    return max(0.1, value)
 
 
 class _TextExtractor(HTMLParser):
@@ -129,43 +166,79 @@ def _parse_search_snippet(name: str, raw_xml: str) -> dict[str, Any] | None:
 
 
 def lookup_live_ticket_price(name: str, visit_date: date | str | None = None) -> dict[str, Any] | None:
-    """每次调用都访问在线来源；不读取或写入任何票价缓存。"""
+    """实时查询门票价格，并按配置使用短 TTL 本地/Redis 缓存（含短负缓存）。"""
     normalized = "".join(str(name or "").split())
+    ttl = _ticket_cache_ttl_seconds()
+    cache_key = ticket_cache_key(normalized, visit_date)
+    if ttl > 0:
+        cached = get_cached_or_local(cache_key)
+        if isinstance(cached, dict):
+            if cached.get("__ticket_miss__"):
+                return None
+            return dict(cached)
+
+    parsed: dict[str, Any] | None = None
     source = OFFICIAL_TICKET_SOURCES.get(normalized)
     if source:
         source_name, source_url, parser_name = source
         try:
             page = http_get_text(source_url, timeout=6, retries=1)
             parsed = _parse_official_page(_page_text(page), parser_name, _visit_date(visit_date), source_name, source_url)
-            if parsed:
-                return parsed
         except RuntimeError:
-            pass
+            parsed = None
 
-    query = urllib.parse.urlencode({"format": "rss", "q": f"{name} 门票 价格"})
-    try:
-        rss = http_get_text(f"https://www.bing.com/search?{query}", timeout=6, retries=1)
-    except RuntimeError:
-        return None
-    return _parse_search_snippet(normalized, rss)
+    if parsed is None:
+        query = urllib.parse.urlencode({"format": "rss", "q": f"{name} 门票 价格"})
+        try:
+            rss = http_get_text(f"https://www.bing.com/search?{query}", timeout=6, retries=1)
+            parsed = _parse_search_snippet(normalized, rss)
+        except RuntimeError:
+            parsed = None
+
+    if ttl > 0:
+        if parsed is not None:
+            set_cached_and_local(cache_key, parsed, ttl)
+        else:
+            set_cached_and_local(cache_key, _TICKET_MISS_SENTINEL, min(_TICKET_NEGATIVE_TTL_MAX, ttl))
+    return parsed
 
 
 def lookup_live_ticket_prices(
-    requests: list[tuple[str, date | str | None]], max_workers: int = 6,
+    requests: list[tuple[str, date | str | None]],
+    max_workers: int = 6,
+    total_timeout: float | None = None,
 ) -> dict[tuple[str, str], dict[str, Any] | None]:
-    """并发查询一份行程的门票，避免逐景点串行拖慢规划。"""
-    from concurrent.futures import ThreadPoolExecutor
+    """并发查询一份行程的门票，在总时间预算内返回，超时或异常安全降级为 None。"""
+    from concurrent.futures import ThreadPoolExecutor, TimeoutError as FuturesTimeoutError, as_completed
 
     unique = {
         (name, value.isoformat() if isinstance(value, date) else str(value or "")): value
         for name, value in requests if name
     }
-
-    def query(entry: tuple[tuple[str, str], date | str | None]):
-        key, original_date = entry
-        return key, lookup_live_ticket_price(key[0], original_date)
-
     if not unique:
         return {}
-    with ThreadPoolExecutor(max_workers=min(max_workers, len(unique))) as executor:
-        return dict(executor.map(query, unique.items()))
+
+    results: dict[tuple[str, str], dict[str, Any] | None] = {key: None for key in unique}
+    budget = _ticket_total_timeout_seconds() if total_timeout is None else max(0.05, float(total_timeout))
+    deadline = time.monotonic() + budget
+
+    executor = ThreadPoolExecutor(max_workers=min(max_workers, len(unique)))
+    try:
+        futures = {
+            executor.submit(lookup_live_ticket_price, key[0], original_date): key
+            for key, original_date in unique.items()
+        }
+        remaining = max(0.01, deadline - time.monotonic())
+        try:
+            for fut in as_completed(futures, timeout=remaining):
+                key = futures[fut]
+                try:
+                    results[key] = fut.result()
+                except Exception:
+                    results[key] = None
+        except (FuturesTimeoutError, TimeoutError):
+            pass
+    finally:
+        executor.shutdown(wait=False, cancel_futures=True)
+
+    return results

@@ -6,12 +6,17 @@ import asyncio
 import json
 import logging
 import os
+import threading
 from typing import Any, TypeVar
 
 from pydantic import BaseModel
 
 from app.core.env import load_local_env
-from app.core.http import choose_http_proxy
+from app.core.http import (
+    choose_http_proxy,
+    get_shared_httpx_async_client,
+    get_shared_httpx_client,
+)
 
 
 logger = logging.getLogger(__name__)
@@ -81,6 +86,30 @@ def resolve_extra_body(thinking: bool | None = None) -> dict[str, Any]:
     return {}
 
 
+def resolve_openai_max_retries() -> int:
+    """OpenAI 客户端默认 fail-fast（0..2），避免与外层重试叠乘尾延迟。"""
+    raw = (os.getenv("OPENAI_MAX_RETRIES") or "").strip()
+    if not raw:
+        return 0
+    try:
+        value = int(raw)
+    except ValueError:
+        return 0
+    return min(max(value, 0), 2)
+
+
+def resolve_openai_request_timeout() -> float:
+    """单次 OpenAI HTTP 请求超时（秒），默认 90s，钳制在 5.0..300.0。"""
+    raw = (os.getenv("OPENAI_REQUEST_TIMEOUT_SECONDS") or "").strip()
+    if not raw:
+        return 90.0
+    try:
+        value = float(raw)
+    except ValueError:
+        return 90.0
+    return min(max(value, 5.0), 300.0)
+
+
 def build_chat_openai(
     *, model: str | None = None, temperature: float = 0, thinking: bool | None = None
 ) -> Any:
@@ -90,7 +119,7 @@ def build_chat_openai(
     if not api_key:
         raise RuntimeError("缺少 OPENAI_API_KEY。请在 .env.local 中配置后重试。")
     try:
-        import httpx
+        import httpx  # noqa: F401
         from langchain_openai import ChatOpenAI
     except ModuleNotFoundError as exc:
         raise RuntimeError("缺少 httpx 或 langchain-openai。请先安装依赖。") from exc
@@ -110,10 +139,10 @@ def build_chat_openai(
         temperature=temperature,
         reasoning_effort=resolve_reasoning_effort(),
         use_responses_api=use_openai_responses_api(),
-        timeout=120,
-        max_retries=2,
-        http_client=httpx.Client(proxy=proxy, trust_env=False),
-        http_async_client=httpx.AsyncClient(proxy=proxy, trust_env=False),
+        timeout=resolve_openai_request_timeout(),
+        max_retries=resolve_openai_max_retries(),
+        http_client=get_shared_httpx_client(proxy),
+        http_async_client=get_shared_httpx_async_client(proxy),
         http_socket_options=(),
         **kwargs,
     )
@@ -168,6 +197,16 @@ def _json_mode_messages(schema: type[BaseModel], messages: list[Any]) -> list[An
     )]
 
 
+_PREFERRED_METHODS_LOCK = threading.Lock()
+_PREFERRED_METHODS: dict[tuple[str, str, str], str] = {}
+
+
+def reset_structured_method_cache() -> None:
+    """清空进程级结构化输出首选方法缓存（供测试隔离使用）。"""
+    with _PREFERRED_METHODS_LOCK:
+        _PREFERRED_METHODS.clear()
+
+
 class _StructuredOutputWithFallback:
     """Try the configured structured method, then degrade to another method.
 
@@ -183,6 +222,16 @@ class _StructuredOutputWithFallback:
             getattr(llm, "model_name", None) or getattr(llm, "model", None) or "unknown"
         )
         self.model = self.model_name
+        raw_base = (
+            getattr(llm, "openai_api_base", None)
+            or getattr(llm, "base_url", None)
+            or resolve_openai_base_url()
+            or "default"
+        )
+        base_url = str(raw_base).rstrip("/") or "default"
+        configured_primary = resolve_structured_method()
+        self._cache_key = (base_url, self.model_name, configured_primary)
+
         self._chains: list[tuple[str, Any]] = []
         for method in _structured_fallback_methods():
             kwargs: dict[str, Any] = {"method": method, "include_raw": True}
@@ -199,15 +248,41 @@ class _StructuredOutputWithFallback:
         if not self._chains:
             raise RuntimeError("没有可用的结构化输出方法，请检查 OPENAI_STRUCTURED_METHOD 配置")
 
-    def _mark_preferred(self, index: int) -> None:
-        if index > 0:
-            method = self._chains[index][0]
-            self._chains.insert(0, self._chains.pop(index))
+        with _PREFERRED_METHODS_LOCK:
+            preferred = _PREFERRED_METHODS.get(self._cache_key)
+        if preferred:
+            for idx, (method, _) in enumerate(self._chains):
+                if method == preferred:
+                    if idx > 0:
+                        self._chains = [
+                            self._chains[idx],
+                            *self._chains[:idx],
+                            *self._chains[idx + 1 :],
+                        ]
+                    break
+
+    def _mark_preferred(self, method: str) -> None:
+        switched = False
+        with _PREFERRED_METHODS_LOCK:
+            for idx, (candidate, _) in enumerate(self._chains):
+                if candidate == method:
+                    if idx > 0:
+                        self._chains = [
+                            self._chains[idx],
+                            *self._chains[:idx],
+                            *self._chains[idx + 1 :],
+                        ]
+                        _PREFERRED_METHODS[self._cache_key] = method
+                        switched = True
+                    break
+        if switched:
             logger.warning("[structured] 已切换到可用方法 method=%s", method)
 
     def invoke(self, messages: list[Any], **kwargs: Any) -> Any:
         last_error: Exception | None = None
-        for index, (method, runnable) in enumerate(list(self._chains)):
+        with _PREFERRED_METHODS_LOCK:
+            chains_snapshot = list(self._chains)
+        for index, (method, runnable) in enumerate(chains_snapshot):
             call_messages = _json_mode_messages(self.schema, messages) if method == "json_mode" else messages
             try:
                 output = runnable.invoke(call_messages, **kwargs)
@@ -223,7 +298,8 @@ class _StructuredOutputWithFallback:
 
             parsed = output.get("parsed") if isinstance(output, dict) else output
             if parsed is not None:
-                self._mark_preferred(index)
+                if index > 0:
+                    self._mark_preferred(method)
                 return parsed
 
             raw = output.get("raw") if isinstance(output, dict) else None

@@ -5,7 +5,19 @@ from types import SimpleNamespace
 import pytest
 from pydantic import BaseModel
 
-from app.llm.openai import _StructuredOutputWithFallback, resolve_extra_body, resolve_max_tokens
+from app.llm.openai import (
+    _StructuredOutputWithFallback,
+    reset_structured_method_cache,
+    resolve_extra_body,
+    resolve_max_tokens,
+)
+
+
+@pytest.fixture(autouse=True)
+def _isolate_structured_method_cache():
+    reset_structured_method_cache()
+    yield
+    reset_structured_method_cache()
 
 
 class _Schema(BaseModel):
@@ -91,6 +103,7 @@ def test_format_error_falls_back_but_auth_error_does_not(monkeypatch):
     wrapper = _StructuredOutputWithFallback(_Schema, fake)
     assert wrapper.invoke([("human", "h")]).ok is True
 
+    reset_structured_method_cache()
     auth_error = PermissionError("401 authentication failed")
     fake_auth = _FakeLLM({
         "function_calling": _Runnable(error=auth_error),
@@ -99,3 +112,31 @@ def test_format_error_falls_back_but_auth_error_does_not(monkeypatch):
     wrapper_auth = _StructuredOutputWithFallback(_Schema, fake_auth)
     with pytest.raises(PermissionError):
         wrapper_auth.invoke([("human", "h")])
+
+
+def test_concurrent_fallback_keeps_preferred_method_at_front(monkeypatch):
+    """多线程同时触发降级时，失败方法不得因旧 index 错位被重新插回首位。"""
+    import concurrent.futures
+    import threading
+
+    monkeypatch.setenv("OPENAI_STRUCTURED_METHOD", "function_calling")
+    barrier = threading.Barrier(4)
+
+    class _BarrierFailRunnable(_Runnable):
+        def invoke(self, messages, **kwargs):
+            barrier.wait(timeout=2.0)
+            return super().invoke(messages, **kwargs)
+
+    function_calling = _BarrierFailRunnable(parsed=None)
+    json_mode = _Runnable(parsed=_Schema(ok=True))
+    fake = _FakeLLM({"function_calling": function_calling, "json_mode": json_mode})
+    wrapper = _StructuredOutputWithFallback(_Schema, fake)
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+        results = list(pool.map(lambda _: wrapper.invoke([("human", "h")]), range(4)))
+
+    assert all(item.ok is True for item in results)
+    assert wrapper._chains[0][0] == "json_mode"
+    fc_calls_before = len(function_calling.calls)
+    assert wrapper.invoke([("human", "h2")]).ok is True
+    assert len(function_calling.calls) == fc_calls_before

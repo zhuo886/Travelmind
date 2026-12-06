@@ -66,12 +66,19 @@ class ModelRouter:
 
     def classify(self, task_type: str, estimated_input_tokens: int = 0) -> TaskClass:
         name = task_type.strip().lower()
-        if name in {"query_rewrite", "intent", "intent_extract", "profile_extract", "memory_extract"}:
+        if name in {
+            "query_rewrite",
+            "intent",
+            "intent_extract",
+            "profile_extract",
+            "memory_extract",
+            "candidate_react",
+            "spot_tips",
+            "meal_recommend",
+        }:
             return "short"
         if name in {"time_check", "route_distance", "tool_validation", "deterministic"}:
             return "deterministic"
-        if estimated_input_tokens <= self.short_token_threshold and name in {"meal_recommend", "spot_tips"}:
-            return "short"
         return "complex"
 
     def choose(self, task_type: str, estimated_input_tokens: int = 0) -> RouteDecision:

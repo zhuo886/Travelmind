@@ -1,11 +1,15 @@
-"""Redis 缓存层：高德 API 结果缓存，Redis 不可用时静默降级。"""
+"""缓存层：Redis 缓存与进程内线程安全 LRU+TTL 本地缓存。"""
 
 from __future__ import annotations
 
+from collections import OrderedDict
+import copy
+from datetime import date, datetime
 import json
 import logging
 import os
 from threading import Lock
+import time
 from typing import Any
 
 logger = logging.getLogger(__name__)
@@ -120,6 +124,67 @@ def redis_status() -> dict[str, str]:
         return {"status": "degraded", "detail": str(exc)}
 
 
+# ─── 进程内 LRU+TTL 本地缓存 ───────────────────────────────────
+
+MAX_LOCAL_CACHE_ENTRIES = 1024
+_local_cache: OrderedDict[str, tuple[float, Any]] = OrderedDict()
+_local_cache_lock = Lock()
+
+
+def get_local_cached(key: str) -> Any | None:
+    """从进程内 LRU+TTL 本地缓存读取数据，过期或未命中返回 None。"""
+    now = time.monotonic()
+    with _local_cache_lock:
+        entry = _local_cache.get(key)
+        if entry is None:
+            return None
+        expires_at, value = entry
+        if now >= expires_at:
+            _local_cache.pop(key, None)
+            return None
+        _local_cache.move_to_end(key)
+    return copy.deepcopy(value)
+
+
+def set_local_cached(key: str, value: Any, ttl_seconds: int) -> None:
+    """写入进程内 LRU+TTL 本地缓存；ttl_seconds <= 0 时跳过。"""
+    if ttl_seconds <= 0:
+        return
+    expires_at = time.monotonic() + ttl_seconds
+    stored = copy.deepcopy(value)
+    with _local_cache_lock:
+        if key in _local_cache:
+            _local_cache[key] = (expires_at, stored)
+            _local_cache.move_to_end(key)
+        else:
+            while len(_local_cache) >= MAX_LOCAL_CACHE_ENTRIES:
+                _local_cache.popitem(last=False)
+            _local_cache[key] = (expires_at, stored)
+
+
+def clear_local_cache() -> None:
+    """清空进程内本地缓存（用于单元测试隔离）。"""
+    with _local_cache_lock:
+        _local_cache.clear()
+
+
+def get_cached_or_local(key: str) -> Any | None:
+    """优先查 Redis（若可用），未命中或 Redis 未配置时回退查本地缓存。"""
+    if _get_redis() is not None:
+        cached = get_cached(key)
+        if cached is not None:
+            return cached
+    return get_local_cached(key)
+
+
+def set_cached_and_local(key: str, value: Any, ttl_seconds: int) -> None:
+    """同时写入本地缓存与 Redis（ttl_seconds <= 0 时跳过）。"""
+    if ttl_seconds <= 0:
+        return
+    set_local_cached(key, value, ttl_seconds)
+    set_cached(key, value, ttl_seconds)
+
+
 # ─── 缓存键命名工具 ──────────────────────────────────────────
 
 def weather_cache_key(city: str) -> str:
@@ -132,7 +197,26 @@ def poi_cache_key(city: str, keyword: str) -> str:
     return f"tripagent:poi:{city}:{keyword}"
 
 
+def ticket_cache_key(name: str, visit_date: Any = None) -> str:
+    """门票实时价格缓存键。规范化景点空白与参观日期格式。"""
+    normalized_name = "".join(str(name or "").split())
+    if isinstance(visit_date, datetime):
+        normalized_date = visit_date.date().isoformat()
+    elif isinstance(visit_date, date):
+        normalized_date = visit_date.isoformat()
+    else:
+        normalized_date = str(visit_date or "").strip()
+    return f"tripagent:ticket:{normalized_name}:{normalized_date}"
+
+
+def hotel_cache_key(city: str) -> str:
+    """城市连锁酒店推荐缓存键。格式：tripagent:hotel:{city}"""
+    return f"tripagent:hotel:{str(city or '').strip()}"
+
+
 # ─── TTL 常量 ──────────────────────────────────────────────────
 
 WEATHER_TTL = 4 * 3600    # 天气缓存 4 小时
 POI_TTL = 12 * 3600       # POI 缓存 12 小时
+TICKET_TTL = 6 * 3600     # 门票缓存 6 小时
+HOTEL_TTL = 12 * 3600     # 酒店缓存 12 小时

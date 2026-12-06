@@ -831,29 +831,38 @@ def _llm_call_timeout_seconds() -> float:
     return value if value > 0 else 240.0
 
 
+_LLM_DEADLINE_POOL = concurrent.futures.ThreadPoolExecutor(
+    max_workers=16,
+    thread_name_prefix="llm-deadline",
+)
+
+
 def _invoke_with_deadline(llm: Any, messages: Any, timeout: float | None = None) -> Any:
     """给同步 LLM 调用加墙钟上限。
 
     httpx 的 read timeout 会被流式分片不断重置：只要上游持续"滴"数据，一次调用就能拖到
     小时级（2026-11-09 实测一次 planner 调用挂了 7010 秒，最终仍返回结果）。
-    这里用线程 + ``future.result(timeout)`` 兜底，超时抛 ``TimeoutError``，
-    交由既有的重试/降级链路处理，不再无限等待。
+    这里用模块级有界线程池 + ``future.result(timeout)`` 兜底，超时抛 ``TimeoutError``，
+    交由既有的重试/降级链路处理，不再无限等待，也不在每次调用后 shutdown 池子。
     """
     limit = timeout if timeout is not None else _llm_call_timeout_seconds()
-    pool = concurrent.futures.ThreadPoolExecutor(max_workers=1)
-    future = pool.submit(llm.invoke, messages)
+    future = _LLM_DEADLINE_POOL.submit(llm.invoke, messages)
     try:
         return future.result(timeout=limit)
     except concurrent.futures.TimeoutError as exc:
+        future.cancel()
         raise TimeoutError(
             f"LLM 调用超过 {limit:.0f}s 未返回（可用 LLM_CALL_TIMEOUT_SECONDS 调整）"
         ) from exc
-    finally:
-        # 不等被放弃的线程，否则超时形同虚设。
-        pool.shutdown(wait=False)
 
 
-def invoke_structured(llm: Any, messages: list[tuple[str, str]], *, retries: int = 3) -> Any:
+def invoke_structured(
+    llm: Any,
+    messages: list[tuple[str, str]],
+    *,
+    retries: int = 2,
+    timeout: float | None = None,
+) -> Any:
     """调用结构化输出 LLM，对 None 和瞬时供应商错误做有界重试。
 
     DeepSeek function_calling 模式偶尔返回 None；重试若干次，
@@ -880,7 +889,7 @@ def invoke_structured(llm: Any, messages: list[tuple[str, str]], *, retries: int
         t0 = time.perf_counter()
         result = None
         try:
-            result = _invoke_with_deadline(llm, messages)
+            result = _invoke_with_deadline(llm, messages, timeout=timeout)
         except Exception as exc:
             elapsed = time.perf_counter() - t0
             record_call(

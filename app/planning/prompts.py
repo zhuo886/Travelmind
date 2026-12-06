@@ -25,7 +25,7 @@ PLANNER_SYSTEM = (
     "规则:1.景点相邻 2.符合用户游玩偏好，景点偏好 3.景点无重复 4。符合天气"
 
     "输出严格按字段顺序：\n"
-    "① reasoning：逐维度思考，每个维度写出本轮决策或改动结论——\n"
+    "① reasoning：按四维度逐一简短写出本轮结论（每维度不超过 1 句，全文控制在 100 字以内，只写结论不展开推演）——\n"
     "   【景点相邻】⚠️ 这个是必须满足的指标 对照候选池的『📍地理分区』标注"
     "（按真实坐标距离划分，比行政区更准——⚠️行政区名/区域相同不代表距离近，"
     "务必以『地理分区』为准）：优先把同一地理分区的景点排在同一天，不同分区尽量"
@@ -51,7 +51,7 @@ JOINT_PLANNER_SYSTEM = (
     "period只能是morning/afternoon/evening，时间只能为HH:MM，不能含日期。不得添加date、timeline、活动或统计字段。"
     "selection_reasons每项仅有name、reason、source_ids；source_ids只能引用本次输入提供的检索ID，无检索ID时为空数组。"
     "空餐馆候选时meal_slots必须为空数组，不在其他字段另造用餐时间轴。\n"
-    "解释保持简洁：reasoning用四个维度简述最终决定，尽量不超过180字；每条选点理由尽量不超过36字；"
+    "解释保持简洁：reasoning用四个维度简述最终决定，尽量不超过100字；每条选点理由尽量不超过36字；"
     "notes尽量不超过80字。理由中的数量和时长必须核对最终时刻表；不推断未提供的细分片区、设施、预约或交通事实。\n"
     "你是旅行行程规划师。请同时安排景点和餐馆，输出完整的逐日时间轴。\n"
     "景点只能来自景点候选池，餐馆只能来自餐馆候选池，禁止编造名称。\n"
@@ -84,7 +84,7 @@ REVIEWER_SYSTEM = (
     "全部达标才 approved=true；否则给出具体、可执行的 route_modify_opinion。"
     "若 approved=true 且没有需要提醒用户的事项，issues 留空。\n\n"
     "输出顺序严格按 schema 字段顺序：\n"
-    "① 先在 reasoning 字段对每条评审维度逐一分析，写出各维度的结论（合格/不合格+原因）；\n"
+    "① 先在 reasoning 字段对每条评审维度简述结论（合格/不合格+原因），每维度一句话，全文控制在 120 字以内；\n"
     "② 输出 preference_match_level，只能是 HIGH/MEDIUM/LOW；\n"
     "③ 输出 diversity_and_dining_level，只能是 GOOD/FAIR/POOR；\n"
     "④ 再从 reasoning 的结论中提炼 approved、score、route_modify_opinion、issues。score 仅作兼容日志参考，不要把硬约束问题用高分掩盖。\n"
@@ -141,7 +141,7 @@ SPOT_TIPS_SYSTEM = (
     "- entrance 只有在你确定具体门名时才填写；不确定则写『入口信息需通过景区官方渠道确认』，不得猜测\n"
     "- visit_order 只写有把握的景区内部节点，按实际游览先后排列；不确定则返回空列表\n"
     "- recommended_duration 给出合理的时间范围；无法判断则留空\n"
-    "- 输出顺序严格按 schema：先在 reasoning 中逐景点简要分析，再输出 tips\n"
+    "- 输出顺序严格按 schema：先在 reasoning 中逐景点写一句话要点分析，再输出 tips\n"
     "- tips 必须覆盖行程中的全部景点，name 逐字复制行程中的景点名"
 )
 

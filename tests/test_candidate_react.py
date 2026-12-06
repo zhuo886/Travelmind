@@ -1,5 +1,15 @@
+import pytest
+
+from app.core.cache import clear_local_cache
 from app.planning import candidate_react as cr
 from app.planning.schemas import TravelPlanState
+
+
+@pytest.fixture(autouse=True)
+def _isolate_local_cache():
+    clear_local_cache()
+    yield
+    clear_local_cache()
 
 
 def poi(name, indoor=False):
@@ -73,7 +83,7 @@ def test_bootstrap_search_shares_budget_and_does_not_send_full_request(monkeypat
     assert all(p["rating"] is None and p["rating_status"] == "unknown" for p in update["pois"])
     assert update["candidate_api_calls"] == 2
     assert update["candidate_search_round"] == 0
-    assert calls == [("北京", "", "110000"), ("北京", "博物馆", "140100")]
+    assert sorted(calls) == sorted([("北京", "", "110000"), ("北京", "博物馆", "140100")])
 
 
 def test_known_low_ratings_are_still_filtered(monkeypatch):

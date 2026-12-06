@@ -15,6 +15,17 @@ LLMProvider = Literal["openai", "grok", "deepseek", "doubao"]
 
 DEFAULT_PROVIDER = "deepseek"
 
+_LIGHT_OPENAI_TASK_TYPES = frozenset({
+    "intent",
+    "intent_extract",
+    "query_rewrite",
+    "candidate_react",
+    "spot_tips",
+    "meal_recommend",
+    "profile_extract",
+    "memory_extract",
+})
+
 
 def resolve_llm_provider() -> LLMProvider:
     """从环境变量解析 LLM 提供商，默认为 DeepSeek。"""
@@ -68,6 +79,12 @@ def build_structured_llm(
             primary_model=model,
         ).model
     if provider == "openai":
+        if (
+            thinking is None
+            and not (os.getenv("OPENAI_THINKING") or "").strip()
+            and (task_type or "").strip().lower() in _LIGHT_OPENAI_TASK_TYPES
+        ):
+            thinking = False
         from app.llm.openai import build_structured_openai
         return build_structured_openai(
             schema, model=model, temperature=temperature, thinking=thinking

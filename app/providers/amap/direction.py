@@ -7,8 +7,11 @@ import math
 import threading
 import time
 import urllib.parse
-import urllib.request
 from typing import Any
+
+import httpx
+
+from app.core.http import choose_http_proxy, get_shared_httpx_client
 
 
 _PLAN_CACHE: dict[tuple[Any, ...], tuple[float, dict[str, Any]]] = {}
@@ -16,10 +19,20 @@ _PLAN_CACHE_LOCK = threading.Lock()
 _PLAN_CACHE_TTL = 30 * 60
 
 
-def _fetch_json(url: str, timeout: float = 10.0) -> dict[str, Any]:
-    req = urllib.request.Request(url, headers={"User-Agent": "TripAgent/1.0"})
-    with urllib.request.urlopen(req, timeout=timeout) as response:
-        return json.loads(response.read().decode("utf-8"))
+def _fetch_json(url: str, timeout: float = 8.0) -> dict[str, Any]:
+    client = get_shared_httpx_client(choose_http_proxy())
+    try:
+        response = client.get(
+            url,
+            headers={"User-Agent": "TripAgent/1.0"},
+            timeout=timeout,
+            follow_redirects=True,
+        )
+        response.raise_for_status()
+        charset = response.encoding or "utf-8"
+        return json.loads(response.content.decode(charset, errors="replace"))
+    except httpx.HTTPError as exc:
+        raise OSError(f"高德路径请求失败：{exc}") from exc
 
 
 def _minutes(seconds: Any) -> int:
@@ -186,7 +199,7 @@ def plan_route_distance(
                 if normalized_mode == "drive"
                 else _walk_plan(origin, destination, api_key)
             )
-        except (OSError, ValueError, KeyError, json.JSONDecodeError):
+        except (OSError, httpx.HTTPError, ValueError, KeyError, json.JSONDecodeError):
             result = None
         if result:
             with _PLAN_CACHE_LOCK:
@@ -227,7 +240,7 @@ def plan_transport_leg(
     for attempt in range(2):
         try:
             plan = request_plan()
-        except (OSError, ValueError, KeyError, json.JSONDecodeError):
+        except (OSError, httpx.HTTPError, ValueError, KeyError, json.JSONDecodeError):
             plan = None
         if plan:
             with _PLAN_CACHE_LOCK:
