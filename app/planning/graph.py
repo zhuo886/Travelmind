@@ -128,7 +128,8 @@ def build_graph(
     g.add_edge("reviewer", "snapshot_reviewer")
     g.add_conditional_edges(
         "snapshot_reviewer", route_after_review,
-        {"planner": "planner", "time_check": "time_check", "finalize": "finalize_direct"},
+        {"planner": "planner", "time_check": "time_check",
+         "meal_search": "main_meal_output", "spot_tips": "spot_tips", "finalize": "finalize_direct"},
     )
     # time_check：无违规/达上限 → meal_search；有违规且未达上限 → planner 修正
     g.add_edge("time_check", "snapshot_time_check")
@@ -409,7 +410,8 @@ def build_modification_graph(model_name: str | None = None, memory_writer=None):
     g.add_edge("reviewer", "snapshot_reviewer")
     g.add_conditional_edges(
         "snapshot_reviewer", route_after_review,
-        {"planner": "planner", "time_check": "time_check", "finalize": "finalize_direct"},
+        {"planner": "planner", "time_check": "time_check",
+         "meal_search": "main_meal_output", "spot_tips": "spot_tips", "finalize": "finalize_direct"},
     )
     g.add_edge("time_check", "snapshot_time_check")
     g.add_conditional_edges(
@@ -455,7 +457,8 @@ def build_confirm_graph(model_name: str | None = None, memory_writer=None):
     g.add_edge("reviewer", "snapshot_reviewer")
     g.add_conditional_edges(
         "snapshot_reviewer", route_after_review,
-        {"planner": "planner", "time_check": "time_check", "finalize": "finalize_direct"},
+        {"planner": "planner", "time_check": "time_check",
+         "meal_search": "main_meal_output", "spot_tips": "spot_tips", "finalize": "finalize_direct"},
     )
     g.add_edge("planner", "route_distance_check")
     g.add_edge("time_check", "snapshot_time_check")

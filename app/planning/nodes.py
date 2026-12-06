@@ -35,8 +35,10 @@ from app.planning.schemas import (
     TravelRoute,
 )
 from app.planning.helpers import (
+    _TIME_RANGE_RE,
     amap_key,
     clean_pref,
+    closed_weekdays,
     cluster_pois_by_location,
     canonical_poi_name,
     dinner_anchor_spot,
@@ -115,29 +117,47 @@ def canonicalize_route_spot_names(
 
 def make_query_rewrite_node(model_name: str | None, user_id: str | None):
     """固定工作流：直接读取用户画像，单次结构化 LLM 调用改写 query 并输出冲突解析后的偏好字段。"""
-    rewrite_llm = build_structured_llm(
-        RewrittenQuery, model=model_name, temperature=0, task_type="query_rewrite"
-    )
+    rewrite_llm = None
 
     def query_rewrite(state: TravelPlanState) -> dict[str, Any]:
+        nonlocal rewrite_llm
         raw = state.query
         try:
             # Step 1：直接读画像（固定查全部三字段，不走 ReAct tool）
-            profile_text = "（该用户暂无历史画像）"
+            data: dict[str, Any] = {}
             if user_id:
                 with get_conn() as conn:
                     data = search_profile_fields(
                         user_id, ["attraction_prefs", "food_prefs", "habit_prefs"], conn
-                    )
-                if data and any(data.values()):
-                    parts = []
-                    if data.get("attraction_prefs"):
-                        parts.append("景点偏好：" + "、".join(data["attraction_prefs"]))
-                    if data.get("food_prefs"):
-                        parts.append("餐饮偏好：" + "、".join(data["food_prefs"]))
-                    if data.get("habit_prefs"):
-                        parts.append("游玩习惯：" + "、".join(data["habit_prefs"]))
-                    profile_text = "\n".join(parts)
+                    ) or {}
+            has_profile = any(
+                data.get(field) for field in ("attraction_prefs", "food_prefs", "habit_prefs")
+            )
+            if (
+                not has_profile
+                and not (state.modification_notes or "").strip()
+                and not (state.profile_hint or "").strip()
+            ):
+                return {
+                    "rewritten_query": raw,
+                    "history": state.history + ["[query_rewrite] 无历史画像，跳过改写"],
+                }
+
+            profile_text = "（该用户暂无历史画像）"
+            if has_profile:
+                parts = []
+                if data.get("attraction_prefs"):
+                    parts.append("景点偏好：" + "、".join(data["attraction_prefs"]))
+                if data.get("food_prefs"):
+                    parts.append("餐饮偏好：" + "、".join(data["food_prefs"]))
+                if data.get("habit_prefs"):
+                    parts.append("游玩习惯：" + "、".join(data["habit_prefs"]))
+                profile_text = "\n".join(parts)
+
+            if rewrite_llm is None:
+                rewrite_llm = build_structured_llm(
+                    RewrittenQuery, model=model_name, temperature=0, task_type="query_rewrite"
+                )
 
             # Step 2：单次结构化 LLM 调用（改写 + 冲突解析 + 输出偏好字段）
             intent_prefs = (
@@ -212,7 +232,7 @@ def make_intent_node(model_name: str | None, profile_hint: str = ""):
             missing.append("目的地")
         if not start:
             missing.append("出行开始日期")
-        if not end:
+        if not end and travel_days_hint <= 0:
             missing.append("出行结束日期")
 
         days = 0
@@ -221,6 +241,8 @@ def make_intent_node(model_name: str | None, profile_hint: str = ""):
                 missing.append("结束日期早于开始日期")
             else:
                 days = (end - start).days + 1
+        elif travel_days_hint > 0:
+            days = travel_days_hint
 
         # 天气查询在 intent 完成后由独立 weather_search 节点执行，
         # 可与 query_rewrite 并行，避免把外部 IO 阻塞在意图识别节点内。
@@ -370,7 +392,24 @@ def main_meal_candidate_search_node(state: TravelPlanState) -> dict[str, Any]:
 
 
 def main_meal_output_node(state: TravelPlanState) -> dict[str, Any]:
-    """主链路餐馆已由联合 Planner 选择，这个节点只标记输出就绪。"""
+    """主链路餐馆已由联合 Planner 选择，在收尾并发分支按需预取门票进 TTL 缓存。"""
+    if state.route and state.result_status != "FAILED":
+        try:
+            from app.providers.tickets.live import _ticket_cache_ttl_seconds
+            if _ticket_cache_ttl_seconds() > 0:
+                ticket_requests: list[tuple[str, date | str | None]] = []
+                for route_day in state.route:
+                    visit_date = None
+                    if state.travel_start_date and route_day.get("day"):
+                        visit_date = state.travel_start_date + timedelta(days=route_day["day"] - 1)
+                    ticket_requests.extend(
+                        (str(spot.get("name") or ""), visit_date)
+                        for spot in route_day.get("spots", []) if spot.get("name")
+                    )
+                if ticket_requests:
+                    lookup_live_ticket_prices(ticket_requests)
+        except Exception as exc:  # noqa: BLE001 - prefetch must never block meal output
+            logger.warning("[main_meal_output] ticket prefetch failed: %s", exc)
     return {
         "main_meal_status": state.main_meal_status if state.main_meal_candidates else "degraded",
         "history": state.history + [f"主链路餐馆时间轴就绪：{len(state.meal_slots)} 个节点"],
@@ -741,6 +780,59 @@ def _route_risk_flags(state: TravelPlanState) -> list[str]:
     return flags
 
 
+_STRONG_PREFERENCE_RE = re.compile(
+    r"不想|不要|不去|避免|排除|只去|仅|不要太赶|慢节奏|不早起|睡到自然醒|老人|老年|幼童|幼儿|带娃|婴儿|无障碍|轮椅"
+)
+_COMPLEX_OPENING_RULE_RE = re.compile(
+    r"停止入园|停止入场|最晚入园|停止售票|停止检票|淡季|旺季|冬令|夏令|节假日|法定假日|预约|分时段|夜场|仅限|除夕|春节|工作日|周末"
+)
+_LLM_TIME_CHECK_FLAGS = frozenset({
+    "opening_time_conflict",
+    "meal_opening_conflict",
+    "meal_time_structure",
+    "meal_overlap",
+})
+
+
+def _needs_llm_time_check(state: TravelPlanState, flags: list[str] | set[str] | None = None) -> bool:
+    """仅当存在确定性时间/餐饮冲突或规则无法覆盖的复杂开放文本时才升级 LLM time_check。"""
+    active_flags = set(_route_risk_flags(state) if flags is None else flags)
+    if _LLM_TIME_CHECK_FLAGS & active_flags:
+        return True
+    poi_by_name = {str(poi.get("name") or ""): poi for poi in (state.pois or [])}
+    for day in state.route or []:
+        if not isinstance(day, dict):
+            continue
+        for spot in day.get("spots") or []:
+            if not isinstance(spot, dict):
+                continue
+            name = str(spot.get("name") or "").strip()
+            if not name:
+                continue
+            canonical = name if name in poi_by_name else canonical_poi_name(name, state.pois or [])
+            poi = poi_by_name.get(canonical or name, {})
+            opening = "；".join(
+                dict.fromkeys(
+                    str(poi.get(key) or "").strip()
+                    for key in ("open_time", "business_hours")
+                    if str(poi.get(key) or "").strip()
+                )
+            )
+            if not opening or opening == "未知":
+                continue
+            if _COMPLEX_OPENING_RULE_RE.search(opening):
+                return True
+            ranges = _TIME_RANGE_RE.findall(opening)
+            if len(ranges) > 1:
+                return True
+            if re.search(r"周|星期|礼拜", opening):
+                if "周一至周日" not in opening and "每天" not in opening and not closed_weekdays(opening):
+                    return True
+            if not ranges and "全天" not in opening and "24小时" not in opening:
+                return True
+    return False
+
+
 def route_risk_gate_node(state: TravelPlanState, *, semantic_review: bool = True) -> dict[str, Any]:
     """Escalate only drafts with deterministic evidence of risk."""
     flags = _route_risk_flags(state)
@@ -764,12 +856,15 @@ def route_risk_gate_node(state: TravelPlanState, *, semantic_review: bool = True
         flag == prefix or flag.startswith(prefix + ":")
         for flag in flags for prefix in review_prefixes
     )
-    if semantic_review and (state.attraction_preference or state.habit_preference or re.search(r"喜欢|希望|不想|不要|避免|排除|偏好", state.query or "")):
+    pref_text = "\n".join(
+        str(part)
+        for part in (state.query, state.modification_notes, state.attraction_preference, state.habit_preference)
+        if part
+    )
+    if semantic_review and _STRONG_PREFERENCE_RE.search(pref_text):
         flags.append("preference_review")
         review_required = True
-    time_required = bool({"opening_time_conflict", "meal_opening_conflict", "meal_time_structure", "meal_overlap"} & set(flags))
-    if review_required:
-        time_required = True
+    time_required = _needs_llm_time_check(state, flags)
     skipped = not review_required and not time_required
     update: dict[str, Any] = {
         "route_risk_flags": flags,
@@ -778,14 +873,15 @@ def route_risk_gate_node(state: TravelPlanState, *, semantic_review: bool = True
         "time_check_required": time_required,
         "review_skipped": skipped,
     }
+    if not time_required:
+        update["time_check_status"] = (
+            "partial" if "opening_time_unknown" in flags else "ok"
+        )
     if skipped:
         update.update({
             "approved": True,
             "need_modify_route": False,
             "time_check_done": True,
-            "time_check_status": (
-                "partial" if "opening_time_unknown" in flags else "skipped"
-            ),
         })
     decision = "reviewer" if review_required else ("time_check" if time_required else "skip")
     record_risk_gate(decision, flags)
@@ -823,7 +919,8 @@ def _travel_dates_block(state: TravelPlanState) -> str:
 def make_joint_planner_node(model_name: str | None, *, knowledge_lookup=None, llm=None, invoke_fn=None):
     """主 LangGraph 专用 Planner：景点与餐馆共同生成时间轴。"""
     llm = llm if llm is not None else build_structured_llm(
-        TravelRoute, model=model_name, temperature=0.3, task_type="joint_planner"
+        TravelRoute, model=model_name, temperature=0.3, task_type="joint_planner",
+        thinking=planner_thinking_enabled(),
     )
     def planner(state: TravelPlanState) -> dict[str, Any]:
         from app.planning.poi_attributes import enrich_pois
@@ -843,6 +940,10 @@ def make_joint_planner_node(model_name: str | None, *, knowledge_lookup=None, ll
         constraint_block = f"{constraint_guard}\n" if constraint_guard else ""
         cluster_map = cluster_pois_by_location(state.pois, state.days)
         spot_text = format_spots_for_llm(state.pois, cluster_map)
+        if requires_indoor_only(state):
+            spot_text += "\n【仅室内约束】只能选择以下类型识别为室内的候选；若无候选则不要编造：\n" + "、".join(
+                str(p.get("name")) for p in state.pois if p.get("indoor") is True
+            )
         meal_text = "（无餐馆候选，餐馆时间块可留空并说明降级）"
         if state.main_meal_candidates:
             meal_text = "\n".join(
@@ -851,15 +952,43 @@ def make_joint_planner_node(model_name: str | None, *, knowledge_lookup=None, ll
                 f"坐标={item.get('location')} | 标签={item.get('keytag') or '无'}"
                 for item in state.main_meal_candidates[:30]
             )
+        distance_block = ""
+        if state.route_distance_legs or state.route_distance_note:
+            distance_block = "\n\n" + _format_route_distance_facts(
+                state.route_distance_legs, state.route_distance_note
+            )
+        hotel = resolve_hotel_summary(state)
+        anchor_block = anchor_prompt_block(hotel)
+        dialogue_block = ""
+        if state.planner_reviewer_dialogue:
+            dialogue_text = "\n".join(state.planner_reviewer_dialogue)
+            dialogue_block = (
+                f"\n\n【历轮沟通记录（请对照，确认哪些意见已响应、哪些【紧急必须优先改】仍未修复）】\n"
+                f"{dialogue_text}"
+            )
+        stale_block = ""
+        if state.route_stale_warning:
+            stale_block = (
+                f"\n\n🚨🚨【严重警告：上一轮你的输出与上上轮完全相同，days 字段一个景点都没变！】\n"
+                f"具体记录：{state.route_stale_warning}\n"
+                f"这说明你只改了 reasoning/notes 文字，但 days 里的景点列表原封不动地回显了旧版本。\n"
+                f"本轮你必须真正修改 days——至少换掉评审意见中明确要求替换的景点，"
+                f"或重新分配各天的景点组合。如果 days 再次与上一版完全相同，将被系统标记为规划失败。\n"
+            )
         feedback = state.route_modify_opinion or "无"
         old_route = json.dumps(state.route, ensure_ascii=False) if state.route else "无"
         prompt = (
             contract_text(state) +
             f"用户需求：{state.rewritten_query or state.query}\n"
+            f"本轮修复反馈（仅参考，必须对当前路线重新验证）：{json.dumps(state.repair_feedback, ensure_ascii=False)[-4000:]}\n"
             f"目的地：{state.destination}；天数：{state.days}；每天景点上限：{effective_daily_limit(state)}\n"
-            f"景点偏好：{state.attraction_preference or '无'}；用餐偏好：{state.food_preference or '无'}\n"
-            f"用餐时长：每餐约 {state.meal_duration_min} 分钟；步行上限：{state.max_walking_km or '未指定'} km\n"
-            f"天气：{format_weather_for_llm(state.weather_forecast) or '无天气信息'}\n"
+            f"单日总行程时长上限：{state.max_duration_hours if state.max_duration_hours is not None else '未指定'} 小时；"
+            f"最晚结束时间：{state.latest_end_time or '未指定'}。餐饮节点也计入总时间窗口。\n"
+            f"景点偏好：{state.attraction_preference or '无'}；用餐偏好：{state.food_preference or '无'}；游玩习惯/节奏：{state.habit_preference or '无'}\n"
+            f"用餐时长：每餐约 {state.meal_duration_min} 分钟；步行上限：{state.max_walking_km or '未指定'} km；雨天优先室内：{'是' if state.rain_indoor_priority else '否'}"
+            f"{_travel_dates_block(state)}\n"
+            f"天气：{format_weather_for_llm(state.weather_forecast) or '无天气信息'}"
+            f"{distance_block}{anchor_block}\n"
             f"景点候选池：\n{spot_text}\n\n"
             f"候选覆盖状态：{state.candidate_pool_status}；缺口：{state.candidate_missing_coverage}。"
             "候选不足时只用已有景点并说明缺口，不得编造景点。\n"
@@ -871,8 +1000,10 @@ def make_joint_planner_node(model_name: str | None, *, knowledge_lookup=None, ll
             f"原始需求：{state.query}；当前修改：{state.modification_notes or '无'}\n"
             f"{rag_block}\n"
             f"餐馆候选池：\n{meal_text}\n\n"
-            f"上一版路线（仅供修改参考）：{old_route}\n"
-            f"本轮修改/审核意见：{feedback}\n"
+            f"上一版路线（仅供修改参考）：{old_route}"
+            f"{stale_block}\n"
+            f"本轮修改/审核意见：{feedback}"
+            f"{dialogue_block}\n"
             "请同时输出景点 days 和餐馆 meal_slots。meal_slots 的餐馆名必须逐字来自餐馆候选池，"
             "每个 meal_slots 必须有 day 对应关系（通过顺序从 start_time 判断），并确保时间不与景点重叠。"
         )
@@ -883,13 +1014,18 @@ def make_joint_planner_node(model_name: str | None, *, knowledge_lookup=None, ll
         except ValueError as exc:
             # Never release the previous draft after a failed repair.
             logger.warning("[joint_planner] invalid structured output (%s)", type(exc).__name__)
-            return {"pois": state.pois, "effective_max_per_day": effective_daily_limit(state), "route": [], "meal_slots": [], "selection_reasons": [], "rag_sources": [],
+            return {"pois": state.pois, "hotel_summary": hotel, "effective_max_per_day": effective_daily_limit(state), "route": [], "meal_slots": [], "selection_reasons": [], "rag_sources": [],
                     "approved": False, "review_round": state.max_review_rounds + 1,
                     "time_check_round": state.max_time_check_rounds, "time_check_done": True,
+                    "modification_concern": None,
                     "reviewer_issues": ["规划模型返回格式无效，本次未生成可用路线，请重新提交请求。"],
                     "history": state.history + ["[joint_planner] 结构化输出解析失败，停止本次规划"]}
         route = [day.model_dump() for day in result.days]
         replacements = canonicalize_route_spot_names(route, state.pois)
+        if hotel and hotel.get("location"):
+            shifted = align_day_starts_to_anchor(route, state.pois, hotel.get("location"))
+            if shifted:
+                logger.info("[joint_planner] 按住宿锚点修正了 %d 天的首站时间", shifted)
         # A lunch break is not a second attraction visit. Keep the first slot;
         # downstream rules still inspect the resulting route, including gaps.
         seen_names: set[str] = set()
@@ -926,8 +1062,23 @@ def make_joint_planner_node(model_name: str | None, *, knowledge_lookup=None, ll
             note += f"；规范化景点名称 {len(replacements)} 个"
         if removed_duplicates:
             note += f"；移除重复景点时间块 {removed_duplicates} 个（仍需校验剩余路线）"
+        rnd = state.review_round + 1
+        history = state.history
+        old_route_json = json.dumps(state.route, ensure_ascii=False, sort_keys=True)
+        new_route_json = json.dumps(route, ensure_ascii=False, sort_keys=True)
+        is_unchanged = bool(state.route_modify_opinion and state.route and old_route_json == new_route_json)
+        new_stale_warning = (
+            f"第{rnd}轮 Planner 输出的 route JSON 与第{rnd - 1}轮完全一致，days 字段零改动。"
+            if is_unchanged else ""
+        )
+        if is_unchanged:
+            history = history + [
+                f"⚠️ [第{rnd}轮] Planner route 与上一轮完全相同，未作任何修改",
+            ]
+        history = history + [f"[joint_planner] {note}"]
         return {
             "pois": state.pois,
+            "hotel_summary": hotel,
             "effective_max_per_day": effective_daily_limit(state),
             "route": route,
             "meal_slots": slots,
@@ -942,7 +1093,7 @@ def make_joint_planner_node(model_name: str | None, *, knowledge_lookup=None, ll
             "reviewer_preference_match_level": "MEDIUM",
             "reviewer_diversity_and_dining_level": "FAIR",
             "time_violations": [],
-            "time_check_done": False,
+            "time_check_done": bool(state.time_check_done),
             "time_check_status": "ok",
             "route_distance_legs": [],
             "route_distance_note": None,
@@ -951,12 +1102,13 @@ def make_joint_planner_node(model_name: str | None, *, knowledge_lookup=None, ll
             "review_required": True,
             "review_skipped": False,
             "risk_gate_rechecked": False,
-            "review_round": state.review_round + 1,
-            "history": state.history + [f"[joint_planner] {note}"],
+            "review_round": rnd,
+            "history": history,
             "planner_reviewer_dialogue": state.planner_reviewer_dialogue + [
-                f"[联合规划第{state.review_round + 1}轮] {note}"
+                f"[联合规划第{rnd}轮] {note}"
             ],
-            "route_stale_warning": "",
+            "modification_concern": getattr(result, "modification_concern", None) or None,
+            "route_stale_warning": new_stale_warning,
         }
 
     return planner
@@ -1347,7 +1499,7 @@ def make_planner_node(model_name: str | None):
             "reviewer_preference_match_level": "MEDIUM",
             "reviewer_diversity_and_dining_level": "FAIR",
             "time_violations": [],
-            "time_check_done": False,
+            "time_check_done": bool(state.time_check_done),
             "time_check_status": "ok",
             "route_distance_legs": [],
             "route_distance_note": None,
@@ -1565,31 +1717,43 @@ def _snapshot_no_progress(state: TravelPlanState) -> bool:
     return _codes(previous) == _codes(latest)
 
 
-def route_after_review(state: TravelPlanState) -> str:
-    """Recorded hard-clean, acceptable-enum drafts stop; severe defects rework.
+def _has_deliverable_snapshot(state: TravelPlanState) -> bool:
+    from app.planning.quality import NON_DELIVERABLE_L1_CODES
+    for snapshot in (state.route_history or []):
+        if not snapshot.get("l0_violations") and not any(
+            item.get("code") in NON_DELIVERABLE_L1_CODES
+            for item in (snapshot.get("l1_violations") or [])
+        ):
+            return True
+    return False
 
-    Legacy callers without a snapshot retain their independent time-check path.
-    """
-    # The snapshot is the authoritative unit of the bounded funnel.  Once the
-    # final allowed snapshot is recorded, never create another Planner draft.
-    # A hard-clean snapshot with acceptable enums exits instead of entering the
-    # independent time-check loop again.
-    if _snapshot_limit_reached(state):
+
+def _deliver_or_time_check(state: TravelPlanState) -> str | list[str]:
+    if not state.route:
         return "finalize"
-    if _latest_snapshot_is_clean(state):
-        # Code has checked L0/L1; minor model objections become user warnings.
-        return "finalize"
+    if (
+        state.time_check_required
+        and not state.time_check_done
+        and state.time_check_round < state.max_time_check_rounds
+    ):
+        return "time_check"
+    return ["meal_search", "spot_tips"]
+
+
+def route_after_review(state: TravelPlanState) -> str | list[str]:
+    """Recorded hard-clean, acceptable-enum drafts deliver or enter time_check; severe defects rework."""
     from app.planning.quality import terminal_infeasibility
+
     if terminal_infeasibility(state):
-        # 候选池无可行集 / 物理时间不可行：返工不可能修复，直接硬拒绝。
         return "finalize"
     if _snapshot_no_progress(state):
-        # 相同路线 + 相同缺陷码重复出现：停止无效返工。
-        return "finalize"
+        return _deliver_or_time_check(state) if _has_deliverable_snapshot(state) else "finalize"
+    if _snapshot_limit_reached(state) or _latest_snapshot_is_clean(state):
+        return _deliver_or_time_check(state)
     if state.route_history:
         return "planner"
     if state.approved or state.review_round > state.max_review_rounds:
-        return "time_check"
+        return _deliver_or_time_check(state)
     return "planner"
 
 
@@ -1608,11 +1772,11 @@ def route_after_planner(state: TravelPlanState) -> str:
 
 def route_after_risk_gate(state: TravelPlanState) -> str | list[str]:
     """Route low-risk drafts directly; escalate flagged drafts selectively."""
-    if state.time_check_done and state.time_check_required:
-        return "time_check"
+    if state.time_check_done:
+        return "time_check" if state.time_check_required else ["meal_search", "spot_tips"]
     if state.review_required:
         return "reviewer"
-    if state.time_check_required and not state.time_check_done:
+    if state.time_check_required:
         return "time_check"
     return ["meal_search", "spot_tips"]
 
@@ -1620,28 +1784,23 @@ def route_after_risk_gate(state: TravelPlanState) -> str | list[str]:
 def route_after_time_check(state: TravelPlanState) -> str | list[str]:
     """time_check 输出的下一跳：
 
-    - 无违规 → meal_search（时间合法）
-    - 达 max_time_check_rounds 上限 → meal_search（带剩余问题前进，由 finalize 透传给前端）
-    - 否则 → planner 修正
+    - 无违规 → ["meal_search", "spot_tips"]（时间合法）
+    - 达 max_time_check_rounds 上限 → ["meal_search", "spot_tips"]
+    - 有违规且未达上限 → planner 修正
     """
-    if _snapshot_limit_reached(state) or _latest_snapshot_is_clean(state):
-        return "finalize"
     from app.planning.quality import terminal_infeasibility
-    if terminal_infeasibility(state):
-        # 物理时间不可行不应继续进入 planner 返工。
+
+    if terminal_infeasibility(state) or not state.route:
         return "finalize"
     if _snapshot_no_progress(state):
-        # 相同路线 + 相同缺陷码重复出现：停止无效返工。
-        return "finalize"
-    if state.route_history:
-        return "planner"
-    # Exhaustion also applies when there are no time violations but residual
-    # meal/non-time risks would otherwise re-enter planner or reviewer forever.
-    if state.time_check_round >= state.max_time_check_rounds:
+        return ["meal_search", "spot_tips"] if _has_deliverable_snapshot(state) else "finalize"
+    if state.time_check_round >= state.max_time_check_rounds or _snapshot_limit_reached(state):
         return ["meal_search", "spot_tips"]
-    if not state.time_violations:
-        if state.review_round > state.max_review_rounds:
-            return ["meal_search", "spot_tips"]
+    if state.time_violations:
+        return "planner"
+    if _latest_snapshot_is_clean(state):
+        return ["meal_search", "spot_tips"]
+    if state.review_round <= state.max_review_rounds:
         if any(str(flag).startswith("meal_") for flag in (state.route_risk_flags or [])):
             return "planner"
         if state.risk_gate_rechecked and state.review_required and any(
@@ -1649,10 +1808,7 @@ def route_after_time_check(state: TravelPlanState) -> str | list[str]:
             for flag in (state.route_risk_flags or [])
         ):
             return "reviewer"
-        return ["meal_search", "spot_tips"]
-    if state.time_check_round >= state.max_time_check_rounds:
-        return ["meal_search", "spot_tips"]
-    return "planner"
+    return ["meal_search", "spot_tips"]
 
 
 # ─── time_check 专项 Agent ──────────────────────────────────
@@ -1703,7 +1859,7 @@ def make_time_check_node(model_name: str | None):
 
         try:
             result: TimeCheckResult = invoke_structured(
-                llm, [("system", TIME_CHECK_SYSTEM), ("human", prompt)], retries=3
+                llm, [("system", TIME_CHECK_SYSTEM), ("human", prompt)], retries=2
             )
         except Exception as exc:  # noqa: BLE001 - time check is degradable
             # 静默降级：不阻塞主流程，让用户能拿到行程
@@ -1875,7 +2031,7 @@ def make_meal_recommend_node(model_name: str | None):
             )
             try:
                 r: SingleDayMealPick = invoke_structured(
-                    llm, [("system", MEAL_SYSTEM), ("human", prompt)], retries=5
+                    llm, [("system", MEAL_SYSTEM), ("human", prompt)], retries=2
                 )
                 return DayMealPick(day=entry["day"], **r.model_dump())
             except Exception as exc:  # noqa: BLE001 - deterministic candidate fallback
@@ -2241,17 +2397,28 @@ def _finalize_impl(state: TravelPlanState) -> dict[str, Any]:
     # Recheck against original requirements; a later audit cannot erase them.
     # Snapshot selection has already separated L0 from L1. A legacy state with
     # no snapshots still receives the conservative empty-plan behavior.
+    service_status = {
+        "semantic_memory": state.semantic_memory_status,
+        "time_check": state.time_check_status,
+        "meal_search": state.meal_search_status,
+        "meal_recommend": state.meal_recommend_status,
+        "spot_tips": state.spot_tips_status,
+    }
+    if state.main_meal_status != "not_requested":
+        service_status["main_meal_search"] = state.main_meal_status
+    degraded_services = [
+        name for name, svc_status in service_status.items()
+        if svc_status in {"partial", "degraded"}
+    ]
+    degradation_messages = {
+        "semantic_memory": "个性化语义记忆暂不可用，本次规划未使用长期语义偏好。",
+        "time_check": "开放时间自动核查暂不可用，请在出发前通过景区官方渠道复核。",
+        "meal_search": "部分沿线餐厅信息未获取成功，请在出发前查看地图实时结果。",
+        "meal_recommend": "部分餐厅采用候选评分降级选择，请结合实时营业情况复核。",
+        "main_meal_search": "主链路餐馆候选查询部分失败，餐馆时间块可能为空或为降级结果。",
+        "spot_tips": "景点贴士生成暂不可用，请以景区官方游览须知为准。",
+    }
     if status == "FAILED" or hard_failures:
-        explanations = {
-            "route_structure": "缺少有效景点或行程结构不完整",
-            "indoor_constraint": "候选景点不能满足仅室内要求",
-            "heat_exposure_or_unknown_indoor": "高温11:00–15:00安排了室外或室内属性未知的景点",
-            "opening_time_conflict": "游玩时段与景点开放时间冲突",
-            "modification_time_unfulfilled": "路线未满足用户指定的游玩时段",
-            "walking_constraint": "步行距离超限或尚未核验",
-            "commute_time_conflict": "景点间预留的通勤时间不足",
-            "candidate_pool_preference_conflict": "候选池中没有满足纯室内要求的景点",
-        }
         reason = "；".join(item.get("message", item.get("code", "")) for item in hard_failures) or "审核未通过"
         if not hard_failures:
             reason = "；".join(
@@ -2268,6 +2435,99 @@ def _finalize_impl(state: TravelPlanState) -> dict[str, Any]:
                 "当前无法生成满足全部要求的路线：" + reason + "。请调整约束或补充候选后重新规划。"
             ],
         })
+        history = state.history + ["finalize：已组装最终计划"]
+        placed_names = {s["name"] for day_r in state.route for s in day_r.get("spots", [])}
+        candidate_spots = [
+            {k: v for k, v in s.items()
+             if k in ("name", "rating", "photo", "location", "open_time", "address")}
+            for s in state.pois
+            if s.get("name") and s["name"] not in placed_names
+        ][:20]
+        final_plan = {
+            "candidate_pool": {
+                "status": state.candidate_pool_status,
+                "missing_coverage": state.candidate_missing_coverage,
+                "coverage": state.candidate_coverage,
+                "search_rounds": state.candidate_search_round,
+                "api_calls": state.candidate_api_calls,
+                "effective_api_budget": effective_api_budget(state),
+            },
+            "query": state.query,
+            "destination": state.destination,
+            "start_date": state.travel_start_date.isoformat() if state.travel_start_date else None,
+            "end_date": state.travel_end_date.isoformat() if state.travel_end_date else None,
+            "days_count": state.days,
+            "preferences": {
+                "attraction": state.attraction_preference,
+                "food": state.food_preference,
+                "habit": state.habit_preference,
+            },
+            "approved": False,
+            "status": "FAILED",
+            "warnings": [],
+            "failure_reasons": list(state.failure_reasons or []),
+            "score_info": dict(state.score_info or {}),
+            "review_rounds": state.review_round,
+            "audit_policy": {
+                "review_skipped": state.review_skipped,
+                "review_required": state.review_required,
+                "time_check_required": state.time_check_required,
+                "risk_score": state.route_risk_score,
+                "risk_flags": state.route_risk_flags,
+            },
+            "weather_forecast": state.weather_forecast,
+            "weather_note": state.weather_note,
+            "meal_planning": {
+                "status": state.main_meal_status,
+                "duration_min": state.meal_duration_min,
+                "slots": list(state.meal_slots),
+            },
+            "route_issues": (
+                list(state.warnings or [])
+                + ["当前无法生成满足全部要求的路线，请调整约束或补充候选后重试。"]
+                + ([item.get("message", "") for item in state.failure_reasons
+                    if item.get("code") != "no_route_snapshot"]
+                   if had_route_content else [])
+                + [degradation_messages[name] for name in degraded_services]
+            ),
+            "service_status": service_status,
+            "degraded_services": degraded_services,
+            "days": [],
+            "meal_slots": list(state.meal_slots or []),
+            "hotel": None,
+            "budget_summary": {
+                "currency": "CNY",
+                "unit": "per_person",
+                "ticket_known": 0.0,
+                "meal_known": 0.0,
+                "meal_estimated": 0.0,
+                "transport_estimated": 0.0,
+                "known_subtotal": 0.0,
+                "estimated_subtotal": 0.0,
+                "unknown_items": [],
+                "lodging_nightly": None,
+                "lodging_nights": 0,
+                "lodging_estimated_total": None,
+                "note": "按人估算；门票来自本次实时网页查询，未知价格未计入合计。",
+            },
+            "candidate_spots": candidate_spots,
+            "knowledge_sources": list(state.rag_sources or []),
+            "selection_reasons": [r for r in state.selection_reasons if r.get("name") in placed_names],
+            "poi_attributes": {
+                p["name"]: p["planning_attributes"]
+                for p in state.pois
+                if p.get("name") in placed_names and p.get("planning_attributes")
+            },
+            "history": history,
+        }
+        return {
+            "final_plan": final_plan,
+            "history": history,
+            "result_status": "FAILED",
+            "warnings": [],
+            "failure_reasons": list(state.failure_reasons or []),
+            "score_info": dict(state.score_info or {}),
+        }
     else:
         state = state.model_copy(update={
             # ``PARTIAL_SUCCESS`` deliberately returns the best L0-safe route
@@ -2427,15 +2687,23 @@ def _finalize_impl(state: TravelPlanState) -> dict[str, Any]:
             index, prev_item, item, from_name, to_name = job
             existing = state_leg_map.get((int(day_no or 0), from_name, to_name))
             if existing and existing.get("distance_km") is not None:
+                leg_mode = existing.get("mode") or "walk"
+                distance_km = float(existing.get("distance_km"))
+                is_walk = leg_mode == "walk"
+                estimated_cost = 0 if is_walk else round(13 + max(0.0, distance_km - 3.0) * 2.3)
                 return index, {
                     "from": from_name, "to": to_name,
-                    "mode": existing.get("mode") or "walk",
-                    "mode_label": "步行" if existing.get("mode") == "walk" else "驾车",
+                    "mode": leg_mode,
+                    "mode_label": "步行" if is_walk else "打车/驾车",
                     "distance_km": existing.get("distance_km"),
                     "duration_min": existing.get("duration_min"),
-                    "estimated_cost": 0,
-                    "instruction": f"道路距离 {existing.get('distance_km')} km，约 {existing.get('duration_min')} 分钟。",
-                    "source": existing.get("source", "amap"), "estimate": False,
+                    "estimated_cost": estimated_cost,
+                    "instruction": (
+                        f"道路距离 {existing.get('distance_km')} km，约 {existing.get('duration_min')} 分钟。"
+                        if is_walk
+                        else f"道路距离 {existing.get('distance_km')} km，约 {existing.get('duration_min')} 分钟；打车估算约 ¥{estimated_cost}。"
+                    ),
+                    "source": existing.get("source", "amap"), "estimate": not is_walk,
                 }
             if api_key:
                 try:
@@ -2486,27 +2754,6 @@ def _finalize_impl(state: TravelPlanState) -> dict[str, Any]:
             "timeline": timeline, "budget": budget, "mobility_advice": mobility_advice,
         })
 
-    service_status = {
-        "semantic_memory": state.semantic_memory_status,
-        "time_check": state.time_check_status,
-        "meal_search": state.meal_search_status,
-        "meal_recommend": state.meal_recommend_status,
-        "spot_tips": state.spot_tips_status,
-    }
-    if state.main_meal_status != "not_requested":
-        service_status["main_meal_search"] = state.main_meal_status
-    degraded_services = [
-        name for name, status in service_status.items()
-        if status in {"partial", "degraded"}
-    ]
-    degradation_messages = {
-        "semantic_memory": "个性化语义记忆暂不可用，本次规划未使用长期语义偏好。",
-        "time_check": "开放时间自动核查暂不可用，请在出发前通过景区官方渠道复核。",
-        "meal_search": "部分沿线餐厅信息未获取成功，请在出发前查看地图实时结果。",
-        "meal_recommend": "部分餐厅采用候选评分降级选择，请结合实时营业情况复核。",
-        "main_meal_search": "主链路餐馆候选查询部分失败，餐馆时间块可能为空或为降级结果。",
-        "spot_tips": "景点贴士生成暂不可用，请以景区官方游览须知为准。",
-    }
     if state.result_status != "FAILED":
         state = state.model_copy(update={
             "warnings": list(dict.fromkeys([*(state.warnings or []),

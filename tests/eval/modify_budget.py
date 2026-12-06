@@ -115,6 +115,7 @@ _RESPONSE_BUILDERS: dict[str, Callable[[Any], Any]] = {
     # Planner 结果只用于让节点跑完，不参与计数，所以跳过校验。
     "TravelRoute": lambda state: TravelRoute.model_construct(
         reasoning="", days=[], meal_slots=[], selection_reasons=[], notes="",
+        modification_concern="",
     ),
 }
 
@@ -161,6 +162,9 @@ class _capture_scope:
             )
             patcher.start()
             self._patches.append(patcher)
+        hotel_patcher = patch("app.planning.nodes.recommend_chain_hotel", return_value=None)
+        hotel_patcher.start()
+        self._patches.append(hotel_patcher)
         return self.sink
 
     def __exit__(self, *_exc: Any) -> None:
