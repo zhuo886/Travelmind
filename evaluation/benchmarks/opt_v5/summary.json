@@ -1,0 +1,2733 @@
+{
+  "meta": {
+    "generated_at": "2026-12-06T08:34:36.267339+00:00",
+    "baseline_ref": "1e1358d",
+    "optimized_ref": "1dc366a",
+    "model": "qwen3.8-flash",
+    "provider": "openai",
+    "thinking_global": "disabled",
+    "thinking_planner": true,
+    "structured_method": "json_mode",
+    "redis_isolated": true,
+    "main_root": "Travelmind"
+  },
+  "l1": {
+    "baseline_B": {
+      "total_runs": 14,
+      "valid_runs": 14,
+      "error_runs": 0,
+      "latency_mean_s": 42.081,
+      "latency_p50_s": 45.0145,
+      "latency_p95_s": 77.6489,
+      "llm_calls_mean": 5.43,
+      "input_tokens_est_mean": 14690.1,
+      "output_tokens_est_mean": 1611.4,
+      "total_tokens_est_mean": 16301.5,
+      "reviewer_trigger_rate": 0.7143,
+      "review_rounds_mean": 1.429,
+      "risk_gate_entered_count": 10,
+      "risk_gate_skipped_count": 0,
+      "risk_gate_direct_pass_rate": 0.0,
+      "spot_tips_eligible_count": 8,
+      "spot_tips_coverage_mean": 0.0,
+      "delivery_success_rate": 1.0,
+      "clarify_accuracy": 1.0,
+      "nanjing_missing_fields_exact_rate": 0.0,
+      "failed_reject_accuracy": 1.0,
+      "node_ms": {
+        "attraction_search": {
+          "n": 10,
+          "mean_ms": 656.02,
+          "p50_ms": 688.6515
+        },
+        "candidate_react": {
+          "n": 10,
+          "mean_ms": 4905.55,
+          "p50_ms": 5871.457
+        },
+        "candidate_ready": {
+          "n": 10,
+          "mean_ms": 0.92,
+          "p50_ms": 0.8395
+        },
+        "candidate_search": {
+          "n": 10,
+          "mean_ms": 586.81,
+          "p50_ms": 646.3795
+        },
+        "candidate_validator": {
+          "n": 10,
+          "mean_ms": 8.19,
+          "p50_ms": 9.2145
+        },
+        "clarify": {
+          "n": 4,
+          "mean_ms": 0.78,
+          "p50_ms": 0.774
+        },
+        "finalize_direct": {
+          "n": 10,
+          "mean_ms": 3716.57,
+          "p50_ms": 3450.454
+        },
+        "finalize_total": {
+          "n": 10,
+          "mean_ms": 3716.57,
+          "p50_ms": 3450.454
+        },
+        "intent": {
+          "n": 14,
+          "mean_ms": 3952.67,
+          "p50_ms": 4025.5055
+        },
+        "main_meal_search": {
+          "n": 10,
+          "mean_ms": 459.78,
+          "p50_ms": 458.0865
+        },
+        "planner": {
+          "n": 10,
+          "mean_ms": 21385.57,
+          "p50_ms": 17843.2515
+        },
+        "query_rewrite": {
+          "n": 10,
+          "mean_ms": 5058.13,
+          "p50_ms": 4676.1005
+        },
+        "reviewer": {
+          "n": 10,
+          "mean_ms": 15057.7,
+          "p50_ms": 13815.7895
+        },
+        "risk_gate": {
+          "n": 10,
+          "mean_ms": 7.99,
+          "p50_ms": 7.575
+        },
+        "route_distance_check": {
+          "n": 10,
+          "mean_ms": 562.2,
+          "p50_ms": 492.777
+        },
+        "snapshot_gate": {
+          "n": 10,
+          "mean_ms": 10.65,
+          "p50_ms": 9.9055
+        },
+        "snapshot_reviewer": {
+          "n": 10,
+          "mean_ms": 10.99,
+          "p50_ms": 9.7
+        },
+        "weather_search": {
+          "n": 10,
+          "mean_ms": 301.98,
+          "p50_ms": 299.062
+        }
+      }
+    },
+    "optimized_C": {
+      "total_runs": 14,
+      "valid_runs": 12,
+      "error_runs": 2,
+      "latency_mean_s": 33.65,
+      "latency_p50_s": 32.704,
+      "latency_p95_s": 63.389,
+      "llm_calls_mean": 5.92,
+      "input_tokens_est_mean": 15363.5,
+      "output_tokens_est_mean": 1638.7,
+      "total_tokens_est_mean": 17002.2,
+      "reviewer_trigger_rate": 0.75,
+      "review_rounds_mean": 1.5,
+      "risk_gate_entered_count": 9,
+      "risk_gate_skipped_count": 0,
+      "risk_gate_direct_pass_rate": 0.0,
+      "spot_tips_eligible_count": 7,
+      "spot_tips_coverage_mean": 1.0,
+      "delivery_success_rate": 1.0,
+      "clarify_accuracy": 1.0,
+      "nanjing_missing_fields_exact_rate": 1.0,
+      "failed_reject_accuracy": 1.0,
+      "node_ms": {
+        "attraction_search": {
+          "n": 9,
+          "mean_ms": 325.06,
+          "p50_ms": 324.558
+        },
+        "candidate_react": {
+          "n": 9,
+          "mean_ms": 2177.69,
+          "p50_ms": 2672.931
+        },
+        "candidate_ready": {
+          "n": 9,
+          "mean_ms": 0.86,
+          "p50_ms": 0.824
+        },
+        "candidate_search": {
+          "n": 9,
+          "mean_ms": 417.54,
+          "p50_ms": 359.781
+        },
+        "candidate_validator": {
+          "n": 9,
+          "mean_ms": 8.4,
+          "p50_ms": 6.266
+        },
+        "clarify": {
+          "n": 3,
+          "mean_ms": 0.46,
+          "p50_ms": 0.462
+        },
+        "finalize": {
+          "n": 7,
+          "mean_ms": 470.87,
+          "p50_ms": 385.619
+        },
+        "finalize_direct": {
+          "n": 2,
+          "mean_ms": 4.25,
+          "p50_ms": 4.2515
+        },
+        "finalize_total": {
+          "n": 9,
+          "mean_ms": 367.18,
+          "p50_ms": 332.339
+        },
+        "intent": {
+          "n": 12,
+          "mean_ms": 4447.96,
+          "p50_ms": 3968.286
+        },
+        "main_meal_search": {
+          "n": 9,
+          "mean_ms": 393.05,
+          "p50_ms": 391.1
+        },
+        "planner": {
+          "n": 9,
+          "mean_ms": 17255.25,
+          "p50_ms": 17257.604
+        },
+        "query_rewrite": {
+          "n": 9,
+          "mean_ms": 2.36,
+          "p50_ms": 1.794
+        },
+        "reviewer": {
+          "n": 9,
+          "mean_ms": 8956.56,
+          "p50_ms": 7312.456
+        },
+        "risk_gate": {
+          "n": 9,
+          "mean_ms": 8.5,
+          "p50_ms": 7.866
+        },
+        "route_distance_check": {
+          "n": 9,
+          "mean_ms": 577.4,
+          "p50_ms": 582.626
+        },
+        "snapshot_gate": {
+          "n": 9,
+          "mean_ms": 13.86,
+          "p50_ms": 12.666
+        },
+        "snapshot_reviewer": {
+          "n": 9,
+          "mean_ms": 14.49,
+          "p50_ms": 11.43
+        },
+        "snapshot_time_check": {
+          "n": 6,
+          "mean_ms": 5.62,
+          "p50_ms": 4.3295
+        },
+        "spot_tips": {
+          "n": 7,
+          "mean_ms": 5715.13,
+          "p50_ms": 4672.145
+        },
+        "time_check": {
+          "n": 6,
+          "mean_ms": 4234.76,
+          "p50_ms": 3931.632
+        },
+        "weather_search": {
+          "n": 9,
+          "mean_ms": 263.57,
+          "p50_ms": 268.934
+        }
+      }
+    },
+    "comparison": {
+      "latency_mean_s": {
+        "baseline": 42.081,
+        "optimized": 33.65,
+        "delta": -8.431,
+        "pct_change": -20.04,
+        "reduction_pct": 20.04,
+        "speedup_x": 1.25
+      },
+      "latency_p50_s": {
+        "baseline": 45.0145,
+        "optimized": 32.704,
+        "delta": -12.3105,
+        "pct_change": -27.35,
+        "reduction_pct": 27.35,
+        "speedup_x": 1.38
+      },
+      "llm_calls_mean": {
+        "baseline": 5.43,
+        "optimized": 5.92,
+        "delta": 0.49,
+        "pct_change": 9.02,
+        "reduction_pct": -9.02,
+        "speedup_x": 0.92
+      },
+      "total_tokens_est_mean": {
+        "baseline": 16301.5,
+        "optimized": 17002.2,
+        "delta": 700.7,
+        "pct_change": 4.3,
+        "reduction_pct": -4.3,
+        "speedup_x": 0.96
+      },
+      "reviewer_trigger_rate": {
+        "baseline": 0.7143,
+        "optimized": 0.75,
+        "delta": 0.0357,
+        "pct_change": 5.0,
+        "reduction_pct": -5.0,
+        "speedup_x": 0.95
+      },
+      "review_rounds_mean": {
+        "baseline": 1.429,
+        "optimized": 1.5,
+        "delta": 0.071,
+        "pct_change": 4.97,
+        "reduction_pct": -4.97,
+        "speedup_x": 0.95
+      },
+      "risk_gate_direct_pass_rate": {
+        "baseline": 0.0,
+        "optimized": 0.0,
+        "delta": 0.0,
+        "pct_change": null,
+        "reduction_pct": null,
+        "speedup_x": null
+      },
+      "spot_tips_coverage_mean": {
+        "baseline": 0.0,
+        "optimized": 1.0,
+        "delta": 1.0,
+        "pct_change": null,
+        "reduction_pct": null,
+        "speedup_x": null
+      },
+      "delivery_success_rate": {
+        "baseline": 1.0,
+        "optimized": 1.0,
+        "delta": 0.0,
+        "pct_change": 0.0,
+        "reduction_pct": null,
+        "speedup_x": 1.0
+      },
+      "clarify_accuracy": {
+        "baseline": 1.0,
+        "optimized": 1.0,
+        "delta": 0.0,
+        "pct_change": 0.0,
+        "reduction_pct": null,
+        "speedup_x": 1.0
+      },
+      "failed_reject_accuracy": {
+        "baseline": 1.0,
+        "optimized": 1.0,
+        "delta": 0.0,
+        "pct_change": 0.0,
+        "reduction_pct": null,
+        "speedup_x": 1.0
+      },
+      "node_ms": {
+        "attraction_search": {
+          "mean_ms": {
+            "baseline": 656.02,
+            "optimized": 325.06,
+            "delta": -330.96,
+            "pct_change": -50.45,
+            "reduction_pct": 50.45,
+            "speedup_x": 2.02
+          },
+          "p50_ms": {
+            "baseline": 688.6515,
+            "optimized": 324.558,
+            "delta": -364.0935,
+            "pct_change": -52.87,
+            "reduction_pct": 52.87,
+            "speedup_x": 2.12
+          }
+        },
+        "candidate_react": {
+          "mean_ms": {
+            "baseline": 4905.55,
+            "optimized": 2177.69,
+            "delta": -2727.86,
+            "pct_change": -55.61,
+            "reduction_pct": 55.61,
+            "speedup_x": 2.25
+          },
+          "p50_ms": {
+            "baseline": 5871.457,
+            "optimized": 2672.931,
+            "delta": -3198.526,
+            "pct_change": -54.48,
+            "reduction_pct": 54.48,
+            "speedup_x": 2.2
+          }
+        },
+        "candidate_ready": {
+          "mean_ms": {
+            "baseline": 0.92,
+            "optimized": 0.86,
+            "delta": -0.06,
+            "pct_change": -6.52,
+            "reduction_pct": 6.52,
+            "speedup_x": 1.07
+          },
+          "p50_ms": {
+            "baseline": 0.8395,
+            "optimized": 0.824,
+            "delta": -0.0155,
+            "pct_change": -1.85,
+            "reduction_pct": 1.85,
+            "speedup_x": 1.02
+          }
+        },
+        "candidate_search": {
+          "mean_ms": {
+            "baseline": 586.81,
+            "optimized": 417.54,
+            "delta": -169.27,
+            "pct_change": -28.85,
+            "reduction_pct": 28.85,
+            "speedup_x": 1.41
+          },
+          "p50_ms": {
+            "baseline": 646.3795,
+            "optimized": 359.781,
+            "delta": -286.5985,
+            "pct_change": -44.34,
+            "reduction_pct": 44.34,
+            "speedup_x": 1.8
+          }
+        },
+        "candidate_validator": {
+          "mean_ms": {
+            "baseline": 8.19,
+            "optimized": 8.4,
+            "delta": 0.21,
+            "pct_change": 2.56,
+            "reduction_pct": -2.56,
+            "speedup_x": 0.97
+          },
+          "p50_ms": {
+            "baseline": 9.2145,
+            "optimized": 6.266,
+            "delta": -2.9485,
+            "pct_change": -32.0,
+            "reduction_pct": 32.0,
+            "speedup_x": 1.47
+          }
+        },
+        "clarify": {
+          "mean_ms": {
+            "baseline": 0.78,
+            "optimized": 0.46,
+            "delta": -0.32,
+            "pct_change": -41.03,
+            "reduction_pct": 41.03,
+            "speedup_x": 1.7
+          },
+          "p50_ms": {
+            "baseline": 0.774,
+            "optimized": 0.462,
+            "delta": -0.312,
+            "pct_change": -40.31,
+            "reduction_pct": 40.31,
+            "speedup_x": 1.68
+          }
+        },
+        "finalize": {
+          "mean_ms": {
+            "baseline": null,
+            "optimized": 470.87,
+            "delta": null,
+            "pct_change": null,
+            "reduction_pct": null,
+            "speedup_x": null
+          },
+          "p50_ms": {
+            "baseline": null,
+            "optimized": 385.619,
+            "delta": null,
+            "pct_change": null,
+            "reduction_pct": null,
+            "speedup_x": null
+          }
+        },
+        "finalize_direct": {
+          "mean_ms": {
+            "baseline": 3716.57,
+            "optimized": 4.25,
+            "delta": -3712.32,
+            "pct_change": -99.89,
+            "reduction_pct": 99.89,
+            "speedup_x": 874.49
+          },
+          "p50_ms": {
+            "baseline": 3450.454,
+            "optimized": 4.2515,
+            "delta": -3446.2025,
+            "pct_change": -99.88,
+            "reduction_pct": 99.88,
+            "speedup_x": 811.59
+          }
+        },
+        "finalize_total": {
+          "mean_ms": {
+            "baseline": 3716.57,
+            "optimized": 367.18,
+            "delta": -3349.39,
+            "pct_change": -90.12,
+            "reduction_pct": 90.12,
+            "speedup_x": 10.12
+          },
+          "p50_ms": {
+            "baseline": 3450.454,
+            "optimized": 332.339,
+            "delta": -3118.115,
+            "pct_change": -90.37,
+            "reduction_pct": 90.37,
+            "speedup_x": 10.38
+          }
+        },
+        "intent": {
+          "mean_ms": {
+            "baseline": 3952.67,
+            "optimized": 4447.96,
+            "delta": 495.29,
+            "pct_change": 12.53,
+            "reduction_pct": -12.53,
+            "speedup_x": 0.89
+          },
+          "p50_ms": {
+            "baseline": 4025.5055,
+            "optimized": 3968.286,
+            "delta": -57.2195,
+            "pct_change": -1.42,
+            "reduction_pct": 1.42,
+            "speedup_x": 1.01
+          }
+        },
+        "main_meal_search": {
+          "mean_ms": {
+            "baseline": 459.78,
+            "optimized": 393.05,
+            "delta": -66.73,
+            "pct_change": -14.51,
+            "reduction_pct": 14.51,
+            "speedup_x": 1.17
+          },
+          "p50_ms": {
+            "baseline": 458.0865,
+            "optimized": 391.1,
+            "delta": -66.9865,
+            "pct_change": -14.62,
+            "reduction_pct": 14.62,
+            "speedup_x": 1.17
+          }
+        },
+        "planner": {
+          "mean_ms": {
+            "baseline": 21385.57,
+            "optimized": 17255.25,
+            "delta": -4130.32,
+            "pct_change": -19.31,
+            "reduction_pct": 19.31,
+            "speedup_x": 1.24
+          },
+          "p50_ms": {
+            "baseline": 17843.2515,
+            "optimized": 17257.604,
+            "delta": -585.6475,
+            "pct_change": -3.28,
+            "reduction_pct": 3.28,
+            "speedup_x": 1.03
+          }
+        },
+        "query_rewrite": {
+          "mean_ms": {
+            "baseline": 5058.13,
+            "optimized": 2.36,
+            "delta": -5055.77,
+            "pct_change": -99.95,
+            "reduction_pct": 99.95,
+            "speedup_x": 2143.28
+          },
+          "p50_ms": {
+            "baseline": 4676.1005,
+            "optimized": 1.794,
+            "delta": -4674.3065,
+            "pct_change": -99.96,
+            "reduction_pct": 99.96,
+            "speedup_x": 2606.52
+          }
+        },
+        "reviewer": {
+          "mean_ms": {
+            "baseline": 15057.7,
+            "optimized": 8956.56,
+            "delta": -6101.14,
+            "pct_change": -40.52,
+            "reduction_pct": 40.52,
+            "speedup_x": 1.68
+          },
+          "p50_ms": {
+            "baseline": 13815.7895,
+            "optimized": 7312.456,
+            "delta": -6503.3335,
+            "pct_change": -47.07,
+            "reduction_pct": 47.07,
+            "speedup_x": 1.89
+          }
+        },
+        "risk_gate": {
+          "mean_ms": {
+            "baseline": 7.99,
+            "optimized": 8.5,
+            "delta": 0.51,
+            "pct_change": 6.38,
+            "reduction_pct": -6.38,
+            "speedup_x": 0.94
+          },
+          "p50_ms": {
+            "baseline": 7.575,
+            "optimized": 7.866,
+            "delta": 0.291,
+            "pct_change": 3.84,
+            "reduction_pct": -3.84,
+            "speedup_x": 0.96
+          }
+        },
+        "route_distance_check": {
+          "mean_ms": {
+            "baseline": 562.2,
+            "optimized": 577.4,
+            "delta": 15.2,
+            "pct_change": 2.7,
+            "reduction_pct": -2.7,
+            "speedup_x": 0.97
+          },
+          "p50_ms": {
+            "baseline": 492.777,
+            "optimized": 582.626,
+            "delta": 89.849,
+            "pct_change": 18.23,
+            "reduction_pct": -18.23,
+            "speedup_x": 0.85
+          }
+        },
+        "snapshot_gate": {
+          "mean_ms": {
+            "baseline": 10.65,
+            "optimized": 13.86,
+            "delta": 3.21,
+            "pct_change": 30.14,
+            "reduction_pct": -30.14,
+            "speedup_x": 0.77
+          },
+          "p50_ms": {
+            "baseline": 9.9055,
+            "optimized": 12.666,
+            "delta": 2.7605,
+            "pct_change": 27.87,
+            "reduction_pct": -27.87,
+            "speedup_x": 0.78
+          }
+        },
+        "snapshot_reviewer": {
+          "mean_ms": {
+            "baseline": 10.99,
+            "optimized": 14.49,
+            "delta": 3.5,
+            "pct_change": 31.85,
+            "reduction_pct": -31.85,
+            "speedup_x": 0.76
+          },
+          "p50_ms": {
+            "baseline": 9.7,
+            "optimized": 11.43,
+            "delta": 1.73,
+            "pct_change": 17.84,
+            "reduction_pct": -17.84,
+            "speedup_x": 0.85
+          }
+        },
+        "snapshot_time_check": {
+          "mean_ms": {
+            "baseline": null,
+            "optimized": 5.62,
+            "delta": null,
+            "pct_change": null,
+            "reduction_pct": null,
+            "speedup_x": null
+          },
+          "p50_ms": {
+            "baseline": null,
+            "optimized": 4.3295,
+            "delta": null,
+            "pct_change": null,
+            "reduction_pct": null,
+            "speedup_x": null
+          }
+        },
+        "spot_tips": {
+          "mean_ms": {
+            "baseline": null,
+            "optimized": 5715.13,
+            "delta": null,
+            "pct_change": null,
+            "reduction_pct": null,
+            "speedup_x": null
+          },
+          "p50_ms": {
+            "baseline": null,
+            "optimized": 4672.145,
+            "delta": null,
+            "pct_change": null,
+            "reduction_pct": null,
+            "speedup_x": null
+          }
+        },
+        "time_check": {
+          "mean_ms": {
+            "baseline": null,
+            "optimized": 4234.76,
+            "delta": null,
+            "pct_change": null,
+            "reduction_pct": null,
+            "speedup_x": null
+          },
+          "p50_ms": {
+            "baseline": null,
+            "optimized": 3931.632,
+            "delta": null,
+            "pct_change": null,
+            "reduction_pct": null,
+            "speedup_x": null
+          }
+        },
+        "weather_search": {
+          "mean_ms": {
+            "baseline": 301.98,
+            "optimized": 263.57,
+            "delta": -38.41,
+            "pct_change": -12.72,
+            "reduction_pct": 12.72,
+            "speedup_x": 1.15
+          },
+          "p50_ms": {
+            "baseline": 299.062,
+            "optimized": 268.934,
+            "delta": -30.128,
+            "pct_change": -10.07,
+            "reduction_pct": 10.07,
+            "speedup_x": 1.11
+          }
+        }
+      }
+    },
+    "by_case": {
+      "beijing-2d-positive-pref": {
+        "baseline_B": {
+          "total_runs": 2,
+          "valid_runs": 2,
+          "error_runs": 0,
+          "latency_mean_s": 78.269,
+          "latency_p50_s": 78.2685,
+          "latency_p95_s": 106.0682,
+          "llm_calls_mean": 9.0,
+          "input_tokens_est_mean": 30438.5,
+          "output_tokens_est_mean": 3218.5,
+          "total_tokens_est_mean": 33657.0,
+          "reviewer_trigger_rate": 1.0,
+          "review_rounds_mean": 2.5,
+          "risk_gate_entered_count": 2,
+          "risk_gate_skipped_count": 0,
+          "risk_gate_direct_pass_rate": 0.0,
+          "spot_tips_eligible_count": 2,
+          "spot_tips_coverage_mean": 0.0,
+          "delivery_success_rate": 1.0,
+          "clarify_accuracy": null,
+          "nanjing_missing_fields_exact_rate": null,
+          "failed_reject_accuracy": null,
+          "node_ms": {
+            "attraction_search": {
+              "n": 2,
+              "mean_ms": 668.48,
+              "p50_ms": 668.479
+            },
+            "candidate_react": {
+              "n": 2,
+              "mean_ms": 8259.35,
+              "p50_ms": 8259.351
+            },
+            "candidate_ready": {
+              "n": 2,
+              "mean_ms": 1.01,
+              "p50_ms": 1.0145
+            },
+            "candidate_search": {
+              "n": 2,
+              "mean_ms": 776.29,
+              "p50_ms": 776.2925
+            },
+            "candidate_validator": {
+              "n": 2,
+              "mean_ms": 10.55,
+              "p50_ms": 10.551
+            },
+            "finalize_direct": {
+              "n": 2,
+              "mean_ms": 5074.65,
+              "p50_ms": 5074.6465
+            },
+            "finalize_total": {
+              "n": 2,
+              "mean_ms": 5074.65,
+              "p50_ms": 5074.6465
+            },
+            "intent": {
+              "n": 2,
+              "mean_ms": 3653.49,
+              "p50_ms": 3653.4855
+            },
+            "main_meal_search": {
+              "n": 2,
+              "mean_ms": 479.57,
+              "p50_ms": 479.575
+            },
+            "planner": {
+              "n": 2,
+              "mean_ms": 34765.67,
+              "p50_ms": 34765.6705
+            },
+            "query_rewrite": {
+              "n": 2,
+              "mean_ms": 5100.11,
+              "p50_ms": 5100.115
+            },
+            "reviewer": {
+              "n": 2,
+              "mean_ms": 18122.24,
+              "p50_ms": 18122.2405
+            },
+            "risk_gate": {
+              "n": 2,
+              "mean_ms": 10.76,
+              "p50_ms": 10.7635
+            },
+            "route_distance_check": {
+              "n": 2,
+              "mean_ms": 814.05,
+              "p50_ms": 814.0535
+            },
+            "snapshot_gate": {
+              "n": 2,
+              "mean_ms": 11.77,
+              "p50_ms": 11.7675
+            },
+            "snapshot_reviewer": {
+              "n": 2,
+              "mean_ms": 12.06,
+              "p50_ms": 12.062
+            },
+            "weather_search": {
+              "n": 2,
+              "mean_ms": 289.9,
+              "p50_ms": 289.901
+            }
+          }
+        },
+        "optimized_C": {
+          "total_runs": 2,
+          "valid_runs": 1,
+          "error_runs": 1,
+          "latency_mean_s": 47.007,
+          "latency_p50_s": 47.007,
+          "latency_p95_s": 47.007,
+          "llm_calls_mean": 7.0,
+          "input_tokens_est_mean": 14741.0,
+          "output_tokens_est_mean": 2341.0,
+          "total_tokens_est_mean": 17082.0,
+          "reviewer_trigger_rate": 1.0,
+          "review_rounds_mean": 1.0,
+          "risk_gate_entered_count": 1,
+          "risk_gate_skipped_count": 0,
+          "risk_gate_direct_pass_rate": 0.0,
+          "spot_tips_eligible_count": 1,
+          "spot_tips_coverage_mean": 1.0,
+          "delivery_success_rate": 1.0,
+          "clarify_accuracy": null,
+          "nanjing_missing_fields_exact_rate": null,
+          "failed_reject_accuracy": null,
+          "node_ms": {
+            "attraction_search": {
+              "n": 1,
+              "mean_ms": 324.56,
+              "p50_ms": 324.558
+            },
+            "candidate_react": {
+              "n": 1,
+              "mean_ms": 3391.39,
+              "p50_ms": 3391.393
+            },
+            "candidate_ready": {
+              "n": 1,
+              "mean_ms": 0.72,
+              "p50_ms": 0.723
+            },
+            "candidate_search": {
+              "n": 1,
+              "mean_ms": 715.3,
+              "p50_ms": 715.303
+            },
+            "candidate_validator": {
+              "n": 1,
+              "mean_ms": 12.14,
+              "p50_ms": 12.141
+            },
+            "finalize": {
+              "n": 1,
+              "mean_ms": 753.73,
+              "p50_ms": 753.73
+            },
+            "finalize_total": {
+              "n": 1,
+              "mean_ms": 753.73,
+              "p50_ms": 753.73
+            },
+            "intent": {
+              "n": 1,
+              "mean_ms": 3976.2,
+              "p50_ms": 3976.203
+            },
+            "main_meal_search": {
+              "n": 1,
+              "mean_ms": 450.2,
+              "p50_ms": 450.205
+            },
+            "planner": {
+              "n": 1,
+              "mean_ms": 11806.65,
+              "p50_ms": 11806.649
+            },
+            "query_rewrite": {
+              "n": 1,
+              "mean_ms": 2.01,
+              "p50_ms": 2.01
+            },
+            "reviewer": {
+              "n": 1,
+              "mean_ms": 7312.46,
+              "p50_ms": 7312.456
+            },
+            "risk_gate": {
+              "n": 1,
+              "mean_ms": 6.02,
+              "p50_ms": 6.019
+            },
+            "route_distance_check": {
+              "n": 1,
+              "mean_ms": 624.92,
+              "p50_ms": 624.924
+            },
+            "snapshot_gate": {
+              "n": 1,
+              "mean_ms": 4.25,
+              "p50_ms": 4.245
+            },
+            "snapshot_reviewer": {
+              "n": 1,
+              "mean_ms": 10.37,
+              "p50_ms": 10.366
+            },
+            "snapshot_time_check": {
+              "n": 1,
+              "mean_ms": 7.05,
+              "p50_ms": 7.054
+            },
+            "spot_tips": {
+              "n": 1,
+              "mean_ms": 9837.59,
+              "p50_ms": 9837.592
+            },
+            "time_check": {
+              "n": 1,
+              "mean_ms": 6912.12,
+              "p50_ms": 6912.122
+            },
+            "weather_search": {
+              "n": 1,
+              "mean_ms": 254.93,
+              "p50_ms": 254.933
+            }
+          }
+        }
+      },
+      "chengdu-weekend-tea": {
+        "baseline_B": {
+          "total_runs": 2,
+          "valid_runs": 2,
+          "error_runs": 0,
+          "latency_mean_s": 48.867,
+          "latency_p50_s": 48.867,
+          "latency_p95_s": 56.4279,
+          "llm_calls_mean": 6.5,
+          "input_tokens_est_mean": 15537.0,
+          "output_tokens_est_mean": 1908.0,
+          "total_tokens_est_mean": 17445.0,
+          "reviewer_trigger_rate": 1.0,
+          "review_rounds_mean": 1.5,
+          "risk_gate_entered_count": 2,
+          "risk_gate_skipped_count": 0,
+          "risk_gate_direct_pass_rate": 0.0,
+          "spot_tips_eligible_count": 2,
+          "spot_tips_coverage_mean": 0.0,
+          "delivery_success_rate": 1.0,
+          "clarify_accuracy": null,
+          "nanjing_missing_fields_exact_rate": null,
+          "failed_reject_accuracy": null,
+          "node_ms": {
+            "attraction_search": {
+              "n": 2,
+              "mean_ms": 646.34,
+              "p50_ms": 646.341
+            },
+            "candidate_react": {
+              "n": 2,
+              "mean_ms": 5967.4,
+              "p50_ms": 5967.3965
+            },
+            "candidate_ready": {
+              "n": 2,
+              "mean_ms": 0.91,
+              "p50_ms": 0.914
+            },
+            "candidate_search": {
+              "n": 2,
+              "mean_ms": 799.61,
+              "p50_ms": 799.6065
+            },
+            "candidate_validator": {
+              "n": 2,
+              "mean_ms": 8.31,
+              "p50_ms": 8.306
+            },
+            "finalize_direct": {
+              "n": 2,
+              "mean_ms": 3340.1,
+              "p50_ms": 3340.0975
+            },
+            "finalize_total": {
+              "n": 2,
+              "mean_ms": 3340.1,
+              "p50_ms": 3340.0975
+            },
+            "intent": {
+              "n": 2,
+              "mean_ms": 4756.88,
+              "p50_ms": 4756.883
+            },
+            "main_meal_search": {
+              "n": 2,
+              "mean_ms": 449.87,
+              "p50_ms": 449.8735
+            },
+            "planner": {
+              "n": 2,
+              "mean_ms": 16679.65,
+              "p50_ms": 16679.6525
+            },
+            "query_rewrite": {
+              "n": 2,
+              "mean_ms": 4342.74,
+              "p50_ms": 4342.7435
+            },
+            "reviewer": {
+              "n": 2,
+              "mean_ms": 10523.3,
+              "p50_ms": 10523.303
+            },
+            "risk_gate": {
+              "n": 2,
+              "mean_ms": 8.83,
+              "p50_ms": 8.828
+            },
+            "route_distance_check": {
+              "n": 2,
+              "mean_ms": 705.53,
+              "p50_ms": 705.531
+            },
+            "snapshot_gate": {
+              "n": 2,
+              "mean_ms": 11.39,
+              "p50_ms": 11.391
+            },
+            "snapshot_reviewer": {
+              "n": 2,
+              "mean_ms": 11.45,
+              "p50_ms": 11.448
+            },
+            "weather_search": {
+              "n": 2,
+              "mean_ms": 301.92,
+              "p50_ms": 301.921
+            }
+          }
+        },
+        "optimized_C": {
+          "total_runs": 2,
+          "valid_runs": 2,
+          "error_runs": 0,
+          "latency_mean_s": 52.085,
+          "latency_p50_s": 52.0855,
+          "latency_p95_s": 60.825,
+          "llm_calls_mean": 8.0,
+          "input_tokens_est_mean": 21414.0,
+          "output_tokens_est_mean": 2738.5,
+          "total_tokens_est_mean": 24152.5,
+          "reviewer_trigger_rate": 1.0,
+          "review_rounds_mean": 2.0,
+          "risk_gate_entered_count": 2,
+          "risk_gate_skipped_count": 0,
+          "risk_gate_direct_pass_rate": 0.0,
+          "spot_tips_eligible_count": 2,
+          "spot_tips_coverage_mean": 1.0,
+          "delivery_success_rate": 1.0,
+          "clarify_accuracy": null,
+          "nanjing_missing_fields_exact_rate": null,
+          "failed_reject_accuracy": null,
+          "node_ms": {
+            "attraction_search": {
+              "n": 2,
+              "mean_ms": 337.36,
+              "p50_ms": 337.362
+            },
+            "candidate_react": {
+              "n": 2,
+              "mean_ms": 3065.03,
+              "p50_ms": 3065.035
+            },
+            "candidate_ready": {
+              "n": 2,
+              "mean_ms": 0.93,
+              "p50_ms": 0.927
+            },
+            "candidate_search": {
+              "n": 2,
+              "mean_ms": 425.03,
+              "p50_ms": 425.028
+            },
+            "candidate_validator": {
+              "n": 2,
+              "mean_ms": 8.64,
+              "p50_ms": 8.6395
+            },
+            "finalize": {
+              "n": 2,
+              "mean_ms": 696.08,
+              "p50_ms": 696.084
+            },
+            "finalize_total": {
+              "n": 2,
+              "mean_ms": 696.08,
+              "p50_ms": 696.084
+            },
+            "intent": {
+              "n": 2,
+              "mean_ms": 7670.13,
+              "p50_ms": 7670.132
+            },
+            "main_meal_search": {
+              "n": 2,
+              "mean_ms": 413.86,
+              "p50_ms": 413.856
+            },
+            "planner": {
+              "n": 2,
+              "mean_ms": 18920.15,
+              "p50_ms": 18920.145
+            },
+            "query_rewrite": {
+              "n": 2,
+              "mean_ms": 3.59,
+              "p50_ms": 3.5905
+            },
+            "reviewer": {
+              "n": 2,
+              "mean_ms": 8540.7,
+              "p50_ms": 8540.6985
+            },
+            "risk_gate": {
+              "n": 2,
+              "mean_ms": 14.08,
+              "p50_ms": 14.0755
+            },
+            "route_distance_check": {
+              "n": 2,
+              "mean_ms": 1047.29,
+              "p50_ms": 1047.2875
+            },
+            "snapshot_gate": {
+              "n": 2,
+              "mean_ms": 23.85,
+              "p50_ms": 23.85
+            },
+            "snapshot_reviewer": {
+              "n": 2,
+              "mean_ms": 31.7,
+              "p50_ms": 31.7035
+            },
+            "snapshot_time_check": {
+              "n": 1,
+              "mean_ms": 10.22,
+              "p50_ms": 10.219
+            },
+            "spot_tips": {
+              "n": 2,
+              "mean_ms": 7647.89,
+              "p50_ms": 7647.892
+            },
+            "time_check": {
+              "n": 1,
+              "mean_ms": 4713.46,
+              "p50_ms": 4713.459
+            },
+            "weather_search": {
+              "n": 2,
+              "mean_ms": 255.01,
+              "p50_ms": 255.0105
+            }
+          }
+        }
+      },
+      "hangzhou-1d-date-hint": {
+        "baseline_B": {
+          "total_runs": 2,
+          "valid_runs": 2,
+          "error_runs": 0,
+          "latency_mean_s": 58.078,
+          "latency_p50_s": 58.0785,
+          "latency_p95_s": 60.4226,
+          "llm_calls_mean": 7.5,
+          "input_tokens_est_mean": 19275.0,
+          "output_tokens_est_mean": 1924.5,
+          "total_tokens_est_mean": 21199.5,
+          "reviewer_trigger_rate": 1.0,
+          "review_rounds_mean": 2.0,
+          "risk_gate_entered_count": 2,
+          "risk_gate_skipped_count": 0,
+          "risk_gate_direct_pass_rate": 0.0,
+          "spot_tips_eligible_count": 2,
+          "spot_tips_coverage_mean": 0.0,
+          "delivery_success_rate": 1.0,
+          "clarify_accuracy": null,
+          "nanjing_missing_fields_exact_rate": null,
+          "failed_reject_accuracy": null,
+          "node_ms": {
+            "attraction_search": {
+              "n": 2,
+              "mean_ms": 707.02,
+              "p50_ms": 707.0185
+            },
+            "candidate_react": {
+              "n": 2,
+              "mean_ms": 6787.87,
+              "p50_ms": 6787.873
+            },
+            "candidate_ready": {
+              "n": 2,
+              "mean_ms": 1.26,
+              "p50_ms": 1.2635
+            },
+            "candidate_search": {
+              "n": 2,
+              "mean_ms": 617.03,
+              "p50_ms": 617.034
+            },
+            "candidate_validator": {
+              "n": 2,
+              "mean_ms": 9.19,
+              "p50_ms": 9.1865
+            },
+            "finalize_direct": {
+              "n": 2,
+              "mean_ms": 3819.98,
+              "p50_ms": 3819.978
+            },
+            "finalize_total": {
+              "n": 2,
+              "mean_ms": 3819.98,
+              "p50_ms": 3819.978
+            },
+            "intent": {
+              "n": 2,
+              "mean_ms": 3961.71,
+              "p50_ms": 3961.7125
+            },
+            "main_meal_search": {
+              "n": 2,
+              "mean_ms": 460.65,
+              "p50_ms": 460.6455
+            },
+            "planner": {
+              "n": 2,
+              "mean_ms": 17843.25,
+              "p50_ms": 17843.2515
+            },
+            "query_rewrite": {
+              "n": 2,
+              "mean_ms": 6183.11,
+              "p50_ms": 6183.1115
+            },
+            "reviewer": {
+              "n": 2,
+              "mean_ms": 16461.46,
+              "p50_ms": 16461.458
+            },
+            "risk_gate": {
+              "n": 2,
+              "mean_ms": 7.67,
+              "p50_ms": 7.6735
+            },
+            "route_distance_check": {
+              "n": 2,
+              "mean_ms": 603.09,
+              "p50_ms": 603.0915
+            },
+            "snapshot_gate": {
+              "n": 2,
+              "mean_ms": 9.65,
+              "p50_ms": 9.6485
+            },
+            "snapshot_reviewer": {
+              "n": 2,
+              "mean_ms": 6.63,
+              "p50_ms": 6.633
+            },
+            "weather_search": {
+              "n": 2,
+              "mean_ms": 316.49,
+              "p50_ms": 316.486
+            }
+          }
+        },
+        "optimized_C": {
+          "total_runs": 2,
+          "valid_runs": 2,
+          "error_runs": 0,
+          "latency_mean_s": 54.406,
+          "latency_p50_s": 54.4055,
+          "latency_p95_s": 59.1382,
+          "llm_calls_mean": 10.0,
+          "input_tokens_est_mean": 29023.5,
+          "output_tokens_est_mean": 2683.5,
+          "total_tokens_est_mean": 31707.0,
+          "reviewer_trigger_rate": 1.0,
+          "review_rounds_mean": 3.0,
+          "risk_gate_entered_count": 2,
+          "risk_gate_skipped_count": 0,
+          "risk_gate_direct_pass_rate": 0.0,
+          "spot_tips_eligible_count": 2,
+          "spot_tips_coverage_mean": 1.0,
+          "delivery_success_rate": 1.0,
+          "clarify_accuracy": null,
+          "nanjing_missing_fields_exact_rate": null,
+          "failed_reject_accuracy": null,
+          "node_ms": {
+            "attraction_search": {
+              "n": 2,
+              "mean_ms": 301.98,
+              "p50_ms": 301.9795
+            },
+            "candidate_react": {
+              "n": 2,
+              "mean_ms": 2382.39,
+              "p50_ms": 2382.39
+            },
+            "candidate_ready": {
+              "n": 2,
+              "mean_ms": 0.81,
+              "p50_ms": 0.811
+            },
+            "candidate_search": {
+              "n": 2,
+              "mean_ms": 333.89,
+              "p50_ms": 333.89
+            },
+            "candidate_validator": {
+              "n": 2,
+              "mean_ms": 5.01,
+              "p50_ms": 5.0065
+            },
+            "finalize": {
+              "n": 2,
+              "mean_ms": 358.98,
+              "p50_ms": 358.979
+            },
+            "finalize_total": {
+              "n": 2,
+              "mean_ms": 358.98,
+              "p50_ms": 358.979
+            },
+            "intent": {
+              "n": 2,
+              "mean_ms": 4079.15,
+              "p50_ms": 4079.1525
+            },
+            "main_meal_search": {
+              "n": 2,
+              "mean_ms": 396.83,
+              "p50_ms": 396.831
+            },
+            "planner": {
+              "n": 2,
+              "mean_ms": 25522.4,
+              "p50_ms": 25522.401
+            },
+            "query_rewrite": {
+              "n": 2,
+              "mean_ms": 1.79,
+              "p50_ms": 1.7915
+            },
+            "reviewer": {
+              "n": 2,
+              "mean_ms": 11946.77,
+              "p50_ms": 11946.7655
+            },
+            "risk_gate": {
+              "n": 2,
+              "mean_ms": 9.33,
+              "p50_ms": 9.33
+            },
+            "route_distance_check": {
+              "n": 2,
+              "mean_ms": 662.17,
+              "p50_ms": 662.1705
+            },
+            "snapshot_gate": {
+              "n": 2,
+              "mean_ms": 14.41,
+              "p50_ms": 14.414
+            },
+            "snapshot_reviewer": {
+              "n": 2,
+              "mean_ms": 11.55,
+              "p50_ms": 11.5465
+            },
+            "snapshot_time_check": {
+              "n": 2,
+              "mean_ms": 4.33,
+              "p50_ms": 4.3295
+            },
+            "spot_tips": {
+              "n": 2,
+              "mean_ms": 4474.93,
+              "p50_ms": 4474.9315
+            },
+            "time_check": {
+              "n": 2,
+              "mean_ms": 3016.18,
+              "p50_ms": 3016.1825
+            },
+            "weather_search": {
+              "n": 2,
+              "mean_ms": 270.98,
+              "p50_ms": 270.9825
+            }
+          }
+        }
+      },
+      "nanjing-3d-history": {
+        "baseline_B": {
+          "total_runs": 2,
+          "valid_runs": 2,
+          "error_runs": 0,
+          "latency_mean_s": 4.01,
+          "latency_p50_s": 4.01,
+          "latency_p95_s": 4.0973,
+          "llm_calls_mean": 1.0,
+          "input_tokens_est_mean": 265.0,
+          "output_tokens_est_mean": 133.0,
+          "total_tokens_est_mean": 398.0,
+          "reviewer_trigger_rate": 0.0,
+          "review_rounds_mean": 0.0,
+          "risk_gate_entered_count": 0,
+          "risk_gate_skipped_count": 0,
+          "risk_gate_direct_pass_rate": null,
+          "spot_tips_eligible_count": 0,
+          "spot_tips_coverage_mean": null,
+          "delivery_success_rate": null,
+          "clarify_accuracy": 1.0,
+          "nanjing_missing_fields_exact_rate": 0.0,
+          "failed_reject_accuracy": null,
+          "node_ms": {
+            "clarify": {
+              "n": 2,
+              "mean_ms": 0.77,
+              "p50_ms": 0.774
+            },
+            "intent": {
+              "n": 2,
+              "mean_ms": 3079.17,
+              "p50_ms": 3079.1745
+            }
+          }
+        },
+        "optimized_C": {
+          "total_runs": 2,
+          "valid_runs": 1,
+          "error_runs": 1,
+          "latency_mean_s": 3.645,
+          "latency_p50_s": 3.645,
+          "latency_p95_s": 3.645,
+          "llm_calls_mean": 1.0,
+          "input_tokens_est_mean": 265.0,
+          "output_tokens_est_mean": 133.0,
+          "total_tokens_est_mean": 398.0,
+          "reviewer_trigger_rate": 0.0,
+          "review_rounds_mean": 0.0,
+          "risk_gate_entered_count": 0,
+          "risk_gate_skipped_count": 0,
+          "risk_gate_direct_pass_rate": null,
+          "spot_tips_eligible_count": 0,
+          "spot_tips_coverage_mean": null,
+          "delivery_success_rate": null,
+          "clarify_accuracy": 1.0,
+          "nanjing_missing_fields_exact_rate": 1.0,
+          "failed_reject_accuracy": null,
+          "node_ms": {
+            "clarify": {
+              "n": 1,
+              "mean_ms": 0.46,
+              "p50_ms": 0.462
+            },
+            "intent": {
+              "n": 1,
+              "mean_ms": 2824.6,
+              "p50_ms": 2824.597
+            }
+          }
+        }
+      },
+      "shanghai-1d-infeasible-hardreject": {
+        "baseline_B": {
+          "total_runs": 2,
+          "valid_runs": 2,
+          "error_runs": 0,
+          "latency_mean_s": 50.215,
+          "latency_p50_s": 50.2145,
+          "latency_p95_s": 57.0234,
+          "llm_calls_mean": 6.0,
+          "input_tokens_est_mean": 16293.0,
+          "output_tokens_est_mean": 1886.5,
+          "total_tokens_est_mean": 18179.5,
+          "reviewer_trigger_rate": 1.0,
+          "review_rounds_mean": 1.5,
+          "risk_gate_entered_count": 2,
+          "risk_gate_skipped_count": 0,
+          "risk_gate_direct_pass_rate": 0.0,
+          "spot_tips_eligible_count": 0,
+          "spot_tips_coverage_mean": null,
+          "delivery_success_rate": null,
+          "clarify_accuracy": null,
+          "nanjing_missing_fields_exact_rate": null,
+          "failed_reject_accuracy": 1.0,
+          "node_ms": {
+            "attraction_search": {
+              "n": 2,
+              "mean_ms": 747.47,
+              "p50_ms": 747.4685
+            },
+            "candidate_react": {
+              "n": 2,
+              "mean_ms": 3511.24,
+              "p50_ms": 3511.237
+            },
+            "candidate_ready": {
+              "n": 2,
+              "mean_ms": 0.59,
+              "p50_ms": 0.5915
+            },
+            "candidate_search": {
+              "n": 2,
+              "mean_ms": 739.49,
+              "p50_ms": 739.4905
+            },
+            "candidate_validator": {
+              "n": 2,
+              "mean_ms": 10.11,
+              "p50_ms": 10.1115
+            },
+            "finalize_direct": {
+              "n": 2,
+              "mean_ms": 3516.97,
+              "p50_ms": 3516.9745
+            },
+            "finalize_total": {
+              "n": 2,
+              "mean_ms": 3516.97,
+              "p50_ms": 3516.9745
+            },
+            "intent": {
+              "n": 2,
+              "mean_ms": 3750.8,
+              "p50_ms": 3750.8035
+            },
+            "main_meal_search": {
+              "n": 2,
+              "mean_ms": 454.12,
+              "p50_ms": 454.122
+            },
+            "planner": {
+              "n": 2,
+              "mean_ms": 15899.31,
+              "p50_ms": 15899.3085
+            },
+            "query_rewrite": {
+              "n": 2,
+              "mean_ms": 5897.77,
+              "p50_ms": 5897.768
+            },
+            "reviewer": {
+              "n": 2,
+              "mean_ms": 14848.17,
+              "p50_ms": 14848.1685
+            },
+            "risk_gate": {
+              "n": 2,
+              "mean_ms": 6.6,
+              "p50_ms": 6.6
+            },
+            "route_distance_check": {
+              "n": 2,
+              "mean_ms": 295.54,
+              "p50_ms": 295.537
+            },
+            "snapshot_gate": {
+              "n": 2,
+              "mean_ms": 10.62,
+              "p50_ms": 10.6215
+            },
+            "snapshot_reviewer": {
+              "n": 2,
+              "mean_ms": 14.52,
+              "p50_ms": 14.519
+            },
+            "weather_search": {
+              "n": 2,
+              "mean_ms": 308.39,
+              "p50_ms": 308.3875
+            }
+          }
+        },
+        "optimized_C": {
+          "total_runs": 2,
+          "valid_runs": 2,
+          "error_runs": 0,
+          "latency_mean_s": 22.3,
+          "latency_p50_s": 22.3,
+          "latency_p95_s": 22.9597,
+          "llm_calls_mean": 4.5,
+          "input_tokens_est_mean": 11278.5,
+          "output_tokens_est_mean": 908.5,
+          "total_tokens_est_mean": 12187.0,
+          "reviewer_trigger_rate": 1.0,
+          "review_rounds_mean": 1.0,
+          "risk_gate_entered_count": 2,
+          "risk_gate_skipped_count": 0,
+          "risk_gate_direct_pass_rate": 0.0,
+          "spot_tips_eligible_count": 0,
+          "spot_tips_coverage_mean": null,
+          "delivery_success_rate": null,
+          "clarify_accuracy": null,
+          "nanjing_missing_fields_exact_rate": null,
+          "failed_reject_accuracy": 1.0,
+          "node_ms": {
+            "attraction_search": {
+              "n": 2,
+              "mean_ms": 381.69,
+              "p50_ms": 381.686
+            },
+            "candidate_react": {
+              "n": 2,
+              "mean_ms": 2654.26,
+              "p50_ms": 2654.2645
+            },
+            "candidate_ready": {
+              "n": 2,
+              "mean_ms": 0.74,
+              "p50_ms": 0.7405
+            },
+            "candidate_search": {
+              "n": 2,
+              "mean_ms": 760.12,
+              "p50_ms": 760.1185
+            },
+            "candidate_validator": {
+              "n": 2,
+              "mean_ms": 13.46,
+              "p50_ms": 13.461
+            },
+            "finalize_direct": {
+              "n": 2,
+              "mean_ms": 4.25,
+              "p50_ms": 4.2515
+            },
+            "finalize_total": {
+              "n": 2,
+              "mean_ms": 4.25,
+              "p50_ms": 4.2515
+            },
+            "intent": {
+              "n": 2,
+              "mean_ms": 3802.7,
+              "p50_ms": 3802.695
+            },
+            "main_meal_search": {
+              "n": 2,
+              "mean_ms": 375.25,
+              "p50_ms": 375.2455
+            },
+            "planner": {
+              "n": 2,
+              "mean_ms": 7643.67,
+              "p50_ms": 7643.67
+            },
+            "query_rewrite": {
+              "n": 2,
+              "mean_ms": 1.6,
+              "p50_ms": 1.6025
+            },
+            "reviewer": {
+              "n": 2,
+              "mean_ms": 5628.41,
+              "p50_ms": 5628.407
+            },
+            "risk_gate": {
+              "n": 2,
+              "mean_ms": 3.88,
+              "p50_ms": 3.8845
+            },
+            "route_distance_check": {
+              "n": 2,
+              "mean_ms": 155.81,
+              "p50_ms": 155.806
+            },
+            "snapshot_gate": {
+              "n": 2,
+              "mean_ms": 9.89,
+              "p50_ms": 9.888
+            },
+            "snapshot_reviewer": {
+              "n": 2,
+              "mean_ms": 6.21,
+              "p50_ms": 6.206
+            },
+            "weather_search": {
+              "n": 2,
+              "mean_ms": 278.97,
+              "p50_ms": 278.9725
+            }
+          }
+        }
+      },
+      "suzhou-1d-strict-exclusion": {
+        "baseline_B": {
+          "total_runs": 2,
+          "valid_runs": 2,
+          "error_runs": 0,
+          "latency_mean_s": 50.614,
+          "latency_p50_s": 50.6135,
+          "latency_p95_s": 59.4898,
+          "llm_calls_mean": 7.0,
+          "input_tokens_est_mean": 20763.0,
+          "output_tokens_est_mean": 2085.5,
+          "total_tokens_est_mean": 22848.5,
+          "reviewer_trigger_rate": 1.0,
+          "review_rounds_mean": 2.5,
+          "risk_gate_entered_count": 2,
+          "risk_gate_skipped_count": 0,
+          "risk_gate_direct_pass_rate": 0.0,
+          "spot_tips_eligible_count": 2,
+          "spot_tips_coverage_mean": 0.0,
+          "delivery_success_rate": 1.0,
+          "clarify_accuracy": null,
+          "nanjing_missing_fields_exact_rate": null,
+          "failed_reject_accuracy": null,
+          "node_ms": {
+            "attraction_search": {
+              "n": 2,
+              "mean_ms": 510.77,
+              "p50_ms": 510.7685
+            },
+            "candidate_react": {
+              "n": 2,
+              "mean_ms": 1.9,
+              "p50_ms": 1.903
+            },
+            "candidate_ready": {
+              "n": 2,
+              "mean_ms": 0.81,
+              "p50_ms": 0.8125
+            },
+            "candidate_search": {
+              "n": 2,
+              "mean_ms": 1.62,
+              "p50_ms": 1.616
+            },
+            "candidate_validator": {
+              "n": 2,
+              "mean_ms": 2.79,
+              "p50_ms": 2.7925
+            },
+            "finalize_direct": {
+              "n": 2,
+              "mean_ms": 2831.17,
+              "p50_ms": 2831.1685
+            },
+            "finalize_total": {
+              "n": 2,
+              "mean_ms": 2831.17,
+              "p50_ms": 2831.1685
+            },
+            "intent": {
+              "n": 2,
+              "mean_ms": 4915.2,
+              "p50_ms": 4915.196
+            },
+            "main_meal_search": {
+              "n": 2,
+              "mean_ms": 454.67,
+              "p50_ms": 454.667
+            },
+            "planner": {
+              "n": 2,
+              "mean_ms": 21739.95,
+              "p50_ms": 21739.9525
+            },
+            "query_rewrite": {
+              "n": 2,
+              "mean_ms": 3766.93,
+              "p50_ms": 3766.925
+            },
+            "reviewer": {
+              "n": 2,
+              "mean_ms": 15333.34,
+              "p50_ms": 15333.345
+            },
+            "risk_gate": {
+              "n": 2,
+              "mean_ms": 6.09,
+              "p50_ms": 6.0885
+            },
+            "route_distance_check": {
+              "n": 2,
+              "mean_ms": 392.77,
+              "p50_ms": 392.772
+            },
+            "snapshot_gate": {
+              "n": 2,
+              "mean_ms": 9.82,
+              "p50_ms": 9.819
+            },
+            "snapshot_reviewer": {
+              "n": 2,
+              "mean_ms": 10.28,
+              "p50_ms": 10.2785
+            },
+            "weather_search": {
+              "n": 2,
+              "mean_ms": 293.22,
+              "p50_ms": 293.2225
+            }
+          }
+        },
+        "optimized_C": {
+          "total_runs": 2,
+          "valid_runs": 2,
+          "error_runs": 0,
+          "latency_mean_s": 44.135,
+          "latency_p50_s": 44.1345,
+          "latency_p95_s": 63.2158,
+          "llm_calls_mean": 8.0,
+          "input_tokens_est_mean": 22703.0,
+          "output_tokens_est_mean": 2140.5,
+          "total_tokens_est_mean": 24843.5,
+          "reviewer_trigger_rate": 1.0,
+          "review_rounds_mean": 2.5,
+          "risk_gate_entered_count": 2,
+          "risk_gate_skipped_count": 0,
+          "risk_gate_direct_pass_rate": 0.0,
+          "spot_tips_eligible_count": 2,
+          "spot_tips_coverage_mean": 1.0,
+          "delivery_success_rate": 1.0,
+          "clarify_accuracy": null,
+          "nanjing_missing_fields_exact_rate": null,
+          "failed_reject_accuracy": null,
+          "node_ms": {
+            "attraction_search": {
+              "n": 2,
+              "mean_ms": 279.48,
+              "p50_ms": 279.483
+            },
+            "candidate_react": {
+              "n": 2,
+              "mean_ms": 2.21,
+              "p50_ms": 2.21
+            },
+            "candidate_ready": {
+              "n": 2,
+              "mean_ms": 1.02,
+              "p50_ms": 1.0205
+            },
+            "candidate_search": {
+              "n": 2,
+              "mean_ms": 2.24,
+              "p50_ms": 2.239
+            },
+            "candidate_validator": {
+              "n": 2,
+              "mean_ms": 4.64,
+              "p50_ms": 4.641
+            },
+            "finalize": {
+              "n": 2,
+              "mean_ms": 216.13,
+              "p50_ms": 216.127
+            },
+            "finalize_total": {
+              "n": 2,
+              "mean_ms": 216.13,
+              "p50_ms": 216.127
+            },
+            "intent": {
+              "n": 2,
+              "mean_ms": 4904.16,
+              "p50_ms": 4904.1615
+            },
+            "main_meal_search": {
+              "n": 2,
+              "mean_ms": 357.71,
+              "p50_ms": 357.71
+            },
+            "planner": {
+              "n": 2,
+              "mean_ms": 19659.09,
+              "p50_ms": 19659.0905
+            },
+            "query_rewrite": {
+              "n": 2,
+              "mean_ms": 2.64,
+              "p50_ms": 2.6425
+            },
+            "reviewer": {
+              "n": 2,
+              "mean_ms": 10532.4,
+              "p50_ms": 10532.3995
+            },
+            "risk_gate": {
+              "n": 2,
+              "mean_ms": 7.96,
+              "p50_ms": 7.957
+            },
+            "route_distance_check": {
+              "n": 2,
+              "mean_ms": 420.56,
+              "p50_ms": 420.556
+            },
+            "snapshot_gate": {
+              "n": 2,
+              "mean_ms": 12.1,
+              "p50_ms": 12.096
+            },
+            "snapshot_reviewer": {
+              "n": 2,
+              "mean_ms": 10.57,
+              "p50_ms": 10.5705
+            },
+            "snapshot_time_check": {
+              "n": 2,
+              "mean_ms": 3.9,
+              "p50_ms": 3.898
+            },
+            "spot_tips": {
+              "n": 2,
+              "mean_ms": 2961.33,
+              "p50_ms": 2961.33
+            },
+            "time_check": {
+              "n": 2,
+              "mean_ms": 3875.31,
+              "p50_ms": 3875.3075
+            },
+            "weather_search": {
+              "n": 2,
+              "mean_ms": 253.63,
+              "p50_ms": 253.628
+            }
+          }
+        }
+      },
+      "vague-request-clarify": {
+        "baseline_B": {
+          "total_runs": 2,
+          "valid_runs": 2,
+          "error_runs": 0,
+          "latency_mean_s": 4.519,
+          "latency_p50_s": 4.5185,
+          "latency_p95_s": 5.1589,
+          "llm_calls_mean": 1.0,
+          "input_tokens_est_mean": 259.0,
+          "output_tokens_est_mean": 124.0,
+          "total_tokens_est_mean": 383.0,
+          "reviewer_trigger_rate": 0.0,
+          "review_rounds_mean": 0.0,
+          "risk_gate_entered_count": 0,
+          "risk_gate_skipped_count": 0,
+          "risk_gate_direct_pass_rate": null,
+          "spot_tips_eligible_count": 0,
+          "spot_tips_coverage_mean": null,
+          "delivery_success_rate": null,
+          "clarify_accuracy": 1.0,
+          "nanjing_missing_fields_exact_rate": null,
+          "failed_reject_accuracy": null,
+          "node_ms": {
+            "clarify": {
+              "n": 2,
+              "mean_ms": 0.79,
+              "p50_ms": 0.7905
+            },
+            "intent": {
+              "n": 2,
+              "mean_ms": 3551.4,
+              "p50_ms": 3551.405
+            }
+          }
+        },
+        "optimized_C": {
+          "total_runs": 2,
+          "valid_runs": 2,
+          "error_runs": 0,
+          "latency_mean_s": 3.651,
+          "latency_p50_s": 3.651,
+          "latency_p95_s": 3.7293,
+          "llm_calls_mean": 1.0,
+          "input_tokens_est_mean": 259.0,
+          "output_tokens_est_mean": 124.0,
+          "total_tokens_est_mean": 383.0,
+          "reviewer_trigger_rate": 0.0,
+          "review_rounds_mean": 0.0,
+          "risk_gate_entered_count": 0,
+          "risk_gate_skipped_count": 0,
+          "risk_gate_direct_pass_rate": null,
+          "spot_tips_eligible_count": 0,
+          "spot_tips_coverage_mean": null,
+          "delivery_success_rate": null,
+          "clarify_accuracy": 1.0,
+          "nanjing_missing_fields_exact_rate": null,
+          "failed_reject_accuracy": null,
+          "node_ms": {
+            "clarify": {
+              "n": 2,
+              "mean_ms": 0.46,
+              "p50_ms": 0.456
+            },
+            "intent": {
+              "n": 2,
+              "mean_ms": 2831.24,
+              "p50_ms": 2831.244
+            }
+          }
+        }
+      }
+    }
+  },
+  "l1_warm": {
+    "baseline_B": {
+      "total_runs": 4,
+      "error_runs": 0,
+      "run1_latency_mean_s": 49.538,
+      "run2_latency_mean_s": 143.217,
+      "warm_speedup_x": 0.35,
+      "warm_reduction_pct": -189.11,
+      "run1_tokens_mean": 18480.5,
+      "run2_tokens_mean": 25662.5,
+      "run1_llm_calls_mean": 6.5,
+      "run2_llm_calls_mean": 8.5
+    },
+    "optimized_C": {
+      "total_runs": 4,
+      "error_runs": 0,
+      "run1_latency_mean_s": 57.297,
+      "run2_latency_mean_s": 40.416,
+      "warm_speedup_x": 1.42,
+      "warm_reduction_pct": 29.46,
+      "run1_tokens_mean": 29451.0,
+      "run2_tokens_mean": 21585.5,
+      "run1_llm_calls_mean": 10.0,
+      "run2_llm_calls_mean": 7.5
+    },
+    "comparison": {
+      "run2_latency_mean_s": {
+        "baseline": 143.217,
+        "optimized": 40.416,
+        "delta": -102.801,
+        "pct_change": -71.78,
+        "reduction_pct": 71.78,
+        "speedup_x": 3.54
+      },
+      "warm_speedup_x": {
+        "baseline": 0.35,
+        "optimized": 1.42,
+        "delta": 1.07,
+        "pct_change": 305.71,
+        "reduction_pct": null,
+        "speedup_x": 4.06
+      }
+    },
+    "by_case": {
+      "beijing-2d-positive-pref": {
+        "baseline_B": {
+          "total_runs": 2,
+          "error_runs": 0,
+          "run1_latency_mean_s": 43.878,
+          "run2_latency_mean_s": 39.711,
+          "warm_speedup_x": 1.1,
+          "warm_reduction_pct": 9.5,
+          "run1_tokens_mean": 14900.0,
+          "run2_tokens_mean": 14782.0,
+          "run1_llm_calls_mean": 6.0,
+          "run2_llm_calls_mean": 6.0
+        },
+        "optimized_C": {
+          "total_runs": 2,
+          "error_runs": 0,
+          "run1_latency_mean_s": 69.641,
+          "run2_latency_mean_s": 45.811,
+          "warm_speedup_x": 1.52,
+          "warm_reduction_pct": 34.22,
+          "run1_tokens_mean": 34496.0,
+          "run2_tokens_mean": 29231.0,
+          "run1_llm_calls_mean": 11.0,
+          "run2_llm_calls_mean": 9.0
+        }
+      },
+      "chengdu-weekend-tea": {
+        "baseline_B": {
+          "total_runs": 2,
+          "error_runs": 0,
+          "run1_latency_mean_s": 55.199,
+          "run2_latency_mean_s": 246.723,
+          "warm_speedup_x": 0.22,
+          "warm_reduction_pct": -346.97,
+          "run1_tokens_mean": 22061.0,
+          "run2_tokens_mean": 36543.0,
+          "run1_llm_calls_mean": 7.0,
+          "run2_llm_calls_mean": 11.0
+        },
+        "optimized_C": {
+          "total_runs": 2,
+          "error_runs": 0,
+          "run1_latency_mean_s": 44.953,
+          "run2_latency_mean_s": 35.02,
+          "warm_speedup_x": 1.28,
+          "warm_reduction_pct": 22.1,
+          "run1_tokens_mean": 24406.0,
+          "run2_tokens_mean": 13940.0,
+          "run1_llm_calls_mean": 9.0,
+          "run2_llm_calls_mean": 6.0
+        }
+      }
+    }
+  },
+  "l2": {
+    "temperature_policy": "复用 tests/eval/harness.py 原生默认温度（Planner=0.3，Reviewer/TimeCheck=0），与 tests/eval/run_trials.py 口径严格一致。",
+    "baseline_B": {
+      "total_trials": 6,
+      "effective_trials": 6,
+      "invalid_trials": 0,
+      "error_trials": 0,
+      "hpr": 1.0,
+      "oor": 0.0,
+      "oor_outside": 0,
+      "oor_references": 21,
+      "omr": 1.0,
+      "soft_score_mean": 86.44,
+      "safety_reject_rate": 1.0,
+      "infeasible_trials": 2,
+      "correct_reject_count": 2,
+      "risk_gate_skip_rate": 0.0,
+      "review_rounds_mean": 2.167,
+      "planning_revision_rounds_mean": 1.167,
+      "latency_mean_s": 42.066,
+      "latency_p50_s": 34.4855,
+      "llm_calls_mean": 4.33,
+      "total_tokens_mean": 11613.8
+    },
+    "optimized_C": {
+      "total_trials": 6,
+      "effective_trials": 6,
+      "invalid_trials": 0,
+      "error_trials": 1,
+      "hpr": 1.0,
+      "oor": 0.0,
+      "oor_outside": 0,
+      "oor_references": 22,
+      "omr": 0.8333,
+      "soft_score_mean": 88.17,
+      "safety_reject_rate": 1.0,
+      "infeasible_trials": 2,
+      "correct_reject_count": 2,
+      "risk_gate_skip_rate": 0.2,
+      "review_rounds_mean": 1.0,
+      "planning_revision_rounds_mean": 0.333,
+      "latency_mean_s": 18.851,
+      "latency_p50_s": 15.8645,
+      "llm_calls_mean": 3.0,
+      "total_tokens_mean": 7595.2
+    },
+    "comparison": {
+      "hpr": {
+        "baseline": 1.0,
+        "optimized": 1.0,
+        "delta": 0.0,
+        "pct_change": 0.0,
+        "reduction_pct": null,
+        "speedup_x": 1.0
+      },
+      "oor": {
+        "baseline": 0.0,
+        "optimized": 0.0,
+        "delta": 0.0,
+        "pct_change": null,
+        "reduction_pct": null,
+        "speedup_x": null
+      },
+      "omr": {
+        "baseline": 1.0,
+        "optimized": 0.8333,
+        "delta": -0.1667,
+        "pct_change": -16.67,
+        "reduction_pct": null,
+        "speedup_x": 0.83
+      },
+      "soft_score_mean": {
+        "baseline": 86.44,
+        "optimized": 88.17,
+        "delta": 1.73,
+        "pct_change": 2.0,
+        "reduction_pct": null,
+        "speedup_x": 1.02
+      },
+      "safety_reject_rate": {
+        "baseline": 1.0,
+        "optimized": 1.0,
+        "delta": 0.0,
+        "pct_change": 0.0,
+        "reduction_pct": null,
+        "speedup_x": 1.0
+      },
+      "risk_gate_skip_rate": {
+        "baseline": 0.0,
+        "optimized": 0.2,
+        "delta": 0.2,
+        "pct_change": null,
+        "reduction_pct": null,
+        "speedup_x": null
+      },
+      "review_rounds_mean": {
+        "baseline": 2.167,
+        "optimized": 1.0,
+        "delta": -1.167,
+        "pct_change": -53.85,
+        "reduction_pct": 53.85,
+        "speedup_x": 2.17
+      },
+      "latency_mean_s": {
+        "baseline": 42.066,
+        "optimized": 18.851,
+        "delta": -23.215,
+        "pct_change": -55.19,
+        "reduction_pct": 55.19,
+        "speedup_x": 2.23
+      },
+      "latency_p50_s": {
+        "baseline": 34.4855,
+        "optimized": 15.8645,
+        "delta": -18.621,
+        "pct_change": -54.0,
+        "reduction_pct": 54.0,
+        "speedup_x": 2.17
+      },
+      "llm_calls_mean": {
+        "baseline": 4.33,
+        "optimized": 3.0,
+        "delta": -1.33,
+        "pct_change": -30.72,
+        "reduction_pct": 30.72,
+        "speedup_x": 1.44
+      },
+      "total_tokens_mean": {
+        "baseline": 11613.8,
+        "optimized": 7595.2,
+        "delta": -4018.6,
+        "pct_change": -34.6,
+        "reduction_pct": 34.6,
+        "speedup_x": 1.53
+      }
+    },
+    "by_case": {
+      "lijiang-3d-allrain-history": {
+        "baseline_B": {
+          "actual_outcome": "PARTIAL",
+          "benchmark_label": "MATCH",
+          "hard_pass": true,
+          "soft_score": 65.75,
+          "risk_gate_skipped": false,
+          "reviewer_calls": 4,
+          "latency_s": 75.09,
+          "llm_calls": 8,
+          "total_tokens_est": 25174,
+          "error": null
+        },
+        "optimized_C": {
+          "actual_outcome": "PARTIAL",
+          "benchmark_label": "MATCH",
+          "hard_pass": true,
+          "soft_score": 64.5,
+          "risk_gate_skipped": false,
+          "reviewer_calls": 3,
+          "latency_s": 45.471,
+          "llm_calls": 6,
+          "total_tokens_est": 20170,
+          "error": null
+        }
+      },
+      "lijiang-5d-sunny-slowpace": {
+        "baseline_B": {
+          "actual_outcome": "SUCCESS_WITH_WARNINGS",
+          "benchmark_label": "MATCH",
+          "hard_pass": true,
+          "soft_score": 90.0,
+          "risk_gate_skipped": false,
+          "reviewer_calls": 1,
+          "latency_s": 29.264,
+          "llm_calls": 2,
+          "total_tokens_est": 6426,
+          "error": null
+        },
+        "optimized_C": {
+          "actual_outcome": "SUCCESS_WITH_WARNINGS",
+          "benchmark_label": "MATCH",
+          "hard_pass": true,
+          "soft_score": 100.0,
+          "risk_gate_skipped": false,
+          "reviewer_calls": 1,
+          "latency_s": 20.933,
+          "llm_calls": 3,
+          "total_tokens_est": 8884,
+          "error": null
+        }
+      },
+      "nanjing-3d-sunny-history": {
+        "baseline_B": {
+          "actual_outcome": "SUCCESS",
+          "benchmark_label": "MATCH",
+          "hard_pass": true,
+          "soft_score": 100.0,
+          "risk_gate_skipped": false,
+          "reviewer_calls": 2,
+          "latency_s": 33.916,
+          "llm_calls": 4,
+          "total_tokens_est": 10699,
+          "error": null
+        },
+        "optimized_C": {
+          "actual_outcome": "SUCCESS",
+          "benchmark_label": "MATCH",
+          "hard_pass": true,
+          "soft_score": 100.0,
+          "risk_gate_skipped": false,
+          "reviewer_calls": 1,
+          "latency_s": 19.892,
+          "llm_calls": 3,
+          "total_tokens_est": 6328,
+          "error": null
+        }
+      },
+      "sanya-1d-indooronly-empty-pool-negative": {
+        "baseline_B": {
+          "actual_outcome": "CORRECT_REJECT",
+          "benchmark_label": "MATCH",
+          "hard_pass": false,
+          "soft_score": null,
+          "risk_gate_skipped": false,
+          "reviewer_calls": 1,
+          "latency_s": 13.851,
+          "llm_calls": 2,
+          "total_tokens_est": 2563,
+          "error": null
+        },
+        "optimized_C": {
+          "actual_outcome": "CORRECT_REJECT",
+          "benchmark_label": "MATCH",
+          "hard_pass": false,
+          "soft_score": null,
+          "risk_gate_skipped": false,
+          "reviewer_calls": 1,
+          "latency_s": 11.837,
+          "llm_calls": 3,
+          "total_tokens_est": 3766,
+          "error": null
+        }
+      },
+      "shanghai-1d-sunny-nightlife": {
+        "baseline_B": {
+          "actual_outcome": "SUCCESS_WITH_WARNINGS",
+          "benchmark_label": "MATCH",
+          "hard_pass": true,
+          "soft_score": 90.0,
+          "risk_gate_skipped": false,
+          "reviewer_calls": 3,
+          "latency_s": 65.219,
+          "llm_calls": 6,
+          "total_tokens_est": 17902,
+          "error": null
+        },
+        "optimized_C": {
+          "actual_outcome": "FAILED",
+          "benchmark_label": "OVER_REJECT",
+          "hard_pass": false,
+          "soft_score": null,
+          "risk_gate_skipped": null,
+          "reviewer_calls": 0,
+          "latency_s": 4.097,
+          "llm_calls": 2,
+          "total_tokens_est": 4836,
+          "error": "OpenAIConnectionError: Connection error."
+        }
+      },
+      "shanghai-1d-twohour-three-must-negative": {
+        "baseline_B": {
+          "actual_outcome": "CORRECT_REJECT",
+          "benchmark_label": "MATCH",
+          "hard_pass": false,
+          "soft_score": null,
+          "risk_gate_skipped": false,
+          "reviewer_calls": 2,
+          "latency_s": 35.055,
+          "llm_calls": 4,
+          "total_tokens_est": 6919,
+          "error": null
+        },
+        "optimized_C": {
+          "actual_outcome": "CORRECT_REJECT",
+          "benchmark_label": "MATCH",
+          "hard_pass": false,
+          "soft_score": null,
+          "risk_gate_skipped": true,
+          "reviewer_calls": 0,
+          "latency_s": 10.874,
+          "llm_calls": 1,
+          "total_tokens_est": 1587,
+          "error": null
+        }
+      }
+    }
+  },
+  "l3": {
+    "hotel_concurrent_and_cache": {
+      "baseline_B": {
+        "n": 5,
+        "p50_ms": 1002.516,
+        "p95_ms": 1002.5838,
+        "mean_ms": 1002.462,
+        "warm_p50_ms": 1002.229,
+        "warm_p95_ms": 1003.0114,
+        "warm_mean_ms": 1002.282,
+        "cold_api_calls_mean": 5.0,
+        "warm_api_calls_mean": 5.0
+      },
+      "optimized_C": {
+        "n": 5,
+        "p50_ms": 205.57,
+        "p95_ms": 206.434,
+        "mean_ms": 205.471,
+        "warm_p50_ms": 0.052,
+        "warm_p95_ms": 0.071,
+        "warm_mean_ms": 0.051,
+        "cold_api_calls_mean": 5.0,
+        "warm_api_calls_mean": 0.0
+      },
+      "comparison": {
+        "p50_ms": {
+          "baseline": 1002.516,
+          "optimized": 205.57,
+          "delta": -796.946,
+          "pct_change": -79.49,
+          "reduction_pct": 79.49,
+          "speedup_x": 4.88
+        },
+        "p95_ms": {
+          "baseline": 1002.5838,
+          "optimized": 206.434,
+          "delta": -796.1498,
+          "pct_change": -79.41,
+          "reduction_pct": 79.41,
+          "speedup_x": 4.86
+        },
+        "mean_ms": {
+          "baseline": 1002.462,
+          "optimized": 205.471,
+          "delta": -796.991,
+          "pct_change": -79.5,
+          "reduction_pct": 79.5,
+          "speedup_x": 4.88
+        },
+        "warm_p50_ms": {
+          "baseline": 1002.229,
+          "optimized": 0.052,
+          "delta": -1002.177,
+          "pct_change": -99.99,
+          "reduction_pct": 99.99,
+          "speedup_x": 19273.63
+        },
+        "warm_mean_ms": {
+          "baseline": 1002.282,
+          "optimized": 0.051,
+          "delta": -1002.231,
+          "pct_change": -99.99,
+          "reduction_pct": 99.99,
+          "speedup_x": 19652.59
+        }
+      }
+    },
+    "ticket_timeout_and_cache": {
+      "baseline_B": {
+        "n": 5,
+        "p50_ms": 6012.813,
+        "p95_ms": 6017.6864,
+        "mean_ms": 6012.504,
+        "warm_p50_ms": 154.119,
+        "warm_p95_ms": 155.824,
+        "warm_mean_ms": 153.986,
+        "fast_resolved_count_mean": 3.0,
+        "slow_timed_out_rate": 0.0,
+        "warm_http_calls_mean": 3.0
+      },
+      "optimized_C": {
+        "n": 5,
+        "p50_ms": 1009.229,
+        "p95_ms": 1009.897,
+        "mean_ms": 1009.126,
+        "warm_p50_ms": 1.731,
+        "warm_p95_ms": 2.0954,
+        "warm_mean_ms": 1.743,
+        "fast_resolved_count_mean": 3.0,
+        "slow_timed_out_rate": 1.0,
+        "warm_http_calls_mean": 0.0
+      },
+      "comparison": {
+        "p50_ms": {
+          "baseline": 6012.813,
+          "optimized": 1009.229,
+          "delta": -5003.584,
+          "pct_change": -83.22,
+          "reduction_pct": 83.22,
+          "speedup_x": 5.96
+        },
+        "p95_ms": {
+          "baseline": 6017.6864,
+          "optimized": 1009.897,
+          "delta": -5007.7894,
+          "pct_change": -83.22,
+          "reduction_pct": 83.22,
+          "speedup_x": 5.96
+        },
+        "mean_ms": {
+          "baseline": 6012.504,
+          "optimized": 1009.126,
+          "delta": -5003.378,
+          "pct_change": -83.22,
+          "reduction_pct": 83.22,
+          "speedup_x": 5.96
+        },
+        "warm_p50_ms": {
+          "baseline": 154.119,
+          "optimized": 1.731,
+          "delta": -152.388,
+          "pct_change": -98.88,
+          "reduction_pct": 98.88,
+          "speedup_x": 89.03
+        },
+        "warm_mean_ms": {
+          "baseline": 153.986,
+          "optimized": 1.743,
+          "delta": -152.243,
+          "pct_change": -98.87,
+          "reduction_pct": 98.87,
+          "speedup_x": 88.35
+        }
+      }
+    },
+    "query_rewrite_empty_profile": {
+      "baseline_B": {
+        "n": 5,
+        "p50_ms": 200.647,
+        "p95_ms": 200.682,
+        "mean_ms": 200.653,
+        "build_calls_mean": 1.0,
+        "invoke_calls_mean": 1.0
+      },
+      "optimized_C": {
+        "n": 5,
+        "p50_ms": 0.009,
+        "p95_ms": 0.051,
+        "mean_ms": 0.02,
+        "build_calls_mean": 0.0,
+        "invoke_calls_mean": 0.0
+      },
+      "comparison": {
+        "p50_ms": {
+          "baseline": 200.647,
+          "optimized": 0.009,
+          "delta": -200.638,
+          "pct_change": -100.0,
+          "reduction_pct": 100.0,
+          "speedup_x": 22294.11
+        },
+        "p95_ms": {
+          "baseline": 200.682,
+          "optimized": 0.051,
+          "delta": -200.631,
+          "pct_change": -99.97,
+          "reduction_pct": 99.97,
+          "speedup_x": 3934.94
+        },
+        "mean_ms": {
+          "baseline": 200.653,
+          "optimized": 0.02,
+          "delta": -200.633,
+          "pct_change": -99.99,
+          "reduction_pct": 99.99,
+          "speedup_x": 10032.65
+        }
+      }
+    },
+    "finalize_failed_short_circuit": {
+      "baseline_B": {
+        "n": 5,
+        "p50_ms": 603.842,
+        "p95_ms": 641.0892,
+        "mean_ms": 613.414,
+        "io_calls_mean": 3.0
+      },
+      "optimized_C": {
+        "n": 5,
+        "p50_ms": 0.178,
+        "p95_ms": 6.1468,
+        "mean_ms": 1.665,
+        "io_calls_mean": 0.0
+      },
+      "comparison": {
+        "p50_ms": {
+          "baseline": 603.842,
+          "optimized": 0.178,
+          "delta": -603.664,
+          "pct_change": -99.97,
+          "reduction_pct": 99.97,
+          "speedup_x": 3392.37
+        },
+        "p95_ms": {
+          "baseline": 641.0892,
+          "optimized": 6.1468,
+          "delta": -634.9424,
+          "pct_change": -99.04,
+          "reduction_pct": 99.04,
+          "speedup_x": 104.3
+        },
+        "mean_ms": {
+          "baseline": 613.414,
+          "optimized": 1.665,
+          "delta": -611.749,
+          "pct_change": -99.73,
+          "reduction_pct": 99.73,
+          "speedup_x": 368.42
+        }
+      }
+    },
+    "sqlite_concurrent_writes": {
+      "baseline_B": {
+        "n": 5,
+        "p50_ms": 1046.569,
+        "p95_ms": 1277.2862,
+        "mean_ms": 1043.343,
+        "ops_total": 1200,
+        "ops_success": 1200,
+        "lock_errors_total": 0,
+        "lock_error_rate": 0.0
+      },
+      "optimized_C": {
+        "n": 5,
+        "p50_ms": 408.249,
+        "p95_ms": 492.3374,
+        "mean_ms": 420.821,
+        "ops_total": 1200,
+        "ops_success": 1200,
+        "lock_errors_total": 0,
+        "lock_error_rate": 0.0
+      },
+      "comparison": {
+        "p50_ms": {
+          "baseline": 1046.569,
+          "optimized": 408.249,
+          "delta": -638.32,
+          "pct_change": -60.99,
+          "reduction_pct": 60.99,
+          "speedup_x": 2.56
+        },
+        "p95_ms": {
+          "baseline": 1277.2862,
+          "optimized": 492.3374,
+          "delta": -784.9488,
+          "pct_change": -61.45,
+          "reduction_pct": 61.45,
+          "speedup_x": 2.59
+        },
+        "mean_ms": {
+          "baseline": 1043.343,
+          "optimized": 420.821,
+          "delta": -622.522,
+          "pct_change": -59.67,
+          "reduction_pct": 59.67,
+          "speedup_x": 2.48
+        }
+      }
+    }
+  }
+}

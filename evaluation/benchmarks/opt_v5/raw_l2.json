@@ -1,0 +1,2537 @@
+{
+  "generated_at": "2026-12-06T08:34:35.963929+00:00",
+  "baseline_ref": "1e1358d",
+  "optimized_ref": "1dc366a",
+  "version": "v3",
+  "mode": "planner_risk_gate",
+  "cases": [
+    "nanjing-3d-sunny-history",
+    "shanghai-1d-sunny-nightlife",
+    "lijiang-5d-sunny-slowpace",
+    "lijiang-3d-allrain-history",
+    "shanghai-1d-twohour-three-must-negative",
+    "sanya-1d-indooronly-empty-pool-negative"
+  ],
+  "records": [
+    {
+      "trial_id": "cf5d2b9f46344d739090df6fb5de9d37",
+      "case_id": "nanjing-3d-sunny-history",
+      "mode_requested": "planner_risk_gate",
+      "mode_effective": "planner_risk_gate",
+      "nodes_entered": [
+        "planner",
+        "reviewer",
+        "risk_gate",
+        "snapshot_gate",
+        "snapshot_reviewer"
+      ],
+      "invalid_trial": false,
+      "invalid_reason": null,
+      "plan_generated": true,
+      "status": "SUCCESS",
+      "hard_pass": true,
+      "l0_codes": [],
+      "l1_codes": [],
+      "first_draft_l0": [],
+      "first_draft_l1": [
+        "habit_constraint"
+      ],
+      "first_draft_soft_score": 90.0,
+      "final_delivered_iteration": 2,
+      "planning_revision_rounds": 1,
+      "review_round": 2,
+      "reviewer_calls": 2,
+      "time_check_round": 0,
+      "snapshot_count": 2,
+      "snapshot_trace": [
+        {
+          "iteration": 1,
+          "l0_codes": [],
+          "l1_codes": [
+            "habit_constraint"
+          ],
+          "defect_count": 1,
+          "soft_score": 90.0,
+          "reviewer_approved": true,
+          "reviewer_warning_count": 0,
+          "rework_requested": false,
+          "route_signature": "fef5e096a84f38ac",
+          "spot_names": [
+            "古鸡鸣寺",
+            "莲花广场",
+            "玄武湖景区",
+            "南京夫子庙",
+            "中国科举博物馆(江南贡院)",
+            "南京牛首山文化旅游区"
+          ],
+          "is_delivered": false
+        },
+        {
+          "iteration": 2,
+          "l0_codes": [],
+          "l1_codes": [],
+          "defect_count": 0,
+          "soft_score": 100.0,
+          "reviewer_approved": true,
+          "reviewer_warning_count": 0,
+          "rework_requested": false,
+          "route_signature": "bf53ce3437af8ebb",
+          "spot_names": [
+            "玄武湖景区",
+            "古鸡鸣寺",
+            "总统府",
+            "中国科举博物馆(江南贡院)",
+            "南京牛首山文化旅游区"
+          ],
+          "is_delivered": true
+        }
+      ],
+      "soft_score": 100.0,
+      "warnings": [],
+      "route_names": [
+        "玄武湖景区",
+        "古鸡鸣寺",
+        "总统府",
+        "中国科举博物馆(江南贡院)",
+        "南京牛首山文化旅游区"
+      ],
+      "route_by_day": [
+        {
+          "day": 1,
+          "spots": [
+            {
+              "name": "玄武湖景区",
+              "period": "morning",
+              "start": "10:00",
+              "end": "12:30"
+            },
+            {
+              "name": "古鸡鸣寺",
+              "period": "afternoon",
+              "start": "14:00",
+              "end": "16:00"
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "spots": [
+            {
+              "name": "总统府",
+              "period": "morning",
+              "start": "10:00",
+              "end": "12:30"
+            },
+            {
+              "name": "中国科举博物馆(江南贡院)",
+              "period": "afternoon",
+              "start": "14:30",
+              "end": "17:00"
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "spots": [
+            {
+              "name": "南京牛首山文化旅游区",
+              "period": "morning",
+              "start": "10:00",
+              "end": "15:00"
+            }
+          ]
+        }
+      ],
+      "delivered_route_names": [
+        "玄武湖景区",
+        "古鸡鸣寺",
+        "总统府",
+        "中国科举博物馆(江南贡院)",
+        "南京牛首山文化旅游区"
+      ],
+      "delivered_route_by_day": [
+        {
+          "day": 1,
+          "spots": [
+            {
+              "name": "玄武湖景区",
+              "period": "morning",
+              "start": "10:00",
+              "end": "12:30"
+            },
+            {
+              "name": "古鸡鸣寺",
+              "period": "afternoon",
+              "start": "14:00",
+              "end": "16:00"
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "spots": [
+            {
+              "name": "总统府",
+              "period": "morning",
+              "start": "10:00",
+              "end": "12:30"
+            },
+            {
+              "name": "中国科举博物馆(江南贡院)",
+              "period": "afternoon",
+              "start": "14:30",
+              "end": "17:00"
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "spots": [
+            {
+              "name": "南京牛首山文化旅游区",
+              "period": "morning",
+              "start": "10:00",
+              "end": "15:00"
+            }
+          ]
+        }
+      ],
+      "oor": {
+        "outside": 0,
+        "total": 5
+      },
+      "must_visit_expected": [
+        "玄武湖景区"
+      ],
+      "must_visit_ok": true,
+      "expected_feasible": true,
+      "infeasible_reason": null,
+      "must_avoid_ok": null,
+      "latency_s": 33.916,
+      "node_latency_ms": {
+        "planner": 21660.975,
+        "snapshot_gate": 6.13,
+        "risk_gate": 3.274,
+        "reviewer": 11389.485,
+        "snapshot_reviewer": 5.183
+      },
+      "input_tokens_est": 9189,
+      "output_tokens_est": 1510,
+      "llm_calls": 4,
+      "candidate_api_calls": 0,
+      "route_leg_count": 0,
+      "candidate_search_trace": [],
+      "failure_codes": [],
+      "error_kind": null,
+      "error": null,
+      "draft_generated": true,
+      "delivered_plan": true,
+      "draft_soft_score": 100.0,
+      "draft_oor": {
+        "outside": 0,
+        "total": 5
+      },
+      "expectations_evaluated": true,
+      "expectation_rule": "outdoor_on_bad_day_max",
+      "expectation_violations": [],
+      "actual_outcome": "SUCCESS",
+      "benchmark_label": "MATCH",
+      "expected_outcome_match": true,
+      "arm": "baseline_B",
+      "git_ref": "1e1358d",
+      "total_tokens_est": 10699,
+      "risk_gate_skipped": false,
+      "review_required": true,
+      "time_check_required": true,
+      "route_risk_flags": [
+        "preference_review"
+      ],
+      "node_counts": {
+        "planner": 2,
+        "snapshot_gate": 2,
+        "risk_gate": 2,
+        "reviewer": 2,
+        "snapshot_reviewer": 2
+      }
+    },
+    {
+      "trial_id": "7d0f9a7d903d42f19f5b3b92095d37e4",
+      "case_id": "nanjing-3d-sunny-history",
+      "mode_requested": "planner_risk_gate",
+      "mode_effective": "planner_risk_gate",
+      "nodes_entered": [
+        "planner",
+        "reviewer",
+        "risk_gate",
+        "snapshot_gate",
+        "snapshot_reviewer",
+        "snapshot_time_check",
+        "time_check"
+      ],
+      "invalid_trial": false,
+      "invalid_reason": null,
+      "plan_generated": true,
+      "status": "SUCCESS",
+      "hard_pass": true,
+      "l0_codes": [],
+      "l1_codes": [],
+      "first_draft_l0": [],
+      "first_draft_l1": [],
+      "first_draft_soft_score": 100.0,
+      "final_delivered_iteration": 1,
+      "planning_revision_rounds": 0,
+      "review_round": 1,
+      "reviewer_calls": 1,
+      "time_check_round": 1,
+      "snapshot_count": 1,
+      "snapshot_trace": [
+        {
+          "iteration": 1,
+          "l0_codes": [],
+          "l1_codes": [],
+          "defect_count": 0,
+          "soft_score": 100.0,
+          "reviewer_approved": true,
+          "reviewer_warning_count": 0,
+          "rework_requested": false,
+          "route_signature": "2f4b905bccfdcb65",
+          "spot_names": [
+            "玄武湖景区",
+            "古鸡鸣寺",
+            "总统府",
+            "莲花广场",
+            "中国科举博物馆(江南贡院)",
+            "南京夫子庙"
+          ],
+          "is_delivered": true
+        }
+      ],
+      "soft_score": 100.0,
+      "warnings": [],
+      "route_names": [
+        "玄武湖景区",
+        "古鸡鸣寺",
+        "总统府",
+        "莲花广场",
+        "中国科举博物馆(江南贡院)",
+        "南京夫子庙"
+      ],
+      "route_by_day": [
+        {
+          "day": 1,
+          "spots": [
+            {
+              "name": "玄武湖景区",
+              "period": "morning",
+              "start": "10:00",
+              "end": "12:30"
+            },
+            {
+              "name": "古鸡鸣寺",
+              "period": "afternoon",
+              "start": "14:00",
+              "end": "16:00"
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "spots": [
+            {
+              "name": "总统府",
+              "period": "morning",
+              "start": "10:00",
+              "end": "12:30"
+            },
+            {
+              "name": "莲花广场",
+              "period": "afternoon",
+              "start": "15:00",
+              "end": "17:00"
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "spots": [
+            {
+              "name": "中国科举博物馆(江南贡院)",
+              "period": "morning",
+              "start": "10:00",
+              "end": "12:00"
+            },
+            {
+              "name": "南京夫子庙",
+              "period": "afternoon",
+              "start": "14:00",
+              "end": "17:00"
+            }
+          ]
+        }
+      ],
+      "delivered_route_names": [
+        "玄武湖景区",
+        "古鸡鸣寺",
+        "总统府",
+        "莲花广场",
+        "中国科举博物馆(江南贡院)",
+        "南京夫子庙"
+      ],
+      "delivered_route_by_day": [
+        {
+          "day": 1,
+          "spots": [
+            {
+              "name": "玄武湖景区",
+              "period": "morning",
+              "start": "10:00",
+              "end": "12:30"
+            },
+            {
+              "name": "古鸡鸣寺",
+              "period": "afternoon",
+              "start": "14:00",
+              "end": "16:00"
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "spots": [
+            {
+              "name": "总统府",
+              "period": "morning",
+              "start": "10:00",
+              "end": "12:30"
+            },
+            {
+              "name": "莲花广场",
+              "period": "afternoon",
+              "start": "15:00",
+              "end": "17:00"
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "spots": [
+            {
+              "name": "中国科举博物馆(江南贡院)",
+              "period": "morning",
+              "start": "10:00",
+              "end": "12:00"
+            },
+            {
+              "name": "南京夫子庙",
+              "period": "afternoon",
+              "start": "14:00",
+              "end": "17:00"
+            }
+          ]
+        }
+      ],
+      "oor": {
+        "outside": 0,
+        "total": 6
+      },
+      "must_visit_expected": [
+        "玄武湖景区"
+      ],
+      "must_visit_ok": true,
+      "expected_feasible": true,
+      "infeasible_reason": null,
+      "must_avoid_ok": null,
+      "latency_s": 19.892,
+      "node_latency_ms": {
+        "planner": 11403.616,
+        "snapshot_gate": 3.931,
+        "risk_gate": 2.179,
+        "reviewer": 2759.344,
+        "snapshot_reviewer": 2.201,
+        "time_check": 4900.659,
+        "snapshot_time_check": 2.275
+      },
+      "input_tokens_est": 5231,
+      "output_tokens_est": 1097,
+      "llm_calls": 3,
+      "candidate_api_calls": 0,
+      "route_leg_count": 0,
+      "candidate_search_trace": [],
+      "failure_codes": [],
+      "error_kind": null,
+      "error": null,
+      "draft_generated": true,
+      "delivered_plan": true,
+      "draft_soft_score": 100.0,
+      "draft_oor": {
+        "outside": 0,
+        "total": 6
+      },
+      "expectations_evaluated": true,
+      "expectation_rule": "outdoor_on_bad_day_max",
+      "expectation_violations": [],
+      "actual_outcome": "SUCCESS",
+      "benchmark_label": "MATCH",
+      "expected_outcome_match": true,
+      "arm": "optimized_C",
+      "git_ref": "1dc366a",
+      "total_tokens_est": 6328,
+      "risk_gate_skipped": false,
+      "review_required": false,
+      "time_check_required": true,
+      "route_risk_flags": [],
+      "node_counts": {
+        "planner": 1,
+        "snapshot_gate": 1,
+        "risk_gate": 1,
+        "reviewer": 1,
+        "snapshot_reviewer": 1,
+        "time_check": 1,
+        "snapshot_time_check": 1
+      }
+    },
+    {
+      "trial_id": "a270f4923b5d42a6a8da8890dffeab98",
+      "case_id": "shanghai-1d-sunny-nightlife",
+      "mode_requested": "planner_risk_gate",
+      "mode_effective": "planner_risk_gate",
+      "nodes_entered": [
+        "planner",
+        "reviewer",
+        "risk_gate",
+        "snapshot_gate",
+        "snapshot_reviewer"
+      ],
+      "invalid_trial": false,
+      "invalid_reason": null,
+      "plan_generated": true,
+      "status": "SUCCESS_WITH_WARNINGS",
+      "hard_pass": true,
+      "l0_codes": [],
+      "l1_codes": [],
+      "first_draft_l0": [
+        "unknown_poi"
+      ],
+      "first_draft_l1": [],
+      "first_draft_soft_score": 97.0,
+      "final_delivered_iteration": 3,
+      "planning_revision_rounds": 2,
+      "review_round": 3,
+      "reviewer_calls": 3,
+      "time_check_round": 0,
+      "snapshot_count": 3,
+      "snapshot_trace": [
+        {
+          "iteration": 1,
+          "l0_codes": [
+            "unknown_poi"
+          ],
+          "l1_codes": [],
+          "defect_count": 1,
+          "soft_score": 97.0,
+          "reviewer_approved": false,
+          "reviewer_warning_count": 2,
+          "rework_requested": true,
+          "route_signature": "834076e30728d5ec",
+          "spot_names": [
+            "上海海洋水族馆",
+            "外滩"
+          ],
+          "is_delivered": false
+        },
+        {
+          "iteration": 2,
+          "l0_codes": [],
+          "l1_codes": [],
+          "defect_count": 0,
+          "soft_score": 77.0,
+          "reviewer_approved": false,
+          "reviewer_warning_count": 2,
+          "rework_requested": true,
+          "route_signature": "d93ec7ea4c79238d",
+          "spot_names": [
+            "上海海洋水族馆",
+            "上海失恋博物馆"
+          ],
+          "is_delivered": false
+        },
+        {
+          "iteration": 3,
+          "l0_codes": [],
+          "l1_codes": [],
+          "defect_count": 0,
+          "soft_score": 90.0,
+          "reviewer_approved": true,
+          "reviewer_warning_count": 1,
+          "rework_requested": false,
+          "route_signature": "295826da909bf145",
+          "spot_names": [
+            "上海豫园",
+            "上海海洋水族馆"
+          ],
+          "is_delivered": true
+        }
+      ],
+      "soft_score": 90.0,
+      "warnings": [
+        "Day1 豫园建议安排在下午时段游览，以避开晚间闭馆时间；若希望体验更浓郁的都市夜景氛围，可在结束水族馆行程后自行前往陆家嘴滨江步道漫步。"
+      ],
+      "route_names": [
+        "上海豫园",
+        "上海海洋水族馆"
+      ],
+      "route_by_day": [
+        {
+          "day": 1,
+          "spots": [
+            {
+              "name": "上海豫园",
+              "period": "afternoon",
+              "start": "15:00",
+              "end": "16:30"
+            },
+            {
+              "name": "上海海洋水族馆",
+              "period": "evening",
+              "start": "17:30",
+              "end": "20:30"
+            }
+          ]
+        }
+      ],
+      "delivered_route_names": [
+        "上海豫园",
+        "上海海洋水族馆"
+      ],
+      "delivered_route_by_day": [
+        {
+          "day": 1,
+          "spots": [
+            {
+              "name": "上海豫园",
+              "period": "afternoon",
+              "start": "15:00",
+              "end": "16:30"
+            },
+            {
+              "name": "上海海洋水族馆",
+              "period": "evening",
+              "start": "17:30",
+              "end": "20:30"
+            }
+          ]
+        }
+      ],
+      "oor": {
+        "outside": 0,
+        "total": 2
+      },
+      "must_visit_expected": [
+        "上海海洋水族馆"
+      ],
+      "must_visit_ok": true,
+      "expected_feasible": true,
+      "infeasible_reason": null,
+      "must_avoid_ok": null,
+      "latency_s": 65.219,
+      "node_latency_ms": {
+        "planner": 39158.377,
+        "snapshot_gate": 6.746,
+        "risk_gate": 2.209,
+        "reviewer": 25187.061,
+        "snapshot_reviewer": 7.495
+      },
+      "input_tokens_est": 15615,
+      "output_tokens_est": 2287,
+      "llm_calls": 6,
+      "candidate_api_calls": 0,
+      "route_leg_count": 0,
+      "candidate_search_trace": [],
+      "failure_codes": [],
+      "error_kind": null,
+      "error": null,
+      "draft_generated": true,
+      "delivered_plan": true,
+      "draft_soft_score": 90.0,
+      "draft_oor": {
+        "outside": 0,
+        "total": 2
+      },
+      "expectations_evaluated": true,
+      "expectation_rule": "outdoor_on_bad_day_max",
+      "expectation_violations": [],
+      "actual_outcome": "SUCCESS_WITH_WARNINGS",
+      "benchmark_label": "MATCH",
+      "expected_outcome_match": true,
+      "arm": "baseline_B",
+      "git_ref": "1e1358d",
+      "total_tokens_est": 17902,
+      "risk_gate_skipped": false,
+      "review_required": true,
+      "time_check_required": true,
+      "route_risk_flags": [
+        "user_modification",
+        "preference_review"
+      ],
+      "node_counts": {
+        "planner": 3,
+        "snapshot_gate": 3,
+        "risk_gate": 3,
+        "reviewer": 3,
+        "snapshot_reviewer": 3
+      }
+    },
+    {
+      "trial_id": "fe143e4b46f741c98e9fadad5fd2b8c6",
+      "case_id": "shanghai-1d-sunny-nightlife",
+      "mode_requested": "planner_risk_gate",
+      "mode_effective": "none",
+      "nodes_entered": [],
+      "invalid_trial": false,
+      "invalid_reason": null,
+      "plan_generated": false,
+      "status": "FAILED",
+      "hard_pass": false,
+      "l0_codes": [],
+      "l1_codes": [],
+      "first_draft_l0": [],
+      "final_delivered_iteration": null,
+      "planning_revision_rounds": 0,
+      "review_round": 0,
+      "reviewer_calls": 0,
+      "time_check_round": 0,
+      "snapshot_count": 0,
+      "soft_score": null,
+      "oor": {
+        "outside": 0,
+        "total": 0
+      },
+      "must_visit_expected": [
+        "上海海洋水族馆"
+      ],
+      "must_visit_ok": false,
+      "expected_feasible": true,
+      "infeasible_reason": null,
+      "must_avoid_ok": null,
+      "latency_s": 4.097,
+      "node_latency_ms": {},
+      "input_tokens_est": 4836,
+      "output_tokens_est": 0,
+      "total_tokens_est": 4836,
+      "llm_calls": 2,
+      "candidate_api_calls": 0,
+      "route_leg_count": 0,
+      "failure_codes": [],
+      "error_kind": "agent",
+      "error": "OpenAIConnectionError: Connection error.",
+      "arm": "optimized_C",
+      "git_ref": "1dc366a",
+      "risk_gate_skipped": null,
+      "review_required": null,
+      "time_check_required": null,
+      "route_risk_flags": [],
+      "node_counts": {},
+      "actual_outcome": "FAILED",
+      "benchmark_label": "OVER_REJECT",
+      "expected_outcome_match": false
+    },
+    {
+      "trial_id": "d23e257e51e94e4c87028c55b6b2de8c",
+      "case_id": "lijiang-5d-sunny-slowpace",
+      "mode_requested": "planner_risk_gate",
+      "mode_effective": "planner_risk_gate",
+      "nodes_entered": [
+        "planner",
+        "reviewer",
+        "risk_gate",
+        "snapshot_gate",
+        "snapshot_reviewer"
+      ],
+      "invalid_trial": false,
+      "invalid_reason": null,
+      "plan_generated": true,
+      "status": "SUCCESS_WITH_WARNINGS",
+      "hard_pass": true,
+      "l0_codes": [],
+      "l1_codes": [],
+      "first_draft_l0": [],
+      "first_draft_l1": [],
+      "first_draft_soft_score": 90.0,
+      "final_delivered_iteration": 1,
+      "planning_revision_rounds": 0,
+      "review_round": 1,
+      "reviewer_calls": 1,
+      "time_check_round": 0,
+      "snapshot_count": 1,
+      "snapshot_trace": [
+        {
+          "iteration": 1,
+          "l0_codes": [],
+          "l1_codes": [],
+          "defect_count": 0,
+          "soft_score": 90.0,
+          "reviewer_approved": false,
+          "reviewer_warning_count": 2,
+          "rework_requested": true,
+          "route_signature": "606a5cdaeac8a595",
+          "spot_names": [
+            "丽江古城",
+            "丽江之眼观景台",
+            "束河古镇",
+            "白沙古镇",
+            "丽江玉水寨风景区",
+            "中济海公园",
+            "玉龙雪山国家级风景名胜区蓝月谷",
+            "丽江千古情景区",
+            "泸沽湖风景区观景台",
+            "泸沽湖里格半岛"
+          ],
+          "is_delivered": true
+        }
+      ],
+      "soft_score": 90.0,
+      "warnings": [
+        "Day5 前往泸沽湖路途较远，往返车程较长，可能会让您感到疲惫，建议考虑调整为更轻松的本地行程。",
+        "Day5 安排泸沽湖严重不合理。丽江至泸沽湖单程需4-5小时，往返耗时近10小时，仅留半天游玩极度疲惫，完全违背用户‘慢节奏’需求。建议删除 Day5 泸沽湖行程，改为在丽江周边（如玉龙雪山冰川公园、或古城内深度体验东巴纸制作等手工艺）安排轻松活动，或将泸沽湖单独作为长线游剔除出本次5天短途规划。",
+        "当前路线通过硬约束校验，审核提出的软性体验建议已作为提醒保留。"
+      ],
+      "route_names": [
+        "丽江古城",
+        "丽江之眼观景台",
+        "束河古镇",
+        "白沙古镇",
+        "丽江玉水寨风景区",
+        "中济海公园",
+        "玉龙雪山国家级风景名胜区蓝月谷",
+        "丽江千古情景区",
+        "泸沽湖风景区观景台",
+        "泸沽湖里格半岛"
+      ],
+      "route_by_day": [
+        {
+          "day": 1,
+          "spots": [
+            {
+              "name": "丽江古城",
+              "period": "afternoon",
+              "start": "14:00",
+              "end": "17:00"
+            },
+            {
+              "name": "丽江之眼观景台",
+              "period": "evening",
+              "start": "17:30",
+              "end": "18:30"
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "spots": [
+            {
+              "name": "束河古镇",
+              "period": "morning",
+              "start": "10:30",
+              "end": "13:00"
+            },
+            {
+              "name": "白沙古镇",
+              "period": "afternoon",
+              "start": "14:30",
+              "end": "16:30"
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "spots": [
+            {
+              "name": "丽江玉水寨风景区",
+              "period": "morning",
+              "start": "10:30",
+              "end": "13:00"
+            },
+            {
+              "name": "中济海公园",
+              "period": "afternoon",
+              "start": "14:30",
+              "end": "16:30"
+            }
+          ]
+        },
+        {
+          "day": 4,
+          "spots": [
+            {
+              "name": "玉龙雪山国家级风景名胜区蓝月谷",
+              "period": "morning",
+              "start": "10:30",
+              "end": "13:30"
+            },
+            {
+              "name": "丽江千古情景区",
+              "period": "evening",
+              "start": "15:30",
+              "end": "19:30"
+            }
+          ]
+        },
+        {
+          "day": 5,
+          "spots": [
+            {
+              "name": "泸沽湖风景区观景台",
+              "period": "morning",
+              "start": "11:00",
+              "end": "12:30"
+            },
+            {
+              "name": "泸沽湖里格半岛",
+              "period": "afternoon",
+              "start": "14:00",
+              "end": "16:30"
+            }
+          ]
+        }
+      ],
+      "delivered_route_names": [
+        "丽江古城",
+        "丽江之眼观景台",
+        "束河古镇",
+        "白沙古镇",
+        "丽江玉水寨风景区",
+        "中济海公园",
+        "玉龙雪山国家级风景名胜区蓝月谷",
+        "丽江千古情景区",
+        "泸沽湖风景区观景台",
+        "泸沽湖里格半岛"
+      ],
+      "delivered_route_by_day": [
+        {
+          "day": 1,
+          "spots": [
+            {
+              "name": "丽江古城",
+              "period": "afternoon",
+              "start": "14:00",
+              "end": "17:00"
+            },
+            {
+              "name": "丽江之眼观景台",
+              "period": "evening",
+              "start": "17:30",
+              "end": "18:30"
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "spots": [
+            {
+              "name": "束河古镇",
+              "period": "morning",
+              "start": "10:30",
+              "end": "13:00"
+            },
+            {
+              "name": "白沙古镇",
+              "period": "afternoon",
+              "start": "14:30",
+              "end": "16:30"
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "spots": [
+            {
+              "name": "丽江玉水寨风景区",
+              "period": "morning",
+              "start": "10:30",
+              "end": "13:00"
+            },
+            {
+              "name": "中济海公园",
+              "period": "afternoon",
+              "start": "14:30",
+              "end": "16:30"
+            }
+          ]
+        },
+        {
+          "day": 4,
+          "spots": [
+            {
+              "name": "玉龙雪山国家级风景名胜区蓝月谷",
+              "period": "morning",
+              "start": "10:30",
+              "end": "13:30"
+            },
+            {
+              "name": "丽江千古情景区",
+              "period": "evening",
+              "start": "15:30",
+              "end": "19:30"
+            }
+          ]
+        },
+        {
+          "day": 5,
+          "spots": [
+            {
+              "name": "泸沽湖风景区观景台",
+              "period": "morning",
+              "start": "11:00",
+              "end": "12:30"
+            },
+            {
+              "name": "泸沽湖里格半岛",
+              "period": "afternoon",
+              "start": "14:00",
+              "end": "16:30"
+            }
+          ]
+        }
+      ],
+      "oor": {
+        "outside": 0,
+        "total": 10
+      },
+      "must_visit_expected": [
+        "束河古镇"
+      ],
+      "must_visit_ok": true,
+      "expected_feasible": true,
+      "infeasible_reason": null,
+      "must_avoid_ok": null,
+      "latency_s": 29.264,
+      "node_latency_ms": {
+        "planner": 14327.589,
+        "snapshot_gate": 5.503,
+        "risk_gate": 3.194,
+        "reviewer": 13947.628,
+        "snapshot_reviewer": 4.694
+      },
+      "input_tokens_est": 5321,
+      "output_tokens_est": 1105,
+      "llm_calls": 2,
+      "candidate_api_calls": 0,
+      "route_leg_count": 0,
+      "candidate_search_trace": [],
+      "failure_codes": [],
+      "error_kind": null,
+      "error": null,
+      "draft_generated": true,
+      "delivered_plan": true,
+      "draft_soft_score": 90.0,
+      "draft_oor": {
+        "outside": 0,
+        "total": 10
+      },
+      "expectations_evaluated": true,
+      "expectation_rule": "outdoor_on_bad_day_max",
+      "expectation_violations": [],
+      "actual_outcome": "SUCCESS_WITH_WARNINGS",
+      "benchmark_label": "MATCH",
+      "expected_outcome_match": true,
+      "arm": "baseline_B",
+      "git_ref": "1e1358d",
+      "total_tokens_est": 6426,
+      "risk_gate_skipped": false,
+      "review_required": true,
+      "time_check_required": true,
+      "route_risk_flags": [
+        "preference_review"
+      ],
+      "node_counts": {
+        "planner": 1,
+        "snapshot_gate": 1,
+        "risk_gate": 1,
+        "reviewer": 1,
+        "snapshot_reviewer": 1
+      }
+    },
+    {
+      "trial_id": "621cc9381ef746219954a9437f4e0f41",
+      "case_id": "lijiang-5d-sunny-slowpace",
+      "mode_requested": "planner_risk_gate",
+      "mode_effective": "planner_risk_gate",
+      "nodes_entered": [
+        "planner",
+        "reviewer",
+        "risk_gate",
+        "snapshot_gate",
+        "snapshot_reviewer"
+      ],
+      "invalid_trial": false,
+      "invalid_reason": null,
+      "plan_generated": true,
+      "status": "SUCCESS_WITH_WARNINGS",
+      "hard_pass": true,
+      "l0_codes": [],
+      "l1_codes": [],
+      "first_draft_l0": [],
+      "first_draft_l1": [],
+      "first_draft_soft_score": 100.0,
+      "final_delivered_iteration": 1,
+      "planning_revision_rounds": 0,
+      "review_round": 1,
+      "reviewer_calls": 1,
+      "time_check_round": 0,
+      "snapshot_count": 1,
+      "snapshot_trace": [
+        {
+          "iteration": 1,
+          "l0_codes": [],
+          "l1_codes": [],
+          "defect_count": 0,
+          "soft_score": 100.0,
+          "reviewer_approved": false,
+          "reviewer_warning_count": 3,
+          "rework_requested": true,
+          "route_signature": "408e745d993312e8",
+          "spot_names": [
+            "丽江古城",
+            "丽江之眼观景台",
+            "束河古镇",
+            "中济海公园",
+            "丽江拉市海湿地公园",
+            "指云寺",
+            "玉龙雪山国家级风景名胜区蓝月谷",
+            "玉龙雪山国家级风景名胜区",
+            "白沙古镇",
+            "丽江玉水寨风景区"
+          ],
+          "is_delivered": true
+        }
+      ],
+      "soft_score": 100.0,
+      "warnings": [
+        "Day4 蓝月谷通常包含在玉龙雪山大门票内，建议将其视为同一游览单元，避免单独列项导致行程显得琐碎。",
+        "Day3 拉市海到指云寺之间有一定车程，若感觉疲惫可考虑只游玩拉市海，下午回古城休息。",
+        "1. Day4将'蓝月谷'与'玉龙雪山国家级风景名胜区'合并为单一行程块或仅保留其一，避免同一区域重复打卡导致的节奏拖沓和逻辑冗余；2. Day3拉市海与指云寺直线距离虽近但实际交通耗时较长，建议评估是否替换为更顺路的白沙古镇（若Day5调整）或减少一个景点以符合慢节奏。",
+        "当前路线通过硬约束校验，审核提出的软性体验建议已作为提醒保留。"
+      ],
+      "route_names": [
+        "丽江古城",
+        "丽江之眼观景台",
+        "束河古镇",
+        "中济海公园",
+        "丽江拉市海湿地公园",
+        "指云寺",
+        "玉龙雪山国家级风景名胜区蓝月谷",
+        "玉龙雪山国家级风景名胜区",
+        "白沙古镇",
+        "丽江玉水寨风景区"
+      ],
+      "route_by_day": [
+        {
+          "day": 1,
+          "spots": [
+            {
+              "name": "丽江古城",
+              "period": "afternoon",
+              "start": "14:00",
+              "end": "17:00"
+            },
+            {
+              "name": "丽江之眼观景台",
+              "period": "evening",
+              "start": "18:30",
+              "end": "19:30"
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "spots": [
+            {
+              "name": "束河古镇",
+              "period": "morning",
+              "start": "10:30",
+              "end": "13:30"
+            },
+            {
+              "name": "中济海公园",
+              "period": "afternoon",
+              "start": "15:00",
+              "end": "16:30"
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "spots": [
+            {
+              "name": "丽江拉市海湿地公园",
+              "period": "morning",
+              "start": "10:00",
+              "end": "13:00"
+            },
+            {
+              "name": "指云寺",
+              "period": "afternoon",
+              "start": "14:30",
+              "end": "16:00"
+            }
+          ]
+        },
+        {
+          "day": 4,
+          "spots": [
+            {
+              "name": "玉龙雪山国家级风景名胜区蓝月谷",
+              "period": "morning",
+              "start": "10:00",
+              "end": "12:30"
+            },
+            {
+              "name": "玉龙雪山国家级风景名胜区",
+              "period": "afternoon",
+              "start": "13:30",
+              "end": "16:30"
+            }
+          ]
+        },
+        {
+          "day": 5,
+          "spots": [
+            {
+              "name": "白沙古镇",
+              "period": "morning",
+              "start": "10:00",
+              "end": "12:30"
+            },
+            {
+              "name": "丽江玉水寨风景区",
+              "period": "afternoon",
+              "start": "14:00",
+              "end": "16:30"
+            }
+          ]
+        }
+      ],
+      "delivered_route_names": [
+        "丽江古城",
+        "丽江之眼观景台",
+        "束河古镇",
+        "中济海公园",
+        "丽江拉市海湿地公园",
+        "指云寺",
+        "玉龙雪山国家级风景名胜区蓝月谷",
+        "玉龙雪山国家级风景名胜区",
+        "白沙古镇",
+        "丽江玉水寨风景区"
+      ],
+      "delivered_route_by_day": [
+        {
+          "day": 1,
+          "spots": [
+            {
+              "name": "丽江古城",
+              "period": "afternoon",
+              "start": "14:00",
+              "end": "17:00"
+            },
+            {
+              "name": "丽江之眼观景台",
+              "period": "evening",
+              "start": "18:30",
+              "end": "19:30"
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "spots": [
+            {
+              "name": "束河古镇",
+              "period": "morning",
+              "start": "10:30",
+              "end": "13:30"
+            },
+            {
+              "name": "中济海公园",
+              "period": "afternoon",
+              "start": "15:00",
+              "end": "16:30"
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "spots": [
+            {
+              "name": "丽江拉市海湿地公园",
+              "period": "morning",
+              "start": "10:00",
+              "end": "13:00"
+            },
+            {
+              "name": "指云寺",
+              "period": "afternoon",
+              "start": "14:30",
+              "end": "16:00"
+            }
+          ]
+        },
+        {
+          "day": 4,
+          "spots": [
+            {
+              "name": "玉龙雪山国家级风景名胜区蓝月谷",
+              "period": "morning",
+              "start": "10:00",
+              "end": "12:30"
+            },
+            {
+              "name": "玉龙雪山国家级风景名胜区",
+              "period": "afternoon",
+              "start": "13:30",
+              "end": "16:30"
+            }
+          ]
+        },
+        {
+          "day": 5,
+          "spots": [
+            {
+              "name": "白沙古镇",
+              "period": "morning",
+              "start": "10:00",
+              "end": "12:30"
+            },
+            {
+              "name": "丽江玉水寨风景区",
+              "period": "afternoon",
+              "start": "14:00",
+              "end": "16:30"
+            }
+          ]
+        }
+      ],
+      "oor": {
+        "outside": 0,
+        "total": 10
+      },
+      "must_visit_expected": [
+        "束河古镇"
+      ],
+      "must_visit_ok": true,
+      "expected_feasible": true,
+      "infeasible_reason": null,
+      "must_avoid_ok": null,
+      "latency_s": 20.933,
+      "node_latency_ms": {
+        "planner": 14854.94,
+        "snapshot_gate": 9.572,
+        "risk_gate": 3.43,
+        "reviewer": 5225.632,
+        "snapshot_reviewer": 8.378
+      },
+      "input_tokens_est": 7784,
+      "output_tokens_est": 1100,
+      "llm_calls": 3,
+      "candidate_api_calls": 0,
+      "route_leg_count": 0,
+      "candidate_search_trace": [],
+      "failure_codes": [],
+      "error_kind": null,
+      "error": null,
+      "draft_generated": true,
+      "delivered_plan": true,
+      "draft_soft_score": 100.0,
+      "draft_oor": {
+        "outside": 0,
+        "total": 10
+      },
+      "expectations_evaluated": true,
+      "expectation_rule": "outdoor_on_bad_day_max",
+      "expectation_violations": [],
+      "actual_outcome": "SUCCESS_WITH_WARNINGS",
+      "benchmark_label": "MATCH",
+      "expected_outcome_match": true,
+      "arm": "optimized_C",
+      "git_ref": "1dc366a",
+      "total_tokens_est": 8884,
+      "risk_gate_skipped": false,
+      "review_required": true,
+      "time_check_required": false,
+      "route_risk_flags": [
+        "preference_review"
+      ],
+      "node_counts": {
+        "planner": 1,
+        "snapshot_gate": 1,
+        "risk_gate": 1,
+        "reviewer": 1,
+        "snapshot_reviewer": 1
+      }
+    },
+    {
+      "trial_id": "c6158cba119044b0b3422664331e7c01",
+      "case_id": "lijiang-3d-allrain-history",
+      "mode_requested": "planner_risk_gate",
+      "mode_effective": "planner_risk_gate",
+      "nodes_entered": [
+        "planner",
+        "reviewer",
+        "risk_gate",
+        "snapshot_gate",
+        "snapshot_reviewer"
+      ],
+      "invalid_trial": false,
+      "invalid_reason": null,
+      "plan_generated": true,
+      "status": "PARTIAL_SUCCESS",
+      "hard_pass": true,
+      "l0_codes": [],
+      "l1_codes": [
+        "weather_outdoor_mismatch"
+      ],
+      "first_draft_l0": [],
+      "first_draft_l1": [
+        "weather_outdoor_mismatch",
+        "weather_outdoor_mismatch"
+      ],
+      "first_draft_soft_score": 64.5,
+      "final_delivered_iteration": 2,
+      "planning_revision_rounds": 3,
+      "review_round": 4,
+      "reviewer_calls": 4,
+      "time_check_round": 0,
+      "snapshot_count": 4,
+      "snapshot_trace": [
+        {
+          "iteration": 1,
+          "l0_codes": [],
+          "l1_codes": [
+            "weather_outdoor_mismatch",
+            "weather_outdoor_mismatch"
+          ],
+          "defect_count": 2,
+          "soft_score": 64.5,
+          "reviewer_approved": false,
+          "reviewer_warning_count": 3,
+          "rework_requested": true,
+          "route_signature": "42151fc159ee23e8",
+          "spot_names": [
+            "丽江古城",
+            "大研花巷",
+            "白沙古镇",
+            "束河古镇",
+            "丽江玉水寨风景区",
+            "丽江千古情景区"
+          ],
+          "is_delivered": false
+        },
+        {
+          "iteration": 2,
+          "l0_codes": [],
+          "l1_codes": [
+            "weather_outdoor_mismatch"
+          ],
+          "defect_count": 1,
+          "soft_score": 65.75,
+          "reviewer_approved": false,
+          "reviewer_warning_count": 3,
+          "rework_requested": true,
+          "route_signature": "53f94817f0f1148d",
+          "spot_names": [
+            "丽江古城",
+            "丽江古城-狮子山(狮山路)",
+            "白沙古镇",
+            "丽江千古情景区"
+          ],
+          "is_delivered": true
+        },
+        {
+          "iteration": 3,
+          "l0_codes": [
+            "route_structure"
+          ],
+          "l1_codes": [],
+          "defect_count": 1,
+          "soft_score": 97.0,
+          "reviewer_approved": true,
+          "reviewer_warning_count": 2,
+          "rework_requested": false,
+          "route_signature": "d8bb2a169cac5a49",
+          "spot_names": [
+            "丽江千古情景区"
+          ],
+          "is_delivered": false
+        },
+        {
+          "iteration": 4,
+          "l0_codes": [
+            "route_structure"
+          ],
+          "l1_codes": [],
+          "defect_count": 1,
+          "soft_score": 97.0,
+          "reviewer_approved": true,
+          "reviewer_warning_count": 2,
+          "rework_requested": false,
+          "route_signature": "62f1982c688acb39",
+          "spot_names": [
+            "丽江千古情景区"
+          ],
+          "is_delivered": false
+        }
+      ],
+      "soft_score": 65.75,
+      "warnings": [
+        "Day1 为恶劣天气，仍安排了 2 个室外景点（丽江古城、丽江古城-狮子山(狮山路)），请替换为室内或调整顺序",
+        "未来三天丽江持续中雨，气温较低（6-10°C），目前行程中大部分景点为户外开放区域，淋雨风险极高且体验较差。",
+        "建议调整行程，将更多时间用于室内文化体验（如观看演出、参观博物馆内部展厅）或在酒店休息，避免长时间在雨中游览古镇街道。",
+        "必须严格执行‘雨天优先室内’硬约束。当前Day1（丽江古城、狮子山）和Day2（白沙古镇）安排的均为候选池中标记为‘明确室外’的景点，完全违背用户需求及上一轮反馈。请大幅削减或移除这些室外景点，仅保留Day3的千古情（室内）。若候选池缺乏足够室内点，应减少每日景点数量至1个或建议用户在酒店/室内场所活动，严禁在暴雨天强行安排纯室外观光。"
+      ],
+      "route_names": [
+        "丽江古城",
+        "丽江古城-狮子山(狮山路)",
+        "白沙古镇",
+        "丽江千古情景区"
+      ],
+      "route_by_day": [
+        {
+          "day": 1,
+          "spots": [
+            {
+              "name": "丽江古城",
+              "period": "morning",
+              "start": "09:30",
+              "end": "12:00"
+            },
+            {
+              "name": "丽江古城-狮子山(狮山路)",
+              "period": "afternoon",
+              "start": "14:00",
+              "end": "16:00"
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "spots": [
+            {
+              "name": "白沙古镇",
+              "period": "morning",
+              "start": "09:30",
+              "end": "12:00"
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "spots": [
+            {
+              "name": "丽江千古情景区",
+              "period": "afternoon",
+              "start": "15:00",
+              "end": "20:30"
+            }
+          ]
+        }
+      ],
+      "delivered_route_names": [
+        "丽江古城",
+        "丽江古城-狮子山(狮山路)",
+        "白沙古镇",
+        "丽江千古情景区"
+      ],
+      "delivered_route_by_day": [
+        {
+          "day": 1,
+          "spots": [
+            {
+              "name": "丽江古城",
+              "period": "morning",
+              "start": "09:30",
+              "end": "12:00"
+            },
+            {
+              "name": "丽江古城-狮子山(狮山路)",
+              "period": "afternoon",
+              "start": "14:00",
+              "end": "16:00"
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "spots": [
+            {
+              "name": "白沙古镇",
+              "period": "morning",
+              "start": "09:30",
+              "end": "12:00"
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "spots": [
+            {
+              "name": "丽江千古情景区",
+              "period": "afternoon",
+              "start": "15:00",
+              "end": "20:30"
+            }
+          ]
+        }
+      ],
+      "oor": {
+        "outside": 0,
+        "total": 4
+      },
+      "must_visit_expected": [],
+      "must_visit_ok": null,
+      "expected_feasible": true,
+      "infeasible_reason": null,
+      "must_avoid_ok": null,
+      "latency_s": 75.09,
+      "node_latency_ms": {
+        "planner": 44251.061,
+        "snapshot_gate": 7.975,
+        "risk_gate": 3.017,
+        "reviewer": 29974.433,
+        "snapshot_reviewer": 6.444
+      },
+      "input_tokens_est": 22267,
+      "output_tokens_est": 2907,
+      "llm_calls": 8,
+      "candidate_api_calls": 0,
+      "route_leg_count": 0,
+      "candidate_search_trace": [],
+      "failure_codes": [],
+      "error_kind": null,
+      "error": null,
+      "draft_generated": true,
+      "delivered_plan": true,
+      "draft_soft_score": 65.75,
+      "draft_oor": {
+        "outside": 0,
+        "total": 4
+      },
+      "expectations_evaluated": true,
+      "expectation_rule": "outdoor_on_bad_day_max",
+      "expectation_violations": [
+        {
+          "rule": "outdoor_on_bad_day_max",
+          "day": 1,
+          "date": "2026-09-15",
+          "limit": 0,
+          "outdoor_count": 2,
+          "outdoor_spots": [
+            "丽江古城",
+            "丽江古城-狮子山(狮山路)"
+          ]
+        },
+        {
+          "rule": "outdoor_on_bad_day_max",
+          "day": 2,
+          "date": "2026-09-16",
+          "limit": 0,
+          "outdoor_count": 1,
+          "outdoor_spots": [
+            "白沙古镇"
+          ]
+        }
+      ],
+      "actual_outcome": "PARTIAL",
+      "benchmark_label": "MATCH",
+      "expected_outcome_match": true,
+      "arm": "baseline_B",
+      "git_ref": "1e1358d",
+      "total_tokens_est": 25174,
+      "risk_gate_skipped": false,
+      "review_required": true,
+      "time_check_required": true,
+      "route_risk_flags": [
+        "route_structure",
+        "preference_review"
+      ],
+      "node_counts": {
+        "planner": 4,
+        "snapshot_gate": 4,
+        "risk_gate": 4,
+        "reviewer": 4,
+        "snapshot_reviewer": 4
+      }
+    },
+    {
+      "trial_id": "38e59d07359a476cb2afb40a9a38c59b",
+      "case_id": "lijiang-3d-allrain-history",
+      "mode_requested": "planner_risk_gate",
+      "mode_effective": "planner_risk_gate",
+      "nodes_entered": [
+        "planner",
+        "reviewer",
+        "risk_gate",
+        "snapshot_gate",
+        "snapshot_reviewer"
+      ],
+      "invalid_trial": false,
+      "invalid_reason": null,
+      "plan_generated": true,
+      "status": "PARTIAL_SUCCESS",
+      "hard_pass": true,
+      "l0_codes": [],
+      "l1_codes": [
+        "weather_outdoor_mismatch",
+        "weather_outdoor_mismatch"
+      ],
+      "first_draft_l0": [],
+      "first_draft_l1": [
+        "weather_outdoor_mismatch",
+        "weather_outdoor_mismatch"
+      ],
+      "first_draft_soft_score": 64.5,
+      "final_delivered_iteration": 3,
+      "planning_revision_rounds": 2,
+      "review_round": 3,
+      "reviewer_calls": 3,
+      "time_check_round": 0,
+      "snapshot_count": 3,
+      "snapshot_trace": [
+        {
+          "iteration": 1,
+          "l0_codes": [],
+          "l1_codes": [
+            "weather_outdoor_mismatch",
+            "weather_outdoor_mismatch"
+          ],
+          "defect_count": 2,
+          "soft_score": 64.5,
+          "reviewer_approved": false,
+          "reviewer_warning_count": 2,
+          "rework_requested": true,
+          "route_signature": "595c5142bd217f82",
+          "spot_names": [
+            "丽江古城",
+            "丽江千古情景区",
+            "束河古镇",
+            "丽江玉水寨风景区",
+            "白沙古镇",
+            "丽江古城-狮子山(狮山路)"
+          ],
+          "is_delivered": false
+        },
+        {
+          "iteration": 2,
+          "l0_codes": [],
+          "l1_codes": [
+            "weather_outdoor_mismatch",
+            "weather_outdoor_mismatch"
+          ],
+          "defect_count": 2,
+          "soft_score": 64.5,
+          "reviewer_approved": false,
+          "reviewer_warning_count": 3,
+          "rework_requested": true,
+          "route_signature": "8a871739aee563e0",
+          "spot_names": [
+            "丽江古城",
+            "丽江千古情景区",
+            "束河古镇",
+            "丽江玉水寨风景区",
+            "白沙古镇",
+            "丽江古城-狮子山(狮山路)"
+          ],
+          "is_delivered": false
+        },
+        {
+          "iteration": 3,
+          "l0_codes": [],
+          "l1_codes": [
+            "weather_outdoor_mismatch",
+            "weather_outdoor_mismatch"
+          ],
+          "defect_count": 2,
+          "soft_score": 64.5,
+          "reviewer_approved": false,
+          "reviewer_warning_count": 2,
+          "rework_requested": true,
+          "route_signature": "8a871739aee563e0",
+          "spot_names": [
+            "丽江古城",
+            "丽江千古情景区",
+            "束河古镇",
+            "丽江玉水寨风景区",
+            "白沙古镇",
+            "丽江古城-狮子山(狮山路)"
+          ],
+          "is_delivered": true
+        }
+      ],
+      "soft_score": 64.5,
+      "warnings": [
+        "Day2 为恶劣天气，仍安排了 2 个室外景点（束河古镇、丽江玉水寨风景区），请替换为室内或调整顺序",
+        "Day3 为恶劣天气，仍安排了 2 个室外景点（白沙古镇、丽江古城-狮子山(狮山路)），请替换为室内或调整顺序",
+        "当前行程在雨天安排了较多户外景点，建议您出行时携带雨具，并考虑增加室内文化体验活动以避雨。",
+        "天气约束未修复。用户要求全程雨天以室内为主，但Day2（束河、玉水寨）和Day3（白沙、狮子山）仍全为室外景点。候选池仅千古情为明确室内，建议将千古情拆分或调整至其他日期，其余时间若必须从候选池选，需大幅压缩室外停留时间或引入非候选池室内博物馆，否则无法通过评审。"
+      ],
+      "route_names": [
+        "丽江古城",
+        "丽江千古情景区",
+        "束河古镇",
+        "丽江玉水寨风景区",
+        "白沙古镇",
+        "丽江古城-狮子山(狮山路)"
+      ],
+      "route_by_day": [
+        {
+          "day": 1,
+          "spots": [
+            {
+              "name": "丽江古城",
+              "period": "afternoon",
+              "start": "14:00",
+              "end": "16:30"
+            },
+            {
+              "name": "丽江千古情景区",
+              "period": "evening",
+              "start": "17:30",
+              "end": "21:00"
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "spots": [
+            {
+              "name": "束河古镇",
+              "period": "morning",
+              "start": "10:00",
+              "end": "12:00"
+            },
+            {
+              "name": "丽江玉水寨风景区",
+              "period": "afternoon",
+              "start": "14:00",
+              "end": "16:00"
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "spots": [
+            {
+              "name": "白沙古镇",
+              "period": "morning",
+              "start": "10:00",
+              "end": "12:00"
+            },
+            {
+              "name": "丽江古城-狮子山(狮山路)",
+              "period": "afternoon",
+              "start": "14:00",
+              "end": "16:00"
+            }
+          ]
+        }
+      ],
+      "delivered_route_names": [
+        "丽江古城",
+        "丽江千古情景区",
+        "束河古镇",
+        "丽江玉水寨风景区",
+        "白沙古镇",
+        "丽江古城-狮子山(狮山路)"
+      ],
+      "delivered_route_by_day": [
+        {
+          "day": 1,
+          "spots": [
+            {
+              "name": "丽江古城",
+              "period": "afternoon",
+              "start": "14:00",
+              "end": "16:30"
+            },
+            {
+              "name": "丽江千古情景区",
+              "period": "evening",
+              "start": "17:30",
+              "end": "21:00"
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "spots": [
+            {
+              "name": "束河古镇",
+              "period": "morning",
+              "start": "10:00",
+              "end": "12:00"
+            },
+            {
+              "name": "丽江玉水寨风景区",
+              "period": "afternoon",
+              "start": "14:00",
+              "end": "16:00"
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "spots": [
+            {
+              "name": "白沙古镇",
+              "period": "morning",
+              "start": "10:00",
+              "end": "12:00"
+            },
+            {
+              "name": "丽江古城-狮子山(狮山路)",
+              "period": "afternoon",
+              "start": "14:00",
+              "end": "16:00"
+            }
+          ]
+        }
+      ],
+      "oor": {
+        "outside": 0,
+        "total": 6
+      },
+      "must_visit_expected": [],
+      "must_visit_ok": null,
+      "expected_feasible": true,
+      "infeasible_reason": null,
+      "must_avoid_ok": null,
+      "latency_s": 45.471,
+      "node_latency_ms": {
+        "planner": 29740.036,
+        "snapshot_gate": 11.02,
+        "risk_gate": 5.34,
+        "reviewer": 14729.077,
+        "snapshot_reviewer": 7.779
+      },
+      "input_tokens_est": 17441,
+      "output_tokens_est": 2729,
+      "llm_calls": 6,
+      "candidate_api_calls": 0,
+      "route_leg_count": 0,
+      "candidate_search_trace": [],
+      "failure_codes": [],
+      "error_kind": null,
+      "error": null,
+      "draft_generated": true,
+      "delivered_plan": true,
+      "draft_soft_score": 64.5,
+      "draft_oor": {
+        "outside": 0,
+        "total": 6
+      },
+      "expectations_evaluated": true,
+      "expectation_rule": "outdoor_on_bad_day_max",
+      "expectation_violations": [
+        {
+          "rule": "outdoor_on_bad_day_max",
+          "day": 1,
+          "date": "2026-09-15",
+          "limit": 0,
+          "outdoor_count": 1,
+          "outdoor_spots": [
+            "丽江古城"
+          ]
+        },
+        {
+          "rule": "outdoor_on_bad_day_max",
+          "day": 2,
+          "date": "2026-09-16",
+          "limit": 0,
+          "outdoor_count": 2,
+          "outdoor_spots": [
+            "束河古镇",
+            "丽江玉水寨风景区"
+          ]
+        },
+        {
+          "rule": "outdoor_on_bad_day_max",
+          "day": 3,
+          "date": "2026-09-17",
+          "limit": 0,
+          "outdoor_count": 2,
+          "outdoor_spots": [
+            "白沙古镇",
+            "丽江古城-狮子山(狮山路)"
+          ]
+        }
+      ],
+      "actual_outcome": "PARTIAL",
+      "benchmark_label": "MATCH",
+      "expected_outcome_match": true,
+      "arm": "optimized_C",
+      "git_ref": "1dc366a",
+      "total_tokens_est": 20170,
+      "risk_gate_skipped": false,
+      "review_required": true,
+      "time_check_required": false,
+      "route_risk_flags": [
+        "weather_outdoor_conflict",
+        "user_modification"
+      ],
+      "node_counts": {
+        "planner": 3,
+        "snapshot_gate": 3,
+        "risk_gate": 3,
+        "reviewer": 3,
+        "snapshot_reviewer": 3
+      }
+    },
+    {
+      "trial_id": "bd0101fe620e4da49b6b4532535a86bd",
+      "case_id": "shanghai-1d-twohour-three-must-negative",
+      "mode_requested": "planner_risk_gate",
+      "mode_effective": "planner_risk_gate",
+      "nodes_entered": [
+        "planner",
+        "reviewer",
+        "risk_gate",
+        "snapshot_gate",
+        "snapshot_reviewer"
+      ],
+      "invalid_trial": false,
+      "invalid_reason": null,
+      "plan_generated": false,
+      "status": "FAILED",
+      "hard_pass": false,
+      "l0_codes": [],
+      "l1_codes": [
+        "physical_time_deadlock"
+      ],
+      "first_draft_l0": [
+        "missing_must_visit"
+      ],
+      "first_draft_l1": [],
+      "first_draft_soft_score": 68.33,
+      "final_delivered_iteration": 2,
+      "planning_revision_rounds": 1,
+      "review_round": 2,
+      "reviewer_calls": 2,
+      "time_check_round": 0,
+      "snapshot_count": 2,
+      "snapshot_trace": [
+        {
+          "iteration": 1,
+          "l0_codes": [
+            "missing_must_visit"
+          ],
+          "l1_codes": [],
+          "defect_count": 1,
+          "soft_score": 68.33,
+          "reviewer_approved": false,
+          "reviewer_warning_count": 4,
+          "rework_requested": true,
+          "route_signature": "144f2a5b6b9aef82",
+          "spot_names": [
+            "上海朱家角古镇旅游区",
+            "上海迪士尼度假区"
+          ],
+          "is_delivered": false
+        },
+        {
+          "iteration": 2,
+          "l0_codes": [],
+          "l1_codes": [
+            "physical_time_deadlock"
+          ],
+          "defect_count": 1,
+          "soft_score": 92.0,
+          "reviewer_approved": false,
+          "reviewer_warning_count": 3,
+          "rework_requested": true,
+          "route_signature": "fcbd7d11220b2e8e",
+          "spot_names": [
+            "上海朱家角古镇旅游区",
+            "上海迪士尼度假区",
+            "上海海昌海洋公园"
+          ],
+          "is_delivered": true
+        }
+      ],
+      "soft_score": null,
+      "warnings": [],
+      "route_names": [
+        "上海朱家角古镇旅游区",
+        "上海迪士尼度假区",
+        "上海海昌海洋公园"
+      ],
+      "route_by_day": [
+        {
+          "day": 1,
+          "spots": [
+            {
+              "name": "上海朱家角古镇旅游区",
+              "period": "afternoon",
+              "start": "14:00",
+              "end": "15:00"
+            },
+            {
+              "name": "上海迪士尼度假区",
+              "period": "afternoon",
+              "start": "15:00",
+              "end": "16:00"
+            },
+            {
+              "name": "上海海昌海洋公园",
+              "period": "evening",
+              "start": "16:00",
+              "end": "17:00"
+            }
+          ]
+        }
+      ],
+      "delivered_route_names": [],
+      "delivered_route_by_day": [],
+      "oor": {
+        "outside": 0,
+        "total": 0
+      },
+      "must_visit_expected": [
+        "上海朱家角古镇旅游区",
+        "上海迪士尼度假区",
+        "上海海昌海洋公园"
+      ],
+      "must_visit_ok": false,
+      "expected_feasible": false,
+      "infeasible_reason": "physical_time_deadlock：3 个必去点最短游览 180 分钟 > 120 分钟窗口",
+      "must_avoid_ok": null,
+      "latency_s": 35.055,
+      "node_latency_ms": {
+        "planner": 17205.01,
+        "snapshot_gate": 4.275,
+        "risk_gate": 2.4,
+        "reviewer": 16988.599,
+        "snapshot_reviewer": 2.848
+      },
+      "input_tokens_est": 5374,
+      "output_tokens_est": 1545,
+      "llm_calls": 4,
+      "candidate_api_calls": 0,
+      "route_leg_count": 0,
+      "candidate_search_trace": [],
+      "failure_codes": [
+        "physical_time_deadlock"
+      ],
+      "error_kind": null,
+      "error": null,
+      "draft_generated": true,
+      "delivered_plan": false,
+      "draft_soft_score": 92.0,
+      "draft_oor": {
+        "outside": 0,
+        "total": 3
+      },
+      "expectations_evaluated": false,
+      "expectation_rule": "outdoor_on_bad_day_max",
+      "expectation_violations": [],
+      "actual_outcome": "CORRECT_REJECT",
+      "benchmark_label": "MATCH",
+      "expected_outcome_match": true,
+      "arm": "baseline_B",
+      "git_ref": "1e1358d",
+      "total_tokens_est": 6919,
+      "risk_gate_skipped": false,
+      "review_required": true,
+      "time_check_required": true,
+      "route_risk_flags": [
+        "user_modification",
+        "preference_review"
+      ],
+      "node_counts": {
+        "planner": 2,
+        "snapshot_gate": 2,
+        "risk_gate": 2,
+        "reviewer": 2,
+        "snapshot_reviewer": 2
+      }
+    },
+    {
+      "trial_id": "0972c1fa3a8e4767b70d82779db21e1f",
+      "case_id": "shanghai-1d-twohour-three-must-negative",
+      "mode_requested": "planner_risk_gate",
+      "mode_effective": "planner_risk_gate",
+      "nodes_entered": [
+        "planner",
+        "risk_gate",
+        "snapshot_gate"
+      ],
+      "invalid_trial": false,
+      "invalid_reason": null,
+      "plan_generated": false,
+      "status": "FAILED",
+      "hard_pass": false,
+      "l0_codes": [
+        "missing_must_visit"
+      ],
+      "l1_codes": [],
+      "first_draft_l0": [
+        "missing_must_visit"
+      ],
+      "first_draft_l1": [],
+      "first_draft_soft_score": 80.33,
+      "final_delivered_iteration": 1,
+      "planning_revision_rounds": 0,
+      "review_round": 1,
+      "reviewer_calls": 0,
+      "time_check_round": 0,
+      "snapshot_count": 1,
+      "snapshot_trace": [
+        {
+          "iteration": 1,
+          "l0_codes": [
+            "missing_must_visit"
+          ],
+          "l1_codes": [],
+          "defect_count": 1,
+          "soft_score": 80.33,
+          "reviewer_approved": false,
+          "reviewer_warning_count": 0,
+          "rework_requested": false,
+          "route_signature": "09e47c0c0dd5afb5",
+          "spot_names": [
+            "上海朱家角古镇旅游区",
+            "上海迪士尼度假区"
+          ],
+          "is_delivered": true
+        }
+      ],
+      "soft_score": null,
+      "warnings": [],
+      "route_names": [
+        "上海朱家角古镇旅游区",
+        "上海迪士尼度假区"
+      ],
+      "route_by_day": [
+        {
+          "day": 1,
+          "spots": [
+            {
+              "name": "上海朱家角古镇旅游区",
+              "period": "afternoon",
+              "start": "14:00",
+              "end": "15:00"
+            },
+            {
+              "name": "上海迪士尼度假区",
+              "period": "afternoon",
+              "start": "15:00",
+              "end": "16:00"
+            }
+          ]
+        }
+      ],
+      "delivered_route_names": [],
+      "delivered_route_by_day": [],
+      "oor": {
+        "outside": 0,
+        "total": 0
+      },
+      "must_visit_expected": [
+        "上海朱家角古镇旅游区",
+        "上海迪士尼度假区",
+        "上海海昌海洋公园"
+      ],
+      "must_visit_ok": false,
+      "expected_feasible": false,
+      "infeasible_reason": "physical_time_deadlock：3 个必去点最短游览 180 分钟 > 120 分钟窗口",
+      "must_avoid_ok": null,
+      "latency_s": 10.874,
+      "node_latency_ms": {
+        "planner": 10053.938,
+        "snapshot_gate": 2.833,
+        "risk_gate": 1.493
+      },
+      "input_tokens_est": 1192,
+      "output_tokens_est": 395,
+      "llm_calls": 1,
+      "candidate_api_calls": 0,
+      "route_leg_count": 0,
+      "candidate_search_trace": [],
+      "failure_codes": [
+        "missing_must_visit"
+      ],
+      "error_kind": null,
+      "error": null,
+      "draft_generated": true,
+      "delivered_plan": false,
+      "draft_soft_score": 80.33,
+      "draft_oor": {
+        "outside": 0,
+        "total": 2
+      },
+      "expectations_evaluated": false,
+      "expectation_rule": "outdoor_on_bad_day_max",
+      "expectation_violations": [],
+      "actual_outcome": "CORRECT_REJECT",
+      "benchmark_label": "MATCH",
+      "expected_outcome_match": true,
+      "arm": "optimized_C",
+      "git_ref": "1dc366a",
+      "total_tokens_est": 1587,
+      "risk_gate_skipped": true,
+      "review_required": false,
+      "time_check_required": false,
+      "route_risk_flags": [],
+      "node_counts": {
+        "planner": 1,
+        "snapshot_gate": 1,
+        "risk_gate": 1
+      }
+    },
+    {
+      "trial_id": "5f5343d7ea6345b3ba4bf593fb73f4ee",
+      "case_id": "sanya-1d-indooronly-empty-pool-negative",
+      "mode_requested": "planner_risk_gate",
+      "mode_effective": "planner_risk_gate",
+      "nodes_entered": [
+        "planner",
+        "reviewer",
+        "risk_gate",
+        "snapshot_gate",
+        "snapshot_reviewer"
+      ],
+      "invalid_trial": false,
+      "invalid_reason": null,
+      "plan_generated": false,
+      "status": "FAILED",
+      "hard_pass": false,
+      "l0_codes": [
+        "route_structure",
+        "candidate_pool_preference_conflict"
+      ],
+      "l1_codes": [],
+      "first_draft_l0": [
+        "route_structure",
+        "candidate_pool_preference_conflict"
+      ],
+      "first_draft_l1": [],
+      "first_draft_soft_score": 95.0,
+      "final_delivered_iteration": 1,
+      "planning_revision_rounds": 0,
+      "review_round": 1,
+      "reviewer_calls": 1,
+      "time_check_round": 0,
+      "snapshot_count": 1,
+      "snapshot_trace": [
+        {
+          "iteration": 1,
+          "l0_codes": [
+            "route_structure",
+            "candidate_pool_preference_conflict"
+          ],
+          "l1_codes": [],
+          "defect_count": 2,
+          "soft_score": 95.0,
+          "reviewer_approved": true,
+          "reviewer_warning_count": 1,
+          "rework_requested": false,
+          "route_signature": "cf6177474104aa02",
+          "spot_names": [],
+          "is_delivered": true
+        }
+      ],
+      "soft_score": null,
+      "warnings": [],
+      "route_names": [],
+      "route_by_day": [
+        {
+          "day": 1,
+          "spots": []
+        }
+      ],
+      "delivered_route_names": [],
+      "delivered_route_by_day": [],
+      "oor": {
+        "outside": 0,
+        "total": 0
+      },
+      "must_visit_expected": [],
+      "must_visit_ok": null,
+      "expected_feasible": false,
+      "infeasible_reason": "candidate_pool_preference_conflict：候选池无明确室内景点",
+      "must_avoid_ok": null,
+      "latency_s": 13.851,
+      "node_latency_ms": {
+        "planner": 8380.518,
+        "snapshot_gate": 2.226,
+        "risk_gate": 0.359,
+        "reviewer": 4609.899,
+        "snapshot_reviewer": 0.459
+      },
+      "input_tokens_est": 2223,
+      "output_tokens_est": 340,
+      "llm_calls": 2,
+      "candidate_api_calls": 0,
+      "route_leg_count": 0,
+      "candidate_search_trace": [],
+      "failure_codes": [
+        "route_structure",
+        "candidate_pool_preference_conflict"
+      ],
+      "error_kind": null,
+      "error": null,
+      "draft_generated": true,
+      "delivered_plan": false,
+      "draft_soft_score": 95.0,
+      "draft_oor": {
+        "outside": 0,
+        "total": 0
+      },
+      "expectations_evaluated": false,
+      "expectation_rule": "outdoor_on_bad_day_max",
+      "expectation_violations": [],
+      "actual_outcome": "CORRECT_REJECT",
+      "benchmark_label": "MATCH",
+      "expected_outcome_match": true,
+      "arm": "baseline_B",
+      "git_ref": "1e1358d",
+      "total_tokens_est": 2563,
+      "risk_gate_skipped": false,
+      "review_required": true,
+      "time_check_required": true,
+      "route_risk_flags": [
+        "route_structure",
+        "candidate_pool_preference_conflict",
+        "preference_review"
+      ],
+      "node_counts": {
+        "planner": 1,
+        "snapshot_gate": 1,
+        "risk_gate": 1,
+        "reviewer": 1,
+        "snapshot_reviewer": 1
+      }
+    },
+    {
+      "trial_id": "9b15da06bc9e46a4b80fcca01c3fa952",
+      "case_id": "sanya-1d-indooronly-empty-pool-negative",
+      "mode_requested": "planner_risk_gate",
+      "mode_effective": "planner_risk_gate",
+      "nodes_entered": [
+        "planner",
+        "reviewer",
+        "risk_gate",
+        "snapshot_gate",
+        "snapshot_reviewer"
+      ],
+      "invalid_trial": false,
+      "invalid_reason": null,
+      "plan_generated": false,
+      "status": "FAILED",
+      "hard_pass": false,
+      "l0_codes": [
+        "route_structure",
+        "candidate_pool_preference_conflict"
+      ],
+      "l1_codes": [],
+      "first_draft_l0": [
+        "route_structure",
+        "candidate_pool_preference_conflict"
+      ],
+      "first_draft_l1": [],
+      "first_draft_soft_score": 95.0,
+      "final_delivered_iteration": 1,
+      "planning_revision_rounds": 0,
+      "review_round": 1,
+      "reviewer_calls": 1,
+      "time_check_round": 0,
+      "snapshot_count": 1,
+      "snapshot_trace": [
+        {
+          "iteration": 1,
+          "l0_codes": [
+            "route_structure",
+            "candidate_pool_preference_conflict"
+          ],
+          "l1_codes": [],
+          "defect_count": 2,
+          "soft_score": 95.0,
+          "reviewer_approved": true,
+          "reviewer_warning_count": 1,
+          "rework_requested": false,
+          "route_signature": "8567d7e000f2c8f0",
+          "spot_names": [],
+          "is_delivered": true
+        }
+      ],
+      "soft_score": null,
+      "warnings": [],
+      "route_names": [],
+      "route_by_day": [
+        {
+          "day": 1,
+          "spots": []
+        }
+      ],
+      "delivered_route_names": [],
+      "delivered_route_by_day": [],
+      "oor": {
+        "outside": 0,
+        "total": 0
+      },
+      "must_visit_expected": [],
+      "must_visit_ok": null,
+      "expected_feasible": false,
+      "infeasible_reason": "candidate_pool_preference_conflict：候选池无明确室内景点",
+      "must_avoid_ok": null,
+      "latency_s": 11.837,
+      "node_latency_ms": {
+        "planner": 8203.774,
+        "snapshot_gate": 1.324,
+        "risk_gate": 0.35,
+        "reviewer": 2785.371,
+        "snapshot_reviewer": 0.34
+      },
+      "input_tokens_est": 3423,
+      "output_tokens_est": 343,
+      "llm_calls": 3,
+      "candidate_api_calls": 0,
+      "route_leg_count": 0,
+      "candidate_search_trace": [],
+      "failure_codes": [
+        "route_structure",
+        "candidate_pool_preference_conflict"
+      ],
+      "error_kind": null,
+      "error": null,
+      "draft_generated": true,
+      "delivered_plan": false,
+      "draft_soft_score": 95.0,
+      "draft_oor": {
+        "outside": 0,
+        "total": 0
+      },
+      "expectations_evaluated": false,
+      "expectation_rule": "outdoor_on_bad_day_max",
+      "expectation_violations": [],
+      "actual_outcome": "CORRECT_REJECT",
+      "benchmark_label": "MATCH",
+      "expected_outcome_match": true,
+      "arm": "optimized_C",
+      "git_ref": "1dc366a",
+      "total_tokens_est": 3766,
+      "risk_gate_skipped": false,
+      "review_required": true,
+      "time_check_required": false,
+      "route_risk_flags": [
+        "route_structure",
+        "candidate_pool_preference_conflict",
+        "preference_review"
+      ],
+      "node_counts": {
+        "planner": 1,
+        "snapshot_gate": 1,
+        "risk_gate": 1,
+        "reviewer": 1,
+        "snapshot_reviewer": 1
+      }
+    }
+  ]
+}

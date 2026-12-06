@@ -1,0 +1,438 @@
+{
+  "generated_at": "2026-12-06T08:01:19.036153+00:00",
+  "baseline_ref": "1e1358d",
+  "optimized_ref": "1dc366a",
+  "l3_k": 5,
+  "benchmarks": {
+    "hotel_concurrent_and_cache": {
+      "baseline_B": {
+        "samples": [
+          {
+            "round": 1,
+            "cold_ms": 1002.516,
+            "warm_ms": 1003.136,
+            "cold_api_calls": 5,
+            "warm_api_calls": 5,
+            "hotel_name": "7天酒店(南京新街口店)"
+          },
+          {
+            "round": 2,
+            "cold_ms": 1002.349,
+            "warm_ms": 1002.513,
+            "cold_api_calls": 5,
+            "warm_api_calls": 5,
+            "hotel_name": "7天酒店(南京新街口店)"
+          },
+          {
+            "round": 3,
+            "cold_ms": 1002.555,
+            "warm_ms": 1001.424,
+            "cold_api_calls": 5,
+            "warm_api_calls": 5,
+            "hotel_name": "7天酒店(南京新街口店)"
+          },
+          {
+            "round": 4,
+            "cold_ms": 1002.591,
+            "warm_ms": 1002.229,
+            "cold_api_calls": 5,
+            "warm_api_calls": 5,
+            "hotel_name": "7天酒店(南京新街口店)"
+          },
+          {
+            "round": 5,
+            "cold_ms": 1002.298,
+            "warm_ms": 1002.108,
+            "cold_api_calls": 5,
+            "warm_api_calls": 5,
+            "hotel_name": "7天酒店(南京新街口店)"
+          }
+        ]
+      },
+      "optimized_C": {
+        "samples": [
+          {
+            "round": 1,
+            "cold_ms": 205.167,
+            "warm_ms": 0.063,
+            "cold_api_calls": 5,
+            "warm_api_calls": 0,
+            "hotel_name": "7天酒店(南京新街口店)"
+          },
+          {
+            "round": 2,
+            "cold_ms": 206.509,
+            "warm_ms": 0.073,
+            "cold_api_calls": 5,
+            "warm_api_calls": 0,
+            "hotel_name": "7天酒店(南京新街口店)"
+          },
+          {
+            "round": 3,
+            "cold_ms": 206.134,
+            "warm_ms": 0.051,
+            "cold_api_calls": 5,
+            "warm_api_calls": 0,
+            "hotel_name": "7天酒店(南京新街口店)"
+          },
+          {
+            "round": 4,
+            "cold_ms": 205.57,
+            "warm_ms": 0.017,
+            "cold_api_calls": 5,
+            "warm_api_calls": 0,
+            "hotel_name": "7天酒店(南京新街口店)"
+          },
+          {
+            "round": 5,
+            "cold_ms": 203.975,
+            "warm_ms": 0.052,
+            "cold_api_calls": 5,
+            "warm_api_calls": 0,
+            "hotel_name": "7天酒店(南京新街口店)"
+          }
+        ]
+      }
+    },
+    "ticket_timeout_and_cache": {
+      "baseline_B": {
+        "samples": [
+          {
+            "round": 1,
+            "cold_ms": 6012.813,
+            "warm_ms": 151.462,
+            "fast_resolved_count": 3,
+            "slow_timed_out": false,
+            "cold_http_calls": 4,
+            "warm_http_calls": 3,
+            "warm_resolved_count": 3
+          },
+          {
+            "round": 2,
+            "cold_ms": 6014.744,
+            "warm_ms": 156.196,
+            "fast_resolved_count": 3,
+            "slow_timed_out": false,
+            "cold_http_calls": 4,
+            "warm_http_calls": 3,
+            "warm_resolved_count": 3
+          },
+          {
+            "round": 3,
+            "cold_ms": 6007.706,
+            "warm_ms": 154.119,
+            "fast_resolved_count": 3,
+            "slow_timed_out": false,
+            "cold_http_calls": 4,
+            "warm_http_calls": 3,
+            "warm_resolved_count": 3
+          },
+          {
+            "round": 4,
+            "cold_ms": 6018.422,
+            "warm_ms": 154.336,
+            "fast_resolved_count": 3,
+            "slow_timed_out": false,
+            "cold_http_calls": 4,
+            "warm_http_calls": 3,
+            "warm_resolved_count": 3
+          },
+          {
+            "round": 5,
+            "cold_ms": 6008.835,
+            "warm_ms": 153.817,
+            "fast_resolved_count": 3,
+            "slow_timed_out": false,
+            "cold_http_calls": 4,
+            "warm_http_calls": 3,
+            "warm_resolved_count": 3
+          }
+        ]
+      },
+      "optimized_C": {
+        "samples": [
+          {
+            "round": 1,
+            "cold_ms": 1007.834,
+            "warm_ms": 1.733,
+            "fast_resolved_count": 3,
+            "slow_timed_out": true,
+            "cold_http_calls": 4,
+            "warm_http_calls": 0,
+            "warm_resolved_count": 3
+          },
+          {
+            "round": 2,
+            "cold_ms": 1009.177,
+            "warm_ms": 1.382,
+            "fast_resolved_count": 3,
+            "slow_timed_out": true,
+            "cold_http_calls": 4,
+            "warm_http_calls": 0,
+            "warm_resolved_count": 3
+          },
+          {
+            "round": 3,
+            "cold_ms": 1010.031,
+            "warm_ms": 1.684,
+            "fast_resolved_count": 3,
+            "slow_timed_out": true,
+            "cold_http_calls": 4,
+            "warm_http_calls": 0,
+            "warm_resolved_count": 3
+          },
+          {
+            "round": 4,
+            "cold_ms": 1009.229,
+            "warm_ms": 1.731,
+            "fast_resolved_count": 3,
+            "slow_timed_out": true,
+            "cold_http_calls": 4,
+            "warm_http_calls": 0,
+            "warm_resolved_count": 3
+          },
+          {
+            "round": 5,
+            "cold_ms": 1009.361,
+            "warm_ms": 2.186,
+            "fast_resolved_count": 3,
+            "slow_timed_out": true,
+            "cold_http_calls": 4,
+            "warm_http_calls": 0,
+            "warm_resolved_count": 3
+          }
+        ]
+      }
+    },
+    "query_rewrite_empty_profile": {
+      "baseline_B": {
+        "samples": [
+          {
+            "round": 1,
+            "latency_ms": 200.631,
+            "build_calls": 1,
+            "invoke_calls": 1
+          },
+          {
+            "round": 2,
+            "latency_ms": 200.65,
+            "build_calls": 1,
+            "invoke_calls": 1
+          },
+          {
+            "round": 3,
+            "latency_ms": 200.646,
+            "build_calls": 1,
+            "invoke_calls": 1
+          },
+          {
+            "round": 4,
+            "latency_ms": 200.69,
+            "build_calls": 1,
+            "invoke_calls": 1
+          },
+          {
+            "round": 5,
+            "latency_ms": 200.647,
+            "build_calls": 1,
+            "invoke_calls": 1
+          }
+        ]
+      },
+      "optimized_C": {
+        "samples": [
+          {
+            "round": 1,
+            "latency_ms": 0.06,
+            "build_calls": 0,
+            "invoke_calls": 0
+          },
+          {
+            "round": 2,
+            "latency_ms": 0.015,
+            "build_calls": 0,
+            "invoke_calls": 0
+          },
+          {
+            "round": 3,
+            "latency_ms": 0.009,
+            "build_calls": 0,
+            "invoke_calls": 0
+          },
+          {
+            "round": 4,
+            "latency_ms": 0.009,
+            "build_calls": 0,
+            "invoke_calls": 0
+          },
+          {
+            "round": 5,
+            "latency_ms": 0.007,
+            "build_calls": 0,
+            "invoke_calls": 0
+          }
+        ]
+      }
+    },
+    "finalize_failed_short_circuit": {
+      "baseline_B": {
+        "samples": [
+          {
+            "round": 1,
+            "latency_ms": 649.95,
+            "io_calls": 3,
+            "result_status": "FAILED"
+          },
+          {
+            "round": 2,
+            "latency_ms": 605.646,
+            "io_calls": 3,
+            "result_status": "FAILED"
+          },
+          {
+            "round": 3,
+            "latency_ms": 603.842,
+            "io_calls": 3,
+            "result_status": "FAILED"
+          },
+          {
+            "round": 4,
+            "latency_ms": 603.832,
+            "io_calls": 3,
+            "result_status": "FAILED"
+          },
+          {
+            "round": 5,
+            "latency_ms": 603.799,
+            "io_calls": 3,
+            "result_status": "FAILED"
+          }
+        ]
+      },
+      "optimized_C": {
+        "samples": [
+          {
+            "round": 1,
+            "latency_ms": 7.634,
+            "io_calls": 0,
+            "result_status": "FAILED"
+          },
+          {
+            "round": 2,
+            "latency_ms": 0.198,
+            "io_calls": 0,
+            "result_status": "FAILED"
+          },
+          {
+            "round": 3,
+            "latency_ms": 0.161,
+            "io_calls": 0,
+            "result_status": "FAILED"
+          },
+          {
+            "round": 4,
+            "latency_ms": 0.178,
+            "io_calls": 0,
+            "result_status": "FAILED"
+          },
+          {
+            "round": 5,
+            "latency_ms": 0.154,
+            "io_calls": 0,
+            "result_status": "FAILED"
+          }
+        ]
+      }
+    },
+    "sqlite_concurrent_writes": {
+      "baseline_B": {
+        "samples": [
+          {
+            "round": 1,
+            "total_ms": 725.069,
+            "ops_total": 240,
+            "ops_success": 240,
+            "lock_errors": 0,
+            "lock_error_rate": 0.0
+          },
+          {
+            "round": 2,
+            "total_ms": 1046.569,
+            "ops_total": 240,
+            "ops_success": 240,
+            "lock_errors": 0,
+            "lock_error_rate": 0.0
+          },
+          {
+            "round": 3,
+            "total_ms": 1288.894,
+            "ops_total": 240,
+            "ops_success": 240,
+            "lock_errors": 0,
+            "lock_error_rate": 0.0
+          },
+          {
+            "round": 4,
+            "total_ms": 925.326,
+            "ops_total": 240,
+            "ops_success": 240,
+            "lock_errors": 0,
+            "lock_error_rate": 0.0
+          },
+          {
+            "round": 5,
+            "total_ms": 1230.855,
+            "ops_total": 240,
+            "ops_success": 240,
+            "lock_errors": 0,
+            "lock_error_rate": 0.0
+          }
+        ]
+      },
+      "optimized_C": {
+        "samples": [
+          {
+            "round": 1,
+            "total_ms": 397.668,
+            "ops_total": 240,
+            "ops_success": 240,
+            "lock_errors": 0,
+            "lock_error_rate": 0.0
+          },
+          {
+            "round": 2,
+            "total_ms": 346.982,
+            "ops_total": 240,
+            "ops_success": 240,
+            "lock_errors": 0,
+            "lock_error_rate": 0.0
+          },
+          {
+            "round": 3,
+            "total_ms": 503.494,
+            "ops_total": 240,
+            "ops_success": 240,
+            "lock_errors": 0,
+            "lock_error_rate": 0.0
+          },
+          {
+            "round": 4,
+            "total_ms": 408.249,
+            "ops_total": 240,
+            "ops_success": 240,
+            "lock_errors": 0,
+            "lock_error_rate": 0.0
+          },
+          {
+            "round": 5,
+            "total_ms": 447.711,
+            "ops_total": 240,
+            "ops_success": 240,
+            "lock_errors": 0,
+            "lock_error_rate": 0.0
+          }
+        ]
+      }
+    }
+  }
+}

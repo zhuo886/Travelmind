@@ -4,7 +4,7 @@
 
 **LangGraph 单图多角色编排 · 高德核验候选池 · 分层约束审核闭环 · 可复现评测体系**
 
-<p align="center"><img src="https://img.shields.io/badge/Python-3.11%20%7C%203.12-3776AB" alt="Python"> <img src="https://img.shields.io/badge/Agent-LangGraph%201.2-1C3C3C" alt="LangGraph"> <img src="https://img.shields.io/badge/API-FastAPI%20%2B%20SSE-009688" alt="FastAPI"> <img src="https://img.shields.io/badge/pytest-216%20passed-4E9A06" alt="Tests"> <img src="https://github.com/zhuo886/Travelmind/actions/workflows/ci.yml/badge.svg" alt="CI"> <img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License"></p>
+<p align="center"><img src="https://img.shields.io/badge/Python-3.11%20%7C%203.12-3776AB" alt="Python"> <img src="https://img.shields.io/badge/Agent-LangGraph%201.2-1C3C3C" alt="LangGraph"> <img src="https://img.shields.io/badge/API-FastAPI%20%2B%20SSE-009688" alt="FastAPI"> <img src="https://img.shields.io/badge/pytest-275%20passed-4E9A06" alt="Tests"> <img src="https://github.com/zhuo886/Travelmind/actions/workflows/ci.yml/badge.svg" alt="CI"> <img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License"></p>
 
 [项目简介](#项目简介) · [核心工作与结果](#核心工作与结果) · [功能与设计](#功能与设计) · [系统架构](#系统架构) · [快速开始](#快速开始) · [验证与评测](#验证与评测) · [代码与文档](#代码与文档)
 
@@ -72,7 +72,7 @@
 
 | 维度 | 指标 | 结果 | 分子 / 分母 |
 | :--- | :--- | :--- | :--- |
-| 工程 | 离线测试 | **216 passed**（0 网络） | 31 个测试模块 + 14 个评测测试 |
+| 工程 | 离线测试 | **275 passed**（0 网络） | 33 个测试模块（含 15 个评测自检） |
 | 交付质量 | 硬约束通过率 HPR（全链路） | **100%** | 22/22 次 trial |
 | 交付质量 | 池外实体率 OOR（全链路） | **0%** | 0/127 个景点引用 |
 | 交付质量 | 预期结果匹配率 OMR（全链路） | **68.2%** | 15/22 |
@@ -83,8 +83,12 @@
 | 修改 | 未改内容保留率 | **73.5% → 90.6%（+17.1pp）** | 27 组真实配对 |
 | 检索 | 缺口补齐 / 边界误补 | **28/35 · 0/14** | 28 个受控场景 |
 | 并发 | 路距核验 P50 | **×7.998** | N=24，18 组矩阵仿真 |
+| v5 净增益（L1） | 同模型端到端耗时 Mean / P50 | **42.08s→33.65s · 45.01s→32.70s** | **1.25× / 1.38×**（`qwen3.8-flash`，14 vs 12 有效） |
+| v5 净增益（L1） | `spot_tips` 覆盖率 · 精确追问 | **0%→100% · 0%→100%** | 7/7 交付 · `nanjing` 1/1 有效 |
+| v5 净增益（L1-Warm） | 二次运行 Warm 耗时 Mean | **143.22s → 40.42s（3.54×）** | 组内二次加速 **1.42×**（-29.5%） |
+| v5 净增益（L2/L3） | 冻结池耗时 Mean / 组件微基准 P50 | **42.07s→18.85s（2.23×） · ×2.56–×22,294** | 6 例冻结池（1 例断连）· 5 项 0-网络基准 k=5 |
 
-> **口径**：全链路配置（联合规划 + 质量审核 + 开放时间核查）与单规划基线均出自 v1 冻结主集（10 例冻结场景 × 3 臂，每臂 22 次，0 invalid，模型 `glm-4.5-flash`，temperature=0）。
+> **口径**：v1 三臂消融出自冻结主集（10 例冻结场景 × 3 臂，每臂 22 次，0 invalid，模型 `glm-4.5-flash`，temperature=0）；v5 同模型 A/B 代码优化对照出自 `1e1358d → 1dc366a`（`qwen3.8-flash`，详细全量与剔除 3 例瞬时断连后的配对口径见 [EVAL_RESULTS_V5_OPTIMIZATION.md](docs/EVAL_RESULTS_V5_OPTIMIZATION.md)）。
 
 ---
 
@@ -175,16 +179,17 @@ docker run --rm -p 8766:8766 --env-file .env.local -v travelmind-data:/app/data 
 ### A. 工程验证（离线、可复现、0 网络）
 
 ```bash
-python -m pytest -q tests          # 216 passed（0 网络，31 个测试模块 + 14 个评测自检）
+python -m pytest -q tests          # 275 passed（0 网络，33 个测试模块，含 15 个评测自检）
 ```
 
 | 层次 | 覆盖内容 | 代表测试模块 |
 | :--- | :--- | :--- |
 | 约束与核心规则 | L0/L1 校验码、软质量分、快照择优、容量策略、日期解析、天气规则 | [test_route_quality_rework.py](tests/test_route_quality_rework.py)、[test_intent_dates.py](tests/test_intent_dates.py)、[test_candidate_pool.py](tests/test_candidate_pool.py) |
 | 图结构与流式契约 | 并行扇出/汇聚、返工闭环、节点超时终止、递归预算、SSE 事件契约 | [test_graph_parallel.py](tests/test_graph_parallel.py)、[test_reviewer_rework_graph.py](tests/test_reviewer_rework_graph.py)、[test_node_timeout_regression.py](tests/test_node_timeout_regression.py)、[test_sse_contract.py](tests/test_sse_contract.py) |
+| 性能并发与存储 | 连接池复用、TTL 缓存、查询改写短路、失败早退、SQLite WAL、IDOR 防护 | [test_performance_and_fixes.py](tests/test_performance_and_fixes.py)、[test_cache_metrics.py](tests/test_cache_metrics.py) |
 | 断点与增量修改 | 断点恢复、修改子图路由、风险顾虑中断 | [test_checkpoint_restore.py](tests/test_checkpoint_restore.py)、[test_hotel_anchor.py](tests/test_hotel_anchor.py) |
 | 模型调用鲁棒性 | 结构化输出三级降级、粘性切换、鉴权错误不降级、瞬时错误重试 | [test_structured_fallback.py](tests/test_structured_fallback.py) |
-| 评测框架自检 | 臂位强制、指标分母、Pass@K、资产指纹、trial 配置快照 | [test_eval_harness.py](tests/test_eval_harness.py)、[test_eval_metrics.py](tests/test_eval_metrics.py) |
+| 评测框架自检 | 臂位强制、指标分母、Pass@K、资产指纹、trial 快照、v5 脱敏与聚合 | [test_eval_harness.py](tests/test_eval_harness.py)、[test_eval_metrics.py](tests/test_eval_metrics.py)、[test_opt_v5_benchmark.py](tests/test_opt_v5_benchmark.py) |
 
 ### B. 效果评测（冻结输入、真实调用）
 
@@ -201,6 +206,15 @@ python -m pytest -q tests          # 216 passed（0 网络，31 个测试模块 
 - **质量审核是主要增益来源**：HPR +9.1pp（90.9% → 100%）、OMR +31.8pp、软质量 +7.3；代价为 Token ×3.3、中位延迟 ×3.8。
 - **开放时间核查提供边际质量提升**：软质量再 +3.0，HPR 与 OMR 保持持平，延迟增加 38s。
 
+**v5 同模型（`qwen3.8-flash`）A/B 代码优化三层对照**（`1e1358d` → `1dc366a`，`REDIS_URL=""` 隔离 + 交替执行，详见 [EVAL_RESULTS_V5_OPTIMIZATION.md](docs/EVAL_RESULTS_V5_OPTIMIZATION.md)）：
+
+| 层级 | 规模与配置 | Baseline B (`1e1358d`) | Optimized C (`1dc366a`) | 变化 / 净增益 |
+| :--- | :--- | :---: | :---: | :--- |
+| **L1 端到端链路** | 7 场景 × 2 轮（`run_stream`） | Mean 42.08s / P50 45.01s<br>`spot_tips` 0.0%（0/8）<br>`nanjing` 精确追问 0.0%（0/2） | **Mean 33.65s / P50 32.70s**<br>**`spot_tips` 100.0%（7/7）**<br>**`nanjing` 精确追问 100.0%（1/1）** | Mean **1.25×（-20.0%）** / P50 **1.38×（-27.4%）**<br>剔除 2 例断连 Paired-Clean：Mean **1.18×** / P50 **1.38×** |
+| **L1-Warm 二次缓存** | 2 场景（Run 1 → Run 2） | Run 2 143.22s（0.35×） | **Run 2 40.42s（1.42×）** | Run 2 对比 **3.54×（-71.8%）** |
+| **L2 冻结候选池** | 6 例 `v3`（`planner_risk_gate`） | HPR 100% / OMR 100%<br>软质量 86.44 / 42.07s | HPR 100% / OMR 83.3%（1 例断连）<br>**软质量 88.17 / 18.85s** | 耗时 **2.23×（-55.2%）**、`risk_gate` 跳过率 `0%→20%`<br>Paired-Clean（n=5）：OMR **100%**、耗时 **1.72×** |
+| **L3 离线微基准** | 5 项可控桩（0 外网，k=5） | 200.6ms – 6012.8ms | **0.009ms – 1009.2ms** | P50 加速 **2.56× – 22,294×**，SQLite 写锁错误 `0/1200` |
+
 **其他已验证结论**：
 
 | 实验 | 规模 | 结果 |
@@ -216,6 +230,9 @@ python -m pytest -q tests          # 216 passed（0 网络，31 个测试模块 
 **复现命令**：
 
 ```bash
+python -m tests.eval.opt_v5_benchmark --dry-run                 # 预演 v5 三层对照矩阵（0 外网）
+python -m tests.eval.opt_v5_benchmark --layer l3 --l3-k 5       # 运行 L3 离线组件微基准（0 外网）
+python -m tests.eval.opt_v5_benchmark --layer all --cold-k 2 --l3-k 5 --allow-external-calls  # 完整 v5 A/B 对照
 python -m tests.eval.run_parallel --dry-run --workers 1        # 仅列出评测计划，不消耗额度
 python -m tests.eval.e2e_chain --allow-external-calls          # 端到端真实链路（4 例）
 python -m tests.eval.date_parsing                              # 日期解析语料（0 网络）
@@ -239,7 +256,7 @@ Travelmind/
 │   ├── llm/                    # 多模型适配与结构化输出三级降级
 │   └── providers/              # 高德 POI / 天气 / 路径，酒店与门票数据源
 ├── frontend/                   # React 18 + Babel Standalone（无构建直出）
-├── tests/                      # 31 个离线测试模块 + eval/ 评测框架
+├── tests/                      # 33 个离线测试模块 + eval/ 评测框架
 ├── docs/                       # 架构图、评测口径与结果文档、界面截图
 └── evaluation/                 # 原始 trial 数据、基准与报告
 ```
@@ -253,4 +270,4 @@ Travelmind/
 | 分层约束、软质量分与择优 | [quality.py](app/planning/quality.py) |
 | 有界候选补查与预算控制 | [candidate_react.py](app/planning/candidate_react.py) |
 | 多模型适配与结构化输出降级 | [openai.py](app/llm/openai.py) |
-| 评测口径与基准报告 | [EVAL_SPEC_V1.md](docs/EVAL_SPEC_V1.md)、[EVAL_RESULTS_V1.md](docs/EVAL_RESULTS_V1.md) |
+| 评测口径与基准报告 | [EVAL_SPEC_V1.md](docs/EVAL_SPEC_V1.md)、[EVAL_RESULTS_V1.md](docs/EVAL_RESULTS_V1.md)、[EVAL_RESULTS_V5_OPTIMIZATION.md](docs/EVAL_RESULTS_V5_OPTIMIZATION.md) |
