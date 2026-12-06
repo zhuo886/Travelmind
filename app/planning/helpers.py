@@ -1061,3 +1061,11 @@ def restaurant_to_dict(poi: dict[str, Any]) -> dict[str, Any] | None:
         "tel": tel_r,
         "category": category,
     }
+
+
+def _money_value(value: Any) -> float | None:
+    """Parse a POI price while keeping unknown values distinct from zero."""
+    if value is None or isinstance(value, bool):
+        return None
+    match = re.search(r"\d+(?:\.\d+)?", str(value))
+    return float(match.group()) if match else None

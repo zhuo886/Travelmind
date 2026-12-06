@@ -294,10 +294,21 @@ async def create_plan_stream(req: PlanRequest, request: Request):
                     set_user_profile(user_id, {**profile, "visited_destinations": dests}, conn)
         saved_plan_id.append(pid)
 
-    # ── 4. 修改模式：走 checkpoint 迷你图 ────────────────────
-    if req.plan_id and req.modification_notes:
+    # ── 4. 修改模式：校验行程所有权并走 checkpoint 迷你图 ──────
+    data = None
+    if req.plan_id:
         with get_conn() as conn:
-            data = load_itinerary(req.plan_id, conn)
+            row = conn.execute(
+                "SELECT user_id FROM itineraries WHERE id=?", (req.plan_id,)
+            ).fetchone()
+            if not row:
+                raise HTTPException(status_code=404, detail="行程不存在")
+            if row["user_id"] != user_id:
+                raise HTTPException(status_code=403, detail="无权访问")
+            if req.modification_notes:
+                data = load_itinerary(req.plan_id, conn)
+
+    if req.plan_id and req.modification_notes:
         checkpoint = data["planner_state"] if data else None
 
         if checkpoint:
